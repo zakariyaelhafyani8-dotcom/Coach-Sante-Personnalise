@@ -1,0 +1,9 @@
+target/
+node_modules/
+dist/
+.angular/
+data/
+*.log
+.env
+.env.*
+!.env.example
