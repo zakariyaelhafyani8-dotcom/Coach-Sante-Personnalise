@@ -1,0 +1,361 @@
+slug,name,category,kcal,protein_g,fiber_g,carbs_g,fat_g,sugar_g,sat_fat_g,cholesterol_mg,sodium_mg,potassium_mg,calcium_mg,iron_mg,magnesium_mg,linoleic_g,vitamin_k_mcg,usda_fdc_id,serving_label,serving_g
+oats,Rolled oats (dry),grain,379,13.5,10.1,68.66,5.89,,,,0.67,350.1,45.53,4.34,126.3,,,2346396,One serving,40
+quinoa,Quinoa (cooked),grain,120.0,4.4,2.8,21.3,1.92,0.87,0.23,0.0,7.0,172.0,17.0,1.49,64.0,0.97,0.0,168917,One cup,185
+brown-rice,Brown rice (cooked),grain,123.0,2.74,1.6,25.58,0.97,0.24,0.26,0.0,4.0,86.0,3.0,0.56,39.0,0.35,0.2,169704,One cup,195
+white-rice,White rice (cooked),grain,123.0,2.91,0.9,26.05,0.37,0.11,0.07,0.0,2.0,56.0,19.0,1.81,9.0,0.07,0.0,169708,One cup,158
+whole-wheat-bread,Whole wheat bread,grain,252.0,12.45,6.0,42.71,3.5,4.34,0.72,0.0,455.0,254.0,161.0,2.47,75.0,1.44,7.8,172688,One slice,32
+white-bread,White bread,grain,266.0,8.85,2.7,49.42,3.33,5.67,0.7,0.0,490.0,126.0,144.0,3.61,23.0,1.43,0.2,174924,One slice,30
+lentils,Lentils (cooked),legume,116.0,9.02,7.9,20.13,0.38,1.8,0.05,0.0,2.0,369.0,19.0,3.33,36.0,0.14,1.7,172421,One cup,198
+chickpeas,Chickpeas (cooked),legume,164.0,8.86,7.6,27.42,2.59,4.8,0.27,0.0,7.0,291.0,49.0,2.89,48.0,1.11,4.0,173757,One cup,164
+black-beans,Black beans (cooked),legume,132.0,8.86,8.7,23.71,0.54,0.32,0.14,0.0,1.0,355.0,27.0,2.1,70.0,0.13,3.3,173735,One cup,172
+edamame,Edamame (cooked),legume,121.0,11.91,5.2,8.91,5.2,2.18,0.62,0.0,6.0,436.0,63.0,2.27,64.0,1.79,26.7,168411,One cup,155
+tofu,Tofu (firm),legume,144.0,17.27,2.3,2.78,8.72,,1.26,0.0,14.0,237.0,683.0,2.66,58.0,4.34,0.0,172475,Half cup,126
+hummus,Hummus,legume,237.0,7.78,5.5,15.0,17.82,0.62,2.56,0.0,426.0,312.0,47.0,2.54,75.0,8.06,22.8,174289,Two tablespoons,30
+chicken-breast,Chicken breast (roasted),protein-source,165.0,31.02,0.0,0.0,3.57,0.0,1.01,85.0,74.0,256.0,15.0,1.04,29.0,0.59,0.3,171477,Three ounces,85
+salmon,Salmon (cooked),protein-source,206.0,22.1,0.0,0.0,12.35,0.0,2.4,63.0,61.0,384.0,15.0,0.34,30.0,0.67,0.1,175168,Three ounces,85
+egg,Egg (hard-boiled),protein-source,155.0,12.58,0.0,1.12,10.61,1.12,3.27,373.0,124.0,126.0,50.0,1.19,10.0,1.19,0.3,173424,One large,50
+greek-yogurt,Greek yogurt (nonfat),protein-source,61.0,10.3,0.0,3.64,0.37,,0.11,5.0,36.0,141.0,111.0,0.07,10.7,0.01,0.0,330137,Three-quarter cup,170
+milk,Milk (2%),protein-source,50.0,3.3,0.0,4.8,1.98,5.06,1.26,8.0,47.0,140.0,120.0,0.02,11.0,0.06,0.2,171267,One cup,244
+cheddar,Cheddar cheese,protein-source,408.0,23.3,0.0,2.44,34.0,,19.2,100.0,654.0,77.0,707.0,0.16,26.8,0.77,2.4,328637,One ounce,28
+whey-protein,Whey protein (dry),concentrate,385,78.0,0.0,8.0,6.0,,,,,,,,,,,,One scoop,30
+almonds,Almonds,nut-seed,579.0,21.15,12.5,21.55,49.93,4.35,3.8,0.0,1.0,733.0,269.0,3.71,270.0,12.32,0.0,170567,One ounce,28
+walnuts,Walnuts,nut-seed,654.0,15.23,6.7,13.71,65.21,2.61,6.13,0.0,2.0,441.0,98.0,2.91,158.0,38.09,2.7,170187,One ounce,28
+peanut-butter,Peanut butter,nut-seed,598.0,22.21,5.0,22.31,51.36,10.49,10.32,0.0,17.0,558.0,49.0,1.74,168.0,12.21,0.3,172470,Two tablespoons,32
+chia-seeds,Chia seeds,nut-seed,486.0,16.54,34.4,42.12,30.74,,3.33,0.0,16.0,407.0,631.0,7.72,335.0,5.83,0.17,170554,One tablespoon,12
+pumpkin-seeds,Pumpkin seeds,nut-seed,559,29.91,5.08,18.68,40.03,,,,0.0,691.2,37.38,8.36,499.7,,,2515380,One ounce,28
+broccoli,Broccoli (cooked),veg,35.0,2.38,3.3,7.18,0.41,1.39,0.08,0.0,41.0,293.0,40.0,0.67,21.0,0.05,141.1,169967,One cup,91
+spinach,Spinach (raw),veg,23.0,2.86,2.2,3.63,0.39,0.42,0.06,0.0,79.0,558.0,99.0,2.71,79.0,0.03,482.9,168462,One cup,30
+kale,Kale (raw),veg,35.0,2.92,4.1,4.42,1.49,,,,53.0,348.0,254.0,1.6,32.7,,390.0,323505,One cup,67
+cauliflower,Cauliflower (raw),veg,25,1.64,1.95,4.72,0.24,,,,20.0,274.4,20.35,0.33,14.2,,,2685573,One cup,107
+carrot,Carrot (raw),veg,41.0,0.93,2.8,9.58,0.24,4.74,0.03,0.0,69.0,320.0,33.0,0.3,12.0,0.1,13.2,170393,One medium,61
+tomato,Tomato (raw),veg,18.0,0.88,1.2,3.89,0.2,2.63,0.03,0.0,5.0,237.0,10.0,0.27,11.0,0.08,7.9,170457,One medium,123
+sweet-potato,Sweet potato (baked),veg,90.0,2.01,3.3,20.71,0.15,6.48,0.05,0.0,246.0,475.0,38.0,0.69,27.0,0.09,2.3,170134,One medium,150
+potato,"Potato (baked, skin on)",veg,93.0,2.5,2.2,21.15,0.13,1.18,0.03,0.0,10.0,535.0,15.0,1.08,28.0,0.04,2.0,170093,One medium,173
+sweet-corn,Sweet corn (cooked),veg,96.0,3.41,2.4,20.98,1.5,4.54,0.2,0.0,1.0,218.0,3.0,0.45,26.0,0.59,0.4,169999,One ear,90
+avocado,Avocado,veg,160.0,2.0,6.7,8.53,14.66,0.66,2.13,0.0,7.0,485.0,12.0,0.55,29.0,1.67,21.0,171705,Half,100
+banana,Banana,fruit,89.0,1.09,2.6,22.84,0.33,12.23,0.11,0.0,1.0,358.0,5.0,0.26,27.0,0.05,0.5,173944,One medium,118
+apple,Apple (with skin),fruit,52,0.13,2.11,14.77,0.15,11.83,,,0.28,105.9,6.64,0.06,4.95,,0.07,1750341,One medium,182
+blueberries,Blueberries,fruit,57,0.7,2.4,14.57,0.31,,,,0.0,85.64,11.69,0.34,6.18,,,2346411,One cup,148
+dark-chocolate,Dark chocolate (70–85%),treat,598.0,7.79,10.9,45.9,42.63,23.99,24.49,3.0,20.0,715.0,73.0,11.9,228.0,1.21,7.3,170273,Two squares,20
+coffee-brewed,Coffee (brewed),drink,1.0,0.12,0.0,0.0,0.02,0.0,0.0,0.0,2.0,49.0,2.0,0.01,3.0,0.0,0.1,171890,One cup · 8 oz,240
+green-tea,Green tea (brewed),drink,1.0,0.22,0.0,0.0,0.0,0.0,0.0,0.0,1.0,8.0,0.0,0.02,1.0,0.0,0.0,171917,One cup · 8 oz,240
+black-tea,Black tea (brewed),drink,1.0,0.0,0.0,0.3,0.0,,0.0,0.0,0.0,21.0,0.0,0.01,1.0,0.0,0.0,174155,One cup · 8 oz,240
+cottage-cheese,Cottage cheese (low-fat),protein-source,72.0,12.39,0.0,2.72,1.02,2.72,0.65,4.0,406.0,86.0,61.0,0.14,5.0,0.02,0.1,173417,One cup,226
+canned-tuna,Canned tuna (in water),protein-source,116.0,25.51,0.0,0.0,0.82,0.0,0.23,30.0,50.0,237.0,11.0,1.53,27.0,0.01,0.0,171986,One can,142
+shrimp,Shrimp (cooked),protein-source,99.0,23.98,0.0,0.2,0.28,,0.06,189.0,111.0,259.0,70.0,0.51,39.0,0.02,,175180,Three ounces,85
+turkey-breast,Turkey breast (roasted),protein-source,147.0,30.13,0.0,0.0,2.08,0.0,0.59,80.0,99.0,249.0,9.0,0.71,32.0,0.43,0.0,171496,Three ounces,85
+ground-beef-90,"Ground beef (90% lean, cooked)",protein-source,214.0,26.62,0.0,0.0,11.1,0.0,4.38,88.0,61.0,300.0,13.0,2.89,21.0,0.28,1.1,171795,Three ounces,85
+cod,Cod (cooked),protein-source,84.0,20.42,0.0,0.0,0.25,,0.05,61.0,134.0,372.0,17.0,0.16,35.0,0.01,,175178,Three ounces,85
+sardines,"Sardines (canned, drained)",protein-source,208.0,24.62,0.0,0.0,11.45,0.0,1.53,142.0,307.0,397.0,382.0,2.92,39.0,3.54,2.6,175139,One can,92
+egg-white,Egg white,protein-source,52.0,10.9,0.0,0.73,0.17,0.71,0.0,0.0,166.0,163.0,7.0,0.08,11.0,0.0,0.0,172183,One white,33
+parmesan,Parmesan (hard),protein-source,392.0,35.75,0.0,3.22,25.0,0.11,14.85,68.0,1175.0,92.0,1184.0,0.82,44.0,0.27,1.7,170848,One ounce,28
+mozzarella,Mozzarella (part-skim),protein-source,254.0,24.26,0.0,2.77,15.92,1.13,10.11,64.0,619.0,84.0,782.0,0.22,23.0,0.34,1.6,170847,One ounce,28
+feta,Feta,protein-source,265.0,14.21,0.0,3.88,21.49,0.0,13.3,89.0,1139.0,62.0,493.0,0.65,19.0,0.33,1.8,173420,One ounce,28
+skyr,Skyr (plain),protein-source,63,10.5,0.0,4.0,0.2,,,,,,,,,,,,Three-quarter cup,170
+tempeh,Tempeh,legume,195.0,19.91,1.8,7.62,11.38,,3.4,,14.0,401.0,96.0,2.13,77.0,2.52,0.0,172467,Three ounces,84
+seitan,Seitan,concentrate,141,25.0,0.8,5.0,1.5,,,,,,,,,,,,Three ounces,85
+hemp-seeds,Hemp seeds (hulled),nut-seed,553.0,31.56,4.0,8.67,48.75,1.5,4.6,0.0,5.0,1200.0,70.0,7.95,700.0,27.36,0.0,170148,Three tablespoons,30
+spirulina,Spirulina (dried),concentrate,290.0,57.47,3.6,23.9,7.72,3.1,2.65,0.0,1048.0,1363.0,120.0,28.5,195.0,1.25,25.5,170495,One tablespoon,7
+soy-milk,Soy milk (unsweetened),drink,43,3.55,0.0,1.29,2.12,,0.31,,34.28,158.2,101.0,0.54,21.54,0.99,0.08,1999630,One cup,243
+green-peas,Green peas (cooked),legume,84.0,5.36,5.5,15.63,0.22,5.93,0.04,0.0,3.0,271.0,27.0,1.54,39.0,0.08,25.9,170420,One cup,160
+kidney-beans,Kidney beans (cooked),legume,127.0,8.67,7.4,22.8,0.5,0.32,0.07,0.0,2.0,403.0,28.0,2.94,45.0,0.11,8.4,175194,One cup,177
+pinto-beans,Pinto beans (cooked),legume,143.0,9.01,9.0,26.22,0.65,0.34,0.14,0.0,1.0,436.0,46.0,2.09,50.0,0.1,3.5,175200,One cup,171
+buckwheat,Buckwheat (cooked),grain,92.0,3.38,2.7,19.94,0.62,0.9,0.13,0.0,4.0,88.0,7.0,0.8,51.0,0.17,1.9,170686,One cup,168
+barley,Barley (cooked),grain,123.0,2.26,3.8,28.22,0.44,0.28,0.09,0.0,3.0,93.0,11.0,1.33,22.0,0.19,0.8,170285,One cup,157
+bulgur,Bulgur (cooked),grain,83.0,3.08,4.5,18.58,0.24,0.1,0.04,0.0,5.0,68.0,10.0,0.96,32.0,0.09,0.5,170287,One cup,182
+whole-wheat-pasta,Whole wheat pasta (cooked),grain,149.0,5.99,3.9,30.07,1.71,0.75,0.24,0.0,4.0,96.0,13.0,1.72,54.0,0.54,0.6,168910,One cup,140
+white-pasta,Pasta (cooked),grain,158.0,5.8,1.8,30.86,0.93,0.56,0.18,0.0,1.0,44.0,7.0,1.28,18.0,0.29,0.0,169737,One cup,140
+brussels-sprouts,Brussels sprouts (cooked),veg,36.0,2.55,2.6,7.1,0.5,1.74,0.1,0.0,21.0,317.0,36.0,1.2,20.0,0.08,140.3,169971,One cup,155
+asparagus,Asparagus (cooked),veg,22.0,2.4,2.0,4.11,0.22,1.3,0.05,0.0,14.0,224.0,23.0,0.91,14.0,0.08,50.6,168390,Half cup,90
+green-beans,Green beans (cooked),veg,35.0,1.89,3.2,7.88,0.28,3.63,0.06,0.0,1.0,146.0,44.0,0.65,18.0,0.06,47.9,169141,One cup,125
+beets,Beets (cooked),veg,44.0,1.68,2.0,9.96,0.18,7.96,0.03,0.0,77.0,305.0,16.0,0.79,23.0,0.06,0.2,169146,Half cup,85
+red-bell-pepper,Red bell pepper (raw),veg,31,0.9,1.16,6.65,0.13,,,,0.0,212.7,6.36,0.35,10.98,,0.14,2258590,One medium,119
+onion,Onion (raw),veg,40.0,1.1,1.7,9.34,0.1,4.24,0.04,0.0,4.0,146.0,23.0,0.21,10.0,0.01,0.4,170000,One medium,110
+mushrooms,"Mushrooms (white, raw)",veg,22.0,3.09,1.0,3.26,0.34,1.98,0.05,0.0,5.0,318.0,3.0,0.5,9.0,0.16,0.0,169251,One cup sliced,70
+zucchini,Zucchini (raw),veg,17.0,1.21,1.0,3.11,0.32,2.5,0.08,0.0,8.0,261.0,16.0,0.37,18.0,0.03,4.3,169291,One medium,196
+strawberries,Strawberries (raw),fruit,32,0.64,2.0,7.96,0.22,,,,0.0,160.7,16.9,0.26,12.52,,,2346409,One cup,152
+oranges,Orange,fruit,47.0,0.94,2.4,11.75,0.12,9.35,0.01,0.0,0.0,181.0,40.0,0.1,10.0,0.02,0.0,169097,One medium,131
+pineapple,Pineapple (raw),fruit,50,0.46,0.93,14.09,0.21,,,,0.0,137.1,12.5,0.05,13.38,,,2346398,One cup,165
+pear,Pear (raw),fruit,57.0,0.36,3.1,15.23,0.14,9.75,0.02,0.0,1.0,116.0,9.0,0.18,7.0,0.09,4.4,169118,One medium,178
+kiwi,Kiwi,fruit,58.0,1.06,3.0,14.0,0.44,,,,5.0,198.0,35.0,0.24,15.7,,40.3,327046,One medium,75
+dates,Medjool dates,fruit,277.0,1.81,6.7,74.97,0.15,66.47,,,1.0,696.0,64.0,0.9,54.0,,2.7,168191,Two dates,48
+mango,Mango (raw),fruit,60.0,0.82,1.6,14.98,0.38,13.66,0.09,0.0,1.0,168.0,11.0,0.16,10.0,0.02,4.2,169910,One cup,165
+grapes,Grapes (raw),fruit,69.0,0.72,0.9,18.1,0.16,15.48,0.05,0.0,2.0,191.0,10.0,0.36,7.0,0.04,14.6,174683,One cup,151
+kefir,"Kefir (plain, low-fat)",protein-source,43.0,3.79,0.0,4.77,1.02,4.61,0.66,5.0,40.0,164.0,130.0,0.04,12.0,0.03,0.1,170904,One cup,243
+ricotta,Ricotta (part-skim),protein-source,138.0,11.39,0.0,5.14,7.91,0.31,4.93,31.0,99.0,125.0,272.0,0.44,15.0,0.19,0.7,171248,Half cup,124
+pistachios,Pistachios,nut-seed,560.0,20.16,10.6,27.17,45.32,7.66,5.91,0.0,1.0,1025.0,105.0,3.92,121.0,14.09,0.0,170184,One ounce,28
+cashews,Cashews,nut-seed,553,17.44,4.1,36.29,38.86,,,,4.76,638.3,41.95,5.99,250.6,,,2515374,One ounce,28
+brazil-nuts,Brazil nuts,nut-seed,659.0,14.32,7.5,11.74,67.1,2.33,16.13,0.0,3.0,659.0,160.0,2.43,376.0,23.86,0.0,170569,One ounce,28
+flax-seeds,Flax seeds,nut-seed,534.0,18.29,27.3,28.88,42.16,1.55,3.66,0.0,30.0,813.0,255.0,5.73,392.0,5.9,4.3,169414,One tablespoon,10
+sunflower-seeds,Sunflower seeds,nut-seed,584.0,20.78,8.6,20.0,51.46,2.62,4.46,0.0,9.0,645.0,78.0,5.25,325.0,23.05,0.0,170562,One ounce,28
+navy-beans,Navy beans (cooked),legume,140.0,8.23,10.5,26.05,0.62,0.37,0.1,,0.0,389.0,69.0,2.36,53.0,0.14,0.6,173746,One cup,182
+split-peas,Split peas (cooked),legume,118.0,8.34,8.3,21.1,0.39,2.9,0.05,0.0,2.0,362.0,14.0,1.29,36.0,0.14,5.0,172429,One cup,196
+lima-beans,Lima beans (cooked),legume,115.0,7.8,7.0,20.88,0.38,2.9,0.09,0.0,2.0,508.0,17.0,2.39,43.0,0.12,2.0,174253,One cup,188
+refried-beans,Refried beans (canned),legume,90.0,4.98,3.7,13.55,2.01,0.54,0.63,0.0,370.0,319.0,29.0,1.44,35.0,0.36,2.1,172438,Half cup,120
+couscous,Couscous (cooked),grain,112.0,3.79,1.4,23.22,0.16,0.1,0.03,0.0,5.0,58.0,8.0,0.38,8.0,0.06,0.1,169700,One cup,157
+wild-rice,Wild rice (cooked),grain,101.0,3.99,1.8,21.34,0.34,0.73,0.05,0.0,3.0,101.0,3.0,0.6,32.0,0.12,0.5,168897,One cup,164
+cornmeal,Polenta (cooked),grain,81,1.8,1.2,17.5,0.3,,,,,,,,,,,,One cup,240
+rice-noodles,Rice noodles (cooked),grain,108.0,1.79,1.0,24.01,0.2,0.03,0.02,0.0,19.0,4.0,4.0,0.14,3.0,0.02,0.0,168914,One cup,176
+corn-tortilla,Corn tortilla,grain,218,5.7,4.9,44.6,2.9,,,,34.91,168.2,35.16,0.79,45.19,,0.11,2758997,One tortilla,26
+flour-tortilla,Flour tortilla,grain,306,8.0,3.0,51.4,7.7,,,,730.5,135.6,137.7,3.43,19.85,,0.23,2758996,One tortilla,45
+bagel,Bagel (plain),grain,264.0,10.56,1.6,52.38,1.32,8.43,0.36,0.0,422.0,107.0,219.0,3.57,29.0,0.5,0.2,174899,One medium,98
+croissant,Croissant (butter),grain,406.0,8.2,2.6,45.8,21.0,11.26,11.66,67.0,384.0,118.0,37.0,2.03,16.0,0.8,1.8,174987,One medium,57
+granola,Granola,grain,489.0,13.67,8.9,53.88,24.31,19.8,3.96,0.0,26.0,539.0,76.0,3.95,168.0,7.19,5.3,171646,Half cup,61
+popcorn,Popcorn (air-popped),grain,387.0,12.94,14.5,77.78,4.54,0.87,0.64,0.0,8.0,329.0,7.0,3.19,144.0,2.26,1.2,167959,Three cups,24
+pretzels,Pretzels (hard),grain,384.0,10.04,3.4,80.39,2.93,2.21,0.39,0.0,1240.0,223.0,27.0,4.58,29.0,1.22,2.8,167555,One ounce,28
+cream-cheese,Cream cheese,protein-source,350.0,6.15,0.0,5.52,34.44,3.76,20.21,101.0,314.0,132.0,97.0,0.11,9.0,0.81,2.1,173418,Two tablespoons,30
+sour-cream,Sour cream (regular),protein-source,198.0,2.44,0.0,4.63,19.35,3.41,10.14,59.0,31.0,125.0,101.0,0.07,10.0,0.44,1.5,171257,Two tablespoons,30
+heavy-cream,Heavy cream,protein-source,340,2.02,0.0,3.8,35.56,,20.45,103.1,20.61,96.94,61.21,0.0,5.97,0.75,2.4,2346386,One tablespoon,15
+greek-yogurt-full,Greek yogurt (full-fat),protein-source,97.0,9.0,0.0,3.98,5.0,4.0,2.4,13.0,35.0,141.0,100.0,0.0,11.0,0.21,0.0,171304,Three-quarter cup,170
+ice-cream,Ice cream (vanilla),treat,207.0,3.5,0.7,23.6,11.0,21.22,6.79,44.0,80.0,199.0,128.0,0.09,14.0,0.28,0.3,167575,Half cup,66
+oat-milk,Oat milk (unsweetened),drink,43,0.8,0.0,5.1,2.75,,,,41.98,148.4,148.5,0.26,5.91,,0.4,2257046,One cup,240
+almond-milk,Almond milk (unsweetened),drink,15,0.66,0.0,0.67,1.56,,,,59.22,49.27,157.5,0.12,8.25,,0,2257045,One cup,240
+milk-chocolate,Milk chocolate,treat,535.0,7.65,3.4,59.4,29.66,51.5,18.51,23.0,79.0,372.0,189.0,2.35,63.0,1.22,5.7,167587,One bar,43
+blue-cheese,Blue cheese,protein-source,353.0,21.4,0.0,2.34,28.74,0.5,18.67,75.0,1146.0,256.0,528.0,0.31,23.0,0.54,2.4,172175,One ounce,28
+brie,Brie,protein-source,334.0,20.75,0.0,0.45,27.68,0.45,17.41,100.0,629.0,152.0,184.0,0.5,20.0,0.51,2.3,172177,One ounce,28
+tilapia,Tilapia (cooked),protein-source,128.0,26.15,0.0,0.0,2.65,0.0,0.94,57.0,56.0,380.0,14.0,0.69,34.0,0.28,0.9,175177,One fillet,87
+halibut,Halibut (cooked),protein-source,111.0,22.54,0.0,0.0,1.61,0.0,0.35,60.0,82.0,528.0,9.0,0.2,28.0,0.04,0.0,174201,Half fillet,102
+trout,Trout (cooked),protein-source,168.0,23.8,0.0,0.0,7.38,0.0,1.65,70.0,61.0,450.0,30.0,0.36,30.0,0.59,0.1,173718,One fillet,109
+mackerel,Mackerel (cooked),protein-source,262.0,23.85,0.0,0.0,17.81,,4.18,75.0,83.0,401.0,15.0,1.57,97.0,0.15,0.0,175120,One fillet,112
+anchovies,Anchovies (canned),protein-source,210,26.94,0.0,2.41,9.85,,,,5403.0,297.8,239.8,2.69,227.6,,,2747652,Five fillets,20
+crab,Crab (cooked),protein-source,83.0,17.88,0.0,0.0,0.74,0.0,0.2,97.0,395.0,259.0,91.0,0.5,36.0,0.02,0.3,174205,Three ounces,85
+scallops,Scallops (cooked),protein-source,111.0,20.54,0.0,5.41,0.84,0.0,0.22,41.0,667.0,314.0,10.0,0.58,37.0,0.01,0.0,167742,Three ounces,85
+bacon,Bacon (cooked),protein-source,548.0,35.73,0.0,1.35,43.27,0.0,14.19,107.0,2193.0,539.0,10.0,1.49,30.0,4.09,0.1,167914,Three slices,34
+ham,"Ham (lean, roasted)",protein-source,145.0,20.93,0.0,1.5,5.53,0.0,1.81,53.0,1203.0,287.0,8.0,1.48,14.0,0.48,0.0,167871,Three ounces,85
+chicken-thigh,Chicken thigh (roasted),protein-source,179.0,24.76,0.0,0.0,8.15,0.0,2.31,133.0,106.0,269.0,9.0,1.13,24.0,1.44,3.9,172388,One thigh,111
+lamb-loin,Lamb loin (cooked),protein-source,199.0,29.31,0.0,0.0,8.24,,3.58,114.0,55.0,189.0,21.0,2.34,22.0,0.31,0.0,173811,Three ounces,85
+artichoke,Artichoke (cooked),veg,53.0,2.89,5.7,11.95,0.34,0.99,0.08,0.0,60.0,286.0,21.0,0.61,42.0,0.1,14.8,168386,One medium,120
+leek,Leek (raw),veg,61.0,1.5,1.8,14.15,0.3,3.9,0.04,0.0,20.0,180.0,59.0,2.1,28.0,0.07,47.0,169246,One leek,89
+celery,Celery (raw),veg,16,0.49,1.6,3.32,0.16,,,,97.21,265.2,46.28,0.0,10.93,,,2346405,One stalk,40
+radish,Radish (raw),veg,16.0,0.68,1.6,3.4,0.1,1.86,0.03,0.0,39.0,233.0,25.0,0.34,10.0,0.02,1.3,169276,One cup,116
+turnip,Turnip (raw),veg,28.0,0.9,1.8,6.43,0.1,3.8,0.01,0.0,67.0,191.0,30.0,0.3,11.0,0.01,0.1,170465,One cup,130
+pumpkin,Pumpkin (cooked),veg,20.0,0.72,1.1,4.9,0.07,2.08,0.04,0.0,1.0,230.0,15.0,0.57,9.0,0.0,0.8,168449,Half cup,123
+butternut-squash,Butternut squash (cooked),veg,40.0,0.9,3.2,10.49,0.09,1.97,0.02,0.0,4.0,284.0,41.0,0.6,29.0,0.01,1.0,169296,One cup,205
+okra,Okra (cooked),veg,22.0,1.87,2.5,4.51,0.21,2.4,0.04,0.0,6.0,135.0,77.0,0.28,36.0,0.04,40.0,169261,Half cup,80
+bok-choy,Bok choy (raw),veg,13,1.02,1.26,3.51,0.23,,,,14.27,227.8,61.93,0.44,13.64,,,2685572,One cup,70
+swiss-chard,Swiss chard (raw),veg,19.0,1.8,1.6,3.74,0.2,1.1,0.03,0.0,213.0,379.0,51.0,1.8,81.0,0.06,830.0,169991,One cup,36
+collard-greens,Collard greens (cooked),veg,33.0,2.71,4.0,5.65,0.72,0.4,0.05,0.0,15.0,117.0,141.0,1.13,21.0,0.07,406.6,170407,One cup,190
+arugula,Arugula (raw),veg,25.0,2.58,1.6,3.65,0.66,2.05,0.09,0.0,27.0,369.0,160.0,1.46,47.0,0.13,108.6,169387,One cup,20
+watercress,Watercress (raw),veg,11.0,2.3,0.5,1.29,0.1,0.2,0.03,0.0,41.0,330.0,120.0,0.2,21.0,0.01,250.0,170068,One cup,34
+fennel,Fennel (raw),veg,31,0.92,2.05,5.49,0.14,,,,49.03,332.4,41.3,0.0,14.98,,,2747655,One bulb,97
+alfalfa-sprouts,Alfalfa sprouts (raw),veg,23.0,3.99,1.9,2.1,0.69,0.2,0.07,0.0,6.0,79.0,32.0,0.96,27.0,0.23,30.5,168384,One cup,33
+bean-sprouts,"Bean sprouts (mung, raw)",veg,30.0,3.04,1.8,5.94,0.18,4.13,0.05,0.0,6.0,149.0,13.0,0.91,21.0,0.04,33.0,169957,One cup,104
+apricots,Apricots (raw),fruit,48.0,1.4,2.0,11.12,0.39,9.24,0.03,0.0,1.0,259.0,13.0,0.39,10.0,0.08,3.3,171697,Three apricots,105
+blackberries,Blackberries (raw),fruit,43,1.53,5.3,9.6,0.5,,,,1.55,167.4,15.45,0.21,20.58,,,2727581,One cup,144
+raspberries,Raspberries (raw),fruit,52,1.01,6.5,12.9,0.19,,,,0.0,155.8,16.41,0.45,19.15,,,2346410,One cup,123
+cranberries,Cranberries (raw),fruit,46.0,0.46,3.6,11.97,0.13,4.27,0.01,0.0,2.0,80.0,8.0,0.23,6.0,0.03,5.0,171722,One cup,100
+plums,Plums (raw),fruit,46.0,0.7,1.4,11.42,0.28,9.92,0.02,0.0,0.0,157.0,6.0,0.17,7.0,0.04,6.4,169949,Two plums,132
+figs,Figs (raw),fruit,74.0,0.75,2.9,19.18,0.3,16.26,0.06,0.0,1.0,232.0,35.0,0.37,17.0,0.14,4.7,173021,Two figs,100
+cantaloupe,Cantaloupe,fruit,34.0,0.82,0.8,8.16,0.18,,,,30.0,157.0,9.0,0.38,13.0,,2.7,746770,One cup,160
+passion-fruit,Passion fruit,fruit,97.0,2.2,10.4,23.38,0.7,11.2,0.06,0.0,28.0,348.0,12.0,1.6,29.0,0.41,0.7,169108,Two fruits,36
+guava,Guava,fruit,68.0,2.55,5.4,14.32,0.95,8.92,0.27,0.0,2.0,417.0,18.0,0.26,22.0,0.29,2.6,173044,One fruit,55
+papaya,Papaya,fruit,43.0,0.47,1.7,10.82,0.26,7.82,0.08,0.0,8.0,182.0,20.0,0.25,21.0,0.01,2.6,169926,One cup,145
+lemon,Lemon (raw),fruit,29.0,1.1,2.8,9.32,0.3,2.5,0.04,0.0,2.0,138.0,26.0,0.6,8.0,0.06,0.0,167746,One lemon,58
+coconut,Coconut (raw meat),nut-seed,354.0,3.33,9.0,15.23,33.49,6.23,29.7,0.0,20.0,356.0,14.0,2.43,32.0,0.37,0.2,170169,One cup shredded,80
+olives,Olives (ripe),veg,81.0,0.97,2.5,5.61,6.87,0.0,0.91,0.0,735.0,9.0,94.0,3.32,4.0,0.54,1.4,169095,Five olives,33
+pine-nuts,Pine nuts,nut-seed,673.0,13.69,3.7,13.08,68.37,3.59,4.9,0.0,2.0,597.0,16.0,5.53,251.0,33.15,53.9,170591,Two tablespoons,18
+pecans,Pecans,nut-seed,691.0,9.17,9.6,13.86,71.97,3.97,6.18,0.0,0.0,410.0,70.0,2.53,121.0,20.63,3.5,170182,One ounce,28
+macadamia,Macadamia nuts,nut-seed,718,7.79,7.56,24.09,64.93,,,,0.0,372.6,52.71,1.88,106.8,,,2515378,One ounce,28
+peanuts,Peanuts (roasted),nut-seed,587.0,24.35,8.4,21.26,49.66,4.9,7.72,0.0,6.0,634.0,58.0,1.58,178.0,9.69,0.0,173806,One ounce,28
+sesame-seeds,Sesame seeds,nut-seed,573.0,17.73,11.8,23.45,49.67,0.3,6.96,0.0,11.0,468.0,975.0,14.55,351.0,21.38,0.0,170150,One tablespoon,9
+poppy-seeds,Poppy seeds,nut-seed,525.0,17.99,19.5,28.13,41.56,2.99,4.52,0.0,26.0,719.0,1438.0,9.76,347.0,28.3,0.0,171330,One tablespoon,9
+silken-tofu,Silken tofu,legume,62.0,6.9,0.1,2.4,2.7,1.27,0.41,0.0,36.0,194.0,32.0,1.03,27.0,,0.04,172461,Half cup,126
+orange-juice,Orange juice (fresh),drink,45.0,0.7,0.2,10.4,0.2,8.4,0.02,0.0,1.0,200.0,11.0,0.2,11.0,0.03,0.1,169098,One cup,248
+apple-juice,Apple juice,drink,46.0,0.1,0.2,11.3,0.13,9.62,0.02,0.0,4.0,101.0,8.0,0.12,5.0,0.03,0.0,167771,One cup,248
+potato-chips,Potato chips,treat,532.0,6.39,3.1,53.83,33.98,0.33,3.4,0.0,527.0,1196.0,21.0,1.28,63.0,7.82,22.1,169677,One ounce,28
+honey,Honey,treat,304.0,0.3,0.2,82.4,0.0,82.12,0.0,0.0,4.0,52.0,6.0,0.42,2.0,0.0,0.0,169640,One tablespoon,21
+maple-syrup,Maple syrup,treat,260.0,0.04,0.0,67.04,0.06,60.46,0.01,0.0,12.0,212.0,102.0,0.11,21.0,0.02,0.0,169661,One tablespoon,20
+pizza-cheese,Cheese pizza (regular crust),prepared,266.0,11.39,2.3,33.33,9.69,3.58,4.46,17.0,598.0,172.0,188.0,2.48,24.0,1.37,6.7,173292,One slice,107
+cheeseburger,Cheeseburger (fast food),prepared,310.0,17.29,1.7,24.07,15.97,4.67,6.87,51.0,481.0,210.0,114.0,2.57,24.0,1.14,4.6,170294,One burger,113
+french-fries,French fries,prepared,312,3.43,3.8,41.4,14.7,0.3,2.34,0.0,210,579,18.0,0.81,35.0,4.95,0.0,2709461,Medium serving,117
+fried-chicken,Fried chicken (breast),prepared,260.0,24.84,0.3,8.99,13.2,0.0,3.52,85.0,275.0,201.0,20.0,1.25,24.0,2.78,2.4,171475,One breast,140
+hot-dog,Hot dog with bun,prepared,296,10.8,0.8,23.7,17.4,3.92,6.74,32.0,681,236,72.0,2.15,17.0,1.22,23.0,2707056,One hot dog,98
+mac-and-cheese,Macaroni and cheese,prepared,164.0,6.68,1.2,23.1,4.99,1.57,1.64,8.0,460.0,80.0,85.0,1.17,15.0,0.75,0.09,169770,One cup,200
+spaghetti-tomato,Spaghetti with tomato sauce,prepared,130,4.0,1.9,24.0,1.8,,,,,,,,,,,,One cup,200
+fried-rice,Fried rice (with egg),prepared,174.0,3.84,1.0,32.5,3.19,,0.49,,361.0,69.0,11.0,0.46,9.7,1.0,,334536,One cup,163
+scrambled-eggs,Scrambled eggs,prepared,149.0,9.99,0.0,1.61,10.98,1.39,3.33,277.0,145.0,132.0,66.0,1.31,11.0,2.07,4.0,172187,Two eggs,110
+pancakes,Pancakes,prepared,227.0,6.4,3.3,28.3,9.7,,2.12,59.0,439.0,132.0,219.0,1.8,16.0,3.91,26.0,175009,One pancake,77
+waffles,Waffles,prepared,285.0,6.47,2.2,42.98,9.7,4.91,1.53,14.0,638.0,125.0,308.0,5.61,23.0,1.8,7.8,175038,One waffle,75
+blueberry-muffin,Blueberry muffin,prepared,375.0,4.49,1.1,53.0,16.07,31.47,2.84,30.0,336.0,121.0,44.0,1.3,10.0,6.91,39.2,172765,One muffin,113
+donut-glazed,Glazed donut,prepared,421.0,6.14,2.1,47.93,22.7,22.75,9.45,30.0,316.0,102.0,101.0,2.38,17.0,3.23,11.5,172758,One donut,60
+chocolate-chip-cookie,Chocolate chip cookie,prepared,492,5.1,2.0,65.4,24.7,32.9,8.09,0.0,311,171,21.0,5.58,41.0,7.52,29.0,2707909,One cookie,16
+brownie,Brownie,prepared,405.0,4.8,2.1,63.9,16.3,36.61,4.24,17.0,286.0,149.0,29.0,2.25,31.0,2.09,6.5,172713,One brownie,56
+cheesecake,Cheesecake,prepared,274.0,5.5,1.9,35.5,12.7,,6.69,29.0,380.0,211.0,172.0,0.47,19.0,0.65,12.0,172712,One slice,125
+apple-pie,Apple pie,prepared,265.0,2.4,1.9,37.1,12.5,,3.05,0.0,211.0,79.0,7.0,1.12,7.0,3.13,20.0,175012,One slice,125
+grilled-cheese,Grilled cheese sandwich,prepared,343,11.0,1.2,28.1,20.8,4.51,10.0,48.0,822,139,496,2.01,25.0,2.49,38.0,2705801,One sandwich,120
+chicken-nuggets,Chicken nuggets,prepared,326.0,16.46,1.0,14.31,22.55,0.08,4.79,50.0,708.0,250.0,11.0,0.62,22.0,9.04,8.0,170725,Six nuggets,96
+instant-noodles,Instant noodles (prepared),prepared,66.0,1.53,0.4,9.04,2.64,0.3,1.22,0.0,282,27.0,6.0,0.62,5.0,0.32,10.0,2709152,One package,250
+lasagna,Lasagna with meat,prepared,139,7.45,1.6,16.2,4.97,3.33,2.32,16.0,390,207,82.0,0.73,20.0,0.35,12.0,2708750,One cup,250
+oatmeal-cooked,Oatmeal (cooked with water),grain,71.0,2.54,1.7,12.0,1.52,0.27,0.31,0.0,4.0,70.0,9.0,0.9,27.0,0.54,0.3,173905,One cup,234
+corn-flakes,Corn flakes,prepared,384.0,5.9,2.7,88.01,0.91,7.84,0.23,0.0,571.0,107.0,2.0,19.4,7.0,0.28,0.0,174648,One cup,28
+oysters,Oysters (cooked),protein-source,102.0,11.42,0.0,5.45,3.42,1.23,0.95,79.0,166.0,139.0,116.0,9.21,35.0,0.06,2.0,171980,Six oysters,84
+mussels,Mussels (cooked),protein-source,172.0,23.8,0.0,7.39,4.48,,0.85,56.0,369.0,268.0,33.0,6.72,37.0,0.04,0.0,174217,One cup,150
+clams,Clams (cooked),protein-source,148.0,25.55,0.0,5.13,1.95,,0.19,67.0,1202.0,628.0,92.0,2.81,18.0,0.03,0.0,171975,Three ounces,85
+squid,Squid (cooked),protein-source,175.0,17.94,0.0,7.79,7.48,,1.88,260.0,306.0,279.0,39.0,1.01,38.0,1.47,9.0,171982,Three ounces,85
+lobster,Lobster (cooked),protein-source,89.0,19.0,0.0,0.0,0.86,0.0,0.21,146.0,486.0,230.0,96.0,0.29,43.0,0.03,0.0,174209,One tail,145
+catfish,Catfish (cooked),protein-source,144.0,18.44,0.0,0.0,7.19,0.0,1.59,66.0,119.0,366.0,9.0,0.28,23.0,0.97,2.5,175166,One fillet,140
+flounder,Flounder (cooked),protein-source,86.0,15.24,0.0,0.0,2.37,0.0,0.54,56.0,363.0,197.0,25.0,0.23,22.0,0.06,0.1,174197,One fillet,150
+smoked-salmon,Smoked salmon,protein-source,117.0,18.28,0.0,0.0,4.32,0.0,0.93,23.0,672.0,175.0,11.0,0.85,18.0,0.47,0.1,173687,Two ounces,57
+pork-chop,Pork chop (cooked),protein-source,196.0,26.62,0.0,0.0,9.14,0.0,3.16,73.0,44.0,357.0,7.0,0.63,26.0,0.88,0.0,167841,One chop,145
+salami,Salami (hard),protein-source,336,22.0,0.0,2.0,26.0,,12.98,,,,,,,3.56,0.36,2759005,One ounce,28
+pepperoni,Pepperoni,protein-source,500,19.0,1.2,3.0,43.0,,15.84,,,,,,,4.1,0.34,2759006,One ounce,28
+duck-breast,Duck breast (roasted),protein-source,201,23.0,0.0,0.0,11.0,,,,,,,,,,,,Half breast,170
+corned-beef,Corned beef (canned),protein-source,250.0,27.1,0.0,0.0,14.93,0.0,6.18,86.0,897.0,136.0,12.0,2.08,14.0,0.42,1.6,170602,Three ounces,85
+swiss-cheese,Swiss cheese,protein-source,393.0,27.0,0.0,1.44,31.0,,18.2,93.0,185.0,71.0,890.0,0.13,33.4,0.73,1.4,746767,One slice,28
+provolone,Provolone,protein-source,351.0,25.58,0.0,2.14,26.62,0.56,17.08,69.0,727.0,138.0,756.0,0.52,28.0,0.49,2.2,170850,One slice,28
+monterey-jack,Monterey Jack,protein-source,373,22.62,0.0,1.9,32.63,,19.16,99.76,662.2,82.94,714.6,0.0,29.6,0.74,,2647438,One slice,28
+colby,Colby,protein-source,394.0,23.76,0.0,2.57,32.11,0.52,20.22,95.0,604.0,127.0,685.0,0.76,26.0,0.68,2.7,173416,One slice,28
+gruyere,Gruyère,protein-source,413.0,29.81,0.0,0.36,32.34,0.36,18.91,110.0,714.0,81.0,1011.0,0.17,36.0,1.3,2.7,171242,One ounce,28
+goat-cheese,Goat cheese (soft),protein-source,264.0,18.52,0.0,0.0,21.08,0.0,14.57,46.0,459.0,26.0,140.0,1.9,16.0,0.5,1.8,173435,One ounce,28
+mascarpone,Mascarpone,protein-source,429.0,3.57,0.0,3.57,42.86,4.64,30.36,,54.0,,143.0,0.0,,,,2289625,Two tablespoons,30
+yogurt-plain,"Yogurt (plain, whole milk)",protein-source,61.0,3.47,0.0,4.66,3.25,4.66,2.1,13.0,46.0,155.0,121.0,0.05,12.0,0.07,0.2,171284,One cup,245
+romaine,Romaine lettuce,veg,17.0,1.23,2.1,3.29,0.3,1.19,0.04,0.0,8.0,247.0,33.0,0.97,14.0,0.05,102.5,169247,One cup,47
+iceberg,Iceberg lettuce,veg,14,0.74,1.2,3.37,0.07,,,,16.11,139.3,14.24,0.03,6.31,,20.5,2346388,One cup,72
+shiitake,Shiitake (cooked),veg,56.0,1.56,2.1,14.39,0.22,3.84,0.05,0.0,4.0,117.0,3.0,0.44,14.0,0.03,0.0,168437,Five caps,45
+portobello,Portobello (grilled),veg,29.0,3.28,2.2,4.44,0.58,2.26,0.06,0.0,11.0,437.0,3.0,0.4,13.0,0.23,0.0,169243,One cap,85
+oyster-mushroom,Oyster mushroom (raw),veg,33.0,3.31,2.3,6.09,0.41,1.11,0.06,0.0,18.0,420.0,3.0,1.33,18.0,0.12,0.0,168580,One cup,86
+bamboo-shoots,Bamboo shoots (canned),veg,19.0,1.72,1.4,3.22,0.4,1.89,0.09,0.0,7.0,80.0,8.0,0.32,4.0,0.15,0.0,169212,Half cup,73
+water-chestnuts,Water chestnuts,veg,97.0,1.4,3.0,23.94,0.1,4.8,0.03,0.0,14.0,584.0,11.0,0.06,22.0,0.03,0.3,170066,One cup,100
+lotus-root,Lotus root (raw),veg,74.0,2.6,4.9,17.23,0.1,,0.03,0.0,40.0,556.0,45.0,1.16,23.0,0.01,0.0,169250,One cup,95
+taro,Taro (cooked),veg,142.0,0.52,5.1,34.6,0.11,0.49,0.02,0.0,15.0,484.0,18.0,0.72,30.0,0.03,1.2,168486,Half cup,110
+parsnip,Parsnip (raw),veg,75,1.27,5.35,19.29,0.54,,,,0.49,492.6,44.16,0.51,22.0,,,2747659,One cup,133
+rutabaga,Rutabaga (cooked),veg,30.0,0.93,1.8,6.84,0.18,3.95,0.03,0.0,5.0,216.0,18.0,0.18,10.0,0.04,0.2,168455,One cup,170
+endive,Endive (raw),veg,17.0,1.25,3.1,3.35,0.2,0.25,0.05,0.0,22.0,314.0,52.0,0.83,15.0,0.07,231.0,168412,One head,90
+scallions,Scallions (raw),veg,32.0,1.83,2.6,7.34,0.19,2.33,0.03,0.0,16.0,276.0,72.0,1.48,20.0,0.07,207.0,170005,One stalk,25
+grapefruit,Grapefruit,fruit,42,0.8,0.65,10.7,0.1,,,,0.0,155.9,21.36,0.0,9.58,,0.1,2758977,One half,123
+tangerines,Tangerine,fruit,53.0,0.81,1.8,13.34,0.31,10.58,0.04,0.0,2.0,166.0,37.0,0.15,12.0,0.05,0.0,169105,One medium,88
+lime,Lime,fruit,30.0,0.7,2.8,10.54,0.2,1.69,0.02,0.0,2.0,102.0,33.0,0.6,6.0,0.04,0.6,168155,One lime,67
+lychee,Lychee,fruit,66.0,0.83,1.3,16.5,0.44,15.2,0.1,0.0,1.0,171,5.0,0.31,10.0,0.07,0.0,2709240,Ten lychees,100
+dragon-fruit,Dragon fruit,fruit,68.0,0.68,1.8,16.2,0.21,12.0,0.05,0.0,1.0,206,13.0,0.12,14.0,0.04,0.0,2709234,One cup,227
+persimmon,Persimmon,fruit,70.0,0.58,3.6,18.6,0.19,12.5,0.02,0.0,1.0,161,8.0,0.15,9.0,0.04,0.0,2709259,One medium,168
+nectarine,Nectarine,fruit,39.0,1.06,1.5,9.18,0.28,,0.0,,13.0,131.0,2.0,0.3,8.8,0.0,2.0,327357,One medium,142
+mulberry,Mulberry,fruit,43.0,1.44,1.7,9.8,0.39,8.1,0.03,0.0,10.0,194.0,39.0,1.85,18.0,0.21,7.8,169913,One cup,140
+plantain,Plantain (raw),fruit,122,1.3,1.7,31.9,0.35,17.5,0.0,0.0,4.0,487,3.0,0.55,36.0,0.0,0.0,2709560,One medium,179
+starfruit,Star fruit,fruit,31.0,1.04,2.8,6.73,0.33,3.98,0.02,0.0,2.0,133.0,3.0,0.08,10.0,0.16,0.0,171715,One medium,91
+millet,Millet (cooked),grain,119.0,3.51,1.3,23.67,1.0,0.13,0.17,0.0,2.0,62.0,3.0,0.63,44.0,0.48,0.3,168871,One cup,174
+amaranth,Amaranth (cooked),grain,102.0,3.8,2.1,18.69,1.58,,,,6.0,135.0,47.0,2.1,65.0,,0.02,170683,One cup,246
+wheat-germ,Wheat germ (raw),grain,360.0,23.15,13.2,51.8,9.72,,1.67,0.0,12.0,892.0,39.0,6.26,239.0,5.29,0.0,168892,Two tablespoons,14
+oat-bran,Oat bran (raw),grain,246.0,17.3,15.4,66.22,7.03,1.45,1.33,0.0,4.0,566.0,58.0,5.41,235.0,2.65,3.2,168872,Half cup,47
+cassava,Cassava (raw),veg,160.0,1.36,1.8,38.06,0.28,1.7,0.07,0.0,14.0,271.0,16.0,0.27,21.0,0.03,1.9,169985,Half cup,68
+yam,Yam (raw),veg,118.0,1.53,4.1,27.88,0.17,0.5,0.04,0.0,9.0,816.0,17.0,0.54,21.0,0.06,2.3,170071,One cup,150
+peaches,Peach (raw),fruit,42.0,0.91,1.5,10.1,0.27,,,,13.0,122.0,4.0,0.34,8.0,,3.0,325430,One medium,150
+olive-oil,Olive oil,condiment,884,0.0,0.0,0.0,100.0,,15.4,,,,,,,8.4,,748608,One tablespoon,13.5
+butter,Butter,condiment,717.0,0.85,0.0,0.06,81.11,0.06,51.37,215.0,643.0,24.0,24.0,0.02,2.0,2.17,7.0,173410,One tablespoon,14
+coconut-oil,Coconut oil,condiment,833.0,0.0,0.0,0.84,99.1,,82.5,,0.0,0.0,1.0,0.05,0.0,1.68,0.6,330458,One tablespoon,13.5
+avocado-oil,Avocado oil,condiment,884.0,0.0,0.0,0.0,100.0,,11.56,,0.0,0.0,0.0,0.0,0.0,12.53,0.0,173573,One tablespoon,13.5
+mayonnaise,Mayonnaise,condiment,786.0,0.0,0.0,0.0,78.57,0.0,10.71,,536.0,,0.0,0.0,,,,2009400,One tablespoon,14
+ketchup,Ketchup,condiment,117.0,1.11,0.3,26.8,0.55,,,,949.0,249.0,14.0,0.43,13.5,,,747693,One tablespoon,17
+mustard,Mustard (yellow),condiment,61.0,4.25,4.3,5.3,3.38,,0.25,,1100.0,150.0,63.0,1.59,47.7,0.42,1.5,326698,One teaspoon,5
+soy-sauce,Soy sauce,condiment,53.0,8.14,0.8,4.93,0.57,0.4,0.07,0.0,5490.0,435,33.0,1.45,74.0,0.23,0.0,2707442,One tablespoon,16
+hot-sauce,Hot sauce (tabasco-style),condiment,12.0,1.29,0.6,0.8,0.76,0.13,0.11,0.0,633.0,128.0,12.0,1.16,12.0,0.4,0.2,174528,One teaspoon,5
+vinegar,Vinegar (distilled),condiment,18.0,0.0,0.0,0.04,0.0,0.04,0.0,0.0,2.0,2.0,6.0,0.03,1.0,0.0,0.0,172237,One tablespoon,15
+balsamic-vinegar,Balsamic vinegar,condiment,88.0,0.49,0.0,17.03,0.0,14.95,0.0,,23.0,112.0,27.0,0.72,12.0,,,172241,One tablespoon,16
+sriracha,Sriracha,condiment,93.0,1.93,2.2,19.16,0.93,15.11,,,2124.0,321.0,18.0,1.64,16.0,,10.9,171186,One teaspoon,9
+tahini,Tahini,condiment,592.0,17.4,4.7,21.5,53.01,,7.42,0.0,35.0,459.0,141.0,4.42,95.0,22.81,0.0,168604,Two tablespoons,30
+miso,Miso paste,condiment,198,12.8,5.4,25.4,6.01,6.2,1.02,0.0,3730.0,210,57.0,2.49,48.0,2.48,0.0,2707439,One tablespoon,17
+nutritional-yeast,Nutritional yeast,condiment,325,40.4,26.9,41.2,7.61,0.0,1.0,0.0,51.0,955,30.0,2.17,54.0,0.02,0.0,2710005,Two tablespoons,10
+salsa,"Salsa (tomato, canned)",condiment,34.0,1.44,1.8,6.74,0.19,3.81,0.02,0.0,656,258,28.0,0.42,15.0,0.07,0.0,2709736,Two tablespoons,36
+almond-butter,Almond butter,condiment,614,20.79,9.72,21.24,53.04,,4.25,,1.0,745.4,263.8,4.11,267.8,12.58,0.0,2262074,Two tablespoons,32
+jam-strawberry,Strawberry jam,condiment,278.0,0.37,1.1,68.86,0.07,48.5,0.01,0.0,32.0,77.0,20.0,0.49,4.0,0.0,0.0,169641,One tablespoon,20
+marinara,Marinara sauce (jarred),condiment,51.0,1.41,1.8,8.05,1.48,5.5,0.17,2.0,419,319,27.0,0.78,18.0,0.43,0.0,2709745,Half cup,125
+pesto,Pesto,condiment,580,8.61,1.0,5.67,59.2,0.7,10.3,16.0,988,199,207,1.87,61.0,9.58,0.0,2710175,Two tablespoons,30
+guacamole,Guacamole,condiment,200.0,0.0,3.3,6.67,16.67,,3.33,,500.0,300.0,,,,,,2642367,Two tablespoons,30
+half-and-half,Half-and-half,condiment,131,3.13,0.0,4.3,11.5,4.13,7.03,35.0,61.0,132,107,0.05,10.0,0.47,0.0,2705594,One tablespoon,15
+cheerios,Cheerios (plain),prepared,372.0,12.4,10.1,73.2,6.6,4.5,1.6,0.0,497.0,633.0,357.0,28.9,114.0,2.19,2.0,173884,One cup,28
+granola-bar,Granola bar (chewy),prepared,443.0,7.4,4.6,67.3,17.2,,7.25,0.0,278.0,325.0,105.0,2.56,74.0,5.02,0.0,167954,One bar,40
+protein-bar,Protein bar,prepared,412.0,30.34,7.3,38.4,15.17,15.17,3.38,3.0,436.0,793.0,322.0,5.4,71.0,4.67,350.6,173158,One bar,60
+rice-cake,Rice cake (plain),prepared,405.0,7.0,2.1,78.0,6.1,3.7,,,,,,,,,,517560,One cake,9
+gatorade,Gatorade (original),drink,26.0,0.0,0.0,6.43,0.0,5.24,0.0,0.0,39.0,15.0,1.0,0.05,0.0,0.0,0.0,2710769,One bottle,591
+pedialyte,Pedialyte,drink,10.0,0.0,0.0,2.45,0.0,2.45,0.0,0.0,101.0,77.0,10.0,0.0,1.0,0.0,0.0,169883,One liter,1000
+coconut-water,Coconut water,drink,19.0,0.72,1.1,3.71,0.2,2.61,0.18,0.0,105.0,250.0,24.0,0.29,25.0,0.0,0.0,170174,One cup,240
+kombucha,Kombucha,drink,17.0,1.13,0.0,3.01,0.0,3.01,,,0.0,,,,,,,516534,One bottle,414
+orange-soda,Orange soda,drink,3.0,0.0,0.0,0.63,0.0,0.63,,,36.0,,,,,,,2109498,One can,355
+root-beer,Root beer,drink,41.0,0.0,0.0,10.6,0.0,10.6,0.0,0.0,13.0,1.0,5.0,0.05,1.0,0.0,0.0,171871,One can,355
+vanilla-latte,Vanilla latte (16 oz),drink,42.0,1.82,0.0,6.06,0.91,5.76,0.61,,55.0,182.0,61.0,0.0,,,,2455932,One cup,473
+frappuccino,Coffee frappuccino (16 oz),drink,63.0,2.19,0.2,11.44,1.09,10.95,0.73,,34.0,,73.0,0.09,,,,497084,One cup,473
+matcha-latte,Matcha latte,drink,33,1.6,0.2,5.6,0.9,,,,,,,,,,,,One cup,350
+kimchi,Kimchi,condiment,15.0,1.1,1.6,2.4,0.5,1.06,0.07,0.0,498.0,151.0,33.0,2.5,14.0,0.1,43.6,170392,Half cup,75
+sauerkraut,Sauerkraut,condiment,19.0,0.91,2.9,4.28,0.14,1.78,0.03,0.0,661.0,170.0,30.0,1.47,13.0,0.03,13.0,169279,Half cup,71
+coconut-milk,Coconut milk (canned),condiment,197.0,2.02,0.0,2.81,21.33,,18.91,0.0,13.0,220.0,18.0,3.3,46.0,0.23,0.0,170173,Half cup,120
+light-coconut-milk,Coconut milk (light),condiment,62.5,0.0,0.0,1.25,6.25,1.25,5.0,0.0,25.0,,0.0,0.0,,,,,One third cup (80 mL),80
+seaweed-nori,Nori (dried),condiment,250,25.0,21.0,40.0,2.0,,,,,,,,,,,,One sheet,7
+tamarind,Tamarind (pulp),fruit,239,2.8,5.1,62.5,0.6,38.8,0.27,0.0,28.0,628,74.0,2.8,92.0,0.06,0.0,2709269,One tablespoon,16
+jackfruit,Jackfruit (raw),fruit,95.0,1.72,1.5,23.25,0.64,19.08,0.2,0.0,2.0,448.0,24.0,0.23,29.0,0.01,0.0,174687,One cup,165
+durian,Durian,fruit,147.0,1.47,3.8,27.09,5.33,,,0.0,2.0,436.0,6.0,0.43,30.0,,0.2,168192,"One cup, chopped",247
+breadfruit,Breadfruit (raw),veg,103.0,1.07,4.9,27.12,0.23,11.0,0.05,0.0,2.0,490.0,17.0,0.54,25.0,0.05,0.5,171714,One cup,220
+plantain-chips,Plantain chips,treat,531.0,2.28,3.5,63.84,29.59,0.92,8.34,0.0,202.0,786.0,9.0,0.97,71.0,11.48,28.6,173142,One ounce,28
+yuca-fries,Yuca fries,prepared,160.0,1.36,1.8,38.06,0.28,1.7,0.07,0.0,14.0,271.0,16.0,0.27,21.0,0.03,1.9,169985,Half cup,60
+quinoa-flakes,Quinoa flakes,grain,120.0,4.4,2.8,21.3,1.92,0.87,0.23,0.0,7.0,172.0,17.0,1.49,64.0,0.97,0.0,168917,Half cup,40
+sorghum,Sorghum (cooked),grain,329.0,10.62,6.7,72.09,3.46,2.53,0.61,0.0,2.0,363.0,13.0,3.36,165.0,1.49,0.0,169716,One cup,182
+teff,Teff (cooked),grain,101.0,3.87,2.8,19.86,0.65,,,0.0,8.0,107.0,49.0,2.05,50.0,,0.0,168918,One cup,250
+freekeh,Freekeh (cooked),grain,352.0,12.5,11.2,60.0,4.5,1.5,0.0,,0.0,500.0,50.0,1.8,,,,2476063,One cup,160
+spelt,Spelt (cooked),grain,127.0,5.5,3.9,26.44,0.85,,,0.0,5.0,143.0,10.0,1.67,49.0,,0.0,169746,One cup,194
+farro,Farro (cooked),grain,115,4.0,3.0,23.0,1.0,,,,,,,,,,,,One cup,170
+red-cabbage,Red cabbage (raw),veg,31,1.24,2.1,6.79,0.21,,,,11.72,269.1,30.99,0.0,13.3,,32.3,2346408,One cup,89
+napa-cabbage,Napa cabbage,veg,16.0,1.2,1.2,3.23,0.2,1.41,0.04,0.0,9.0,238.0,77.0,0.31,13.0,0.01,42.9,169979,One cup,109
+shallots,Shallots (raw),veg,72.0,2.5,3.2,16.8,0.1,7.87,0.02,0.0,12.0,334.0,37.0,1.2,21.0,0.04,0.8,170499,Two tablespoons,20
+chives,Chives (raw),veg,30.0,3.27,2.5,4.35,0.73,1.85,0.15,0.0,3.0,296.0,92.0,1.6,42.0,0.25,212.7,169994,One tablespoon,3
+horseradish,Horseradish (prepared),condiment,48.0,1.18,3.3,11.29,0.69,7.99,0.09,0.0,420.0,246.0,56.0,0.42,27.0,0.28,1.3,173472,One teaspoon,5
+wakame,Wakame (dried),condiment,45.0,3.03,0.5,9.14,0.64,0.65,0.13,0.0,872.0,50.0,150.0,2.18,107.0,0.01,5.3,170496,Two tablespoons,10
+jicama,Jicama (raw),veg,38.0,0.72,4.9,8.82,0.09,1.8,0.02,0.0,4.0,150.0,12.0,0.6,12.0,0.03,0.3,170073,One cup,120
+chayote,Chayote (raw),veg,19.0,0.82,1.7,4.51,0.13,1.66,0.03,0.0,2.0,125.0,17.0,0.34,12.0,0.02,4.1,170402,One cup,132
+kohlrabi,Kohlrabi (raw),veg,27.0,1.7,3.6,6.2,0.1,2.6,0.01,0.0,20.0,350.0,24.0,0.4,19.0,0.02,0.1,168424,One cup,135
+fennel-bulb,Fennel bulb (raw),veg,31,0.92,2.05,5.49,0.14,,,,49.03,332.4,41.3,0.0,14.98,,,2747655,One cup,87
+froot-loops,Froot Loops,prepared,374,3.5,2.0,86.0,1.2,,,,,,,,,,,,One cup,32
+frosted-flakes,Frosted Flakes,prepared,389.0,4.25,1.2,90.2,0.87,39.27,0.11,0.0,451.0,82.0,3.0,11.6,12.0,0.42,0.2,172990,Three-quarter cup,31
+raisin-bran,Raisin Bran,prepared,317,8.0,10.0,76.0,1.4,,,,,,,,,,,,One cup,60
+special-k,Special K (original),prepared,379,15.0,3.0,76.0,1.0,,,,,,,,,,,,One cup,31
+honey-nut-cheerios,Honey Nut Cheerios,prepared,377,8.5,3.0,81.0,3.5,,,,,,,,,,,,Three-quarter cup,28
+life-cereal,Life (original),prepared,383,9.0,3.2,79.0,5.5,,,,,,,,,,,,Three-quarter cup,32
+rice-krispies,Rice Krispies,prepared,375.0,7.5,0.0,90.0,0.0,10.0,0.0,0.0,500.0,75.0,0.0,28.0,,,,,1½ cups,40
+cinnamon-toast-crunch,Cinnamon Toast Crunch,prepared,414,5.88,5.1,75.2,9.92,29.8,0.74,0.0,539,71.0,327,9.4,18.0,1.8,119,2708450,Three-quarter cup,29
+big-mac,Big Mac,prepared,257.0,11.82,1.6,20.08,14.96,3.97,3.8,36.0,460.0,181.0,116.0,2.0,20.0,,0.21,170720,One burger,219
+double-cheeseburger,Double cheeseburger (fast food),prepared,278,17.0,1.4,20.0,16.0,,,,,,,,,,,,One burger,173
+whopper,Whopper,prepared,226,11.3,1.5,17.3,12.4,4.0,3.97,33.0,342,188,46.0,2.99,18.0,2.83,33.0,2706931,One burger,270
+mcnuggets-10,Chicken nuggets (10-piece),prepared,302.0,15.79,1.0,15.09,19.81,0.08,3.26,44.0,566.0,252.0,11.0,0.89,24.0,5.11,0.11,173297,Ten nuggets,159
+taco-beef,Beef taco (fast food),prepared,226,12.0,3.0,20.0,11.0,,,,,,,,,,,,One taco,102
+burrito-beef,Bean and beef burrito,prepared,206,9.0,3.5,27.0,6.5,,,,,,,,,,,,One burrito,220
+chicken-wrap,Grilled chicken wrap,prepared,252,20.8,1.2,17.3,10.4,1.61,4.02,61.0,574,245,169,1.51,26.0,1.76,27.0,2707017,One wrap,180
+sub-sandwich,6-inch submarine sandwich,prepared,240,11.0,2.5,36.0,6.0,,,,,,,,,,,,One sandwich,163
+fried-fish-sandwich,Fried fish sandwich,prepared,257.0,10.29,1.0,26.69,12.45,3.53,1.95,35.0,602.0,206.0,37.0,1.5,25.0,5.56,13.6,170296,One sandwich,142
+chicken-salad-fast,Grilled chicken salad (fast food),prepared,92,14.0,1.8,3.0,2.5,,,,,,,,,,,,One salad,300
+pistachio-butter,Pistachio butter,condiment,587,17.0,9.0,18.0,51.0,,,,,,,,,,,,Two tablespoons,32
+cashew-butter,Cashew butter,condiment,587,18.0,2.0,28.0,49.0,,,,,,,,,,,,Two tablespoons,32
+walnut-butter,Walnut butter,condiment,653,13.5,4.5,14.0,65.0,,,,,,,,,,,,Two tablespoons,30
+sunflower-butter,Sunflower seed butter,condiment,617.0,17.28,5.7,23.32,55.2,10.54,4.68,0.0,3.0,576.0,64.0,4.12,311.0,9.72,0.0,170155,Two tablespoons,32
+hazelnut-spread,Chocolate hazelnut spread,condiment,539.0,5.41,5.4,62.36,29.73,54.05,28.42,0.0,41.0,407.0,108.0,4.38,64.0,0.0,1.9,168000,Two tablespoons,37
+baby-rice-cereal,Infant rice cereal (prepared),prepared,69,1.4,0.4,14.6,0.2,,,,,,,,,,,,One serving,15
+baby-oatmeal,Infant oatmeal (prepared),prepared,68,2.2,1.0,12.5,0.9,,,,,,,,,,,,One serving,15
+toddler-pouch,Fruit & veggie pouch (toddler),prepared,64.0,0.3,1.4,15.3,0.22,11.6,0.04,0.0,3.0,149.0,8.0,0.2,6.0,0.07,0.8,170952,One pouch,113
+basmati-rice,Basmati rice (cooked),grain,121,3.5,0.4,25.2,0.4,,,,,,,,,,,,One cup,163
+jasmine-rice,Jasmine rice (cooked),grain,129,2.8,0.3,28.2,0.3,,,,,,,,,,,,One cup,158
+arborio-rice,Arborio rice (cooked),grain,130,2.6,0.6,28.4,0.4,,,,,,,,,,,,Half cup,100
+sticky-rice,Sticky rice (cooked),grain,169,3.5,0.9,37.0,0.3,,,,,,,,,,,,Half cup,100
+congee,Rice congee (cooked),grain,39.0,0.8,0.1,8.4,0.08,0.02,0.02,0.0,234,10.0,5.0,0.36,4.0,0.02,16.0,2708418,One cup,240
+naan,Naan bread,prepared,291.0,9.62,2.2,50.43,5.65,3.55,1.39,,465.0,125.0,84.0,3.25,27.0,1.79,0.51,171845,One naan,90
+dosa,Dosa (plain),prepared,168,3.9,1.5,29.5,3.7,,,,,,,,,,,,One dosa,120
+idli,Idli,prepared,134,4.4,1.0,25.0,0.8,,,,,,,,,,,,Two idlis,100
+roti,Roti (whole wheat),prepared,299.0,7.85,9.7,46.13,9.2,2.93,3.31,0.0,298.0,196.0,36.0,2.2,56.0,0.72,3.3,174075,One roti,45
+injera,Injera,prepared,93.0,2.55,2.8,19.4,0.68,1.03,0.18,0.0,226,102,11.0,0.98,43.0,0.22,0.0,2707796,One piece,180
+mochi,Mochi,prepared,147,1.5,0.6,34.0,0.2,,,,,,,,,,,,Two pieces,60
+ugali,Ugali (maize porridge),prepared,125,2.4,1.0,27.0,0.5,,,,,,,,,,,,One cup,250
+fufu,Fufu (cassava),prepared,166,1.5,3.1,33.6,2.99,1.1,0.78,2.0,143,449,31.0,0.43,28.0,0.74,0.0,2709568,One cup,240
+labneh,Labneh,protein-source,202,8.5,0.0,4.5,16.0,,,,,,,,,,,,Two tablespoons,30
+quark,Quark,protein-source,82.0,10.0,0.0,4.55,2.73,0.0,1.82,,27.0,,73.0,0.0,,,,2440192,One cup,250
+halloumi,Halloumi,protein-source,312.0,24.0,0.0,0.0,24.0,0.0,16.0,,1200.0,,720.0,0.0,,,,2071270,One ounce,28
+manchego,Manchego,protein-source,374,27.0,0.0,1.0,29.0,,,,,,,,,,,,One ounce,28
+sunchokes,Sunchokes (Jerusalem artichoke),veg,73.0,2.0,1.6,17.44,0.01,9.6,0.0,0.0,4.0,429.0,14.0,3.4,17.0,0.0,0.1,169236,One cup,150
+banana-blossom,Banana blossom,veg,34,2.6,5.4,5.0,0.2,,,,,,,,,,,,One cup,100
+moringa,Moringa (powder),concentrate,305,28.0,25.0,45.0,6.0,,,,,,,,,,,,One teaspoon,3
+purslane,Purslane (raw),veg,20.0,2.03,0.9,3.39,0.36,,,0.0,45.0,494.0,65.0,1.99,68.0,,0.0,169274,One cup,43
+nopales,"Nopales (cactus pads, raw)",veg,16.0,1.32,2.2,3.33,0.09,1.15,0.02,0.0,21.0,257.0,164.0,0.59,52.0,0.04,5.3,168571,One cup,86
+rhubarb,Rhubarb (raw),veg,21.0,0.9,1.8,4.54,0.2,1.1,0.05,0.0,4.0,288.0,86.0,0.22,12.0,0.1,29.3,167758,One cup,122
+soybean-oil,Soybean oil,condiment,884,0.0,0.0,0.0,100.0,,14.9,,,,,,,50.9,,748366,One tablespoon,13.5
+canola-oil,Canola oil,condiment,884,0.0,0.0,0.0,100.0,,6.61,,,,,,,17.8,,748278,One tablespoon,13.5
+corn-oil,Corn oil,condiment,884,0.0,0.0,0.0,100.0,,13.4,,,,,,,51.9,,748323,One tablespoon,13.5
+sunflower-oil,Sunflower oil (linoleic),condiment,884.0,0.0,0.0,0.0,100.0,0.0,10.3,0.0,0.0,0.0,0.0,0.0,0.0,65.7,5.4,171025,One tablespoon,13.5
+safflower-oil,Safflower oil (linoleic),condiment,884.0,0.0,0.0,0.0,100.0,0.0,6.2,0.0,0.0,0.0,0.0,0.0,0.0,74.62,7.1,171026,One tablespoon,13.5
+sesame-oil,Sesame oil,condiment,884.0,0.0,0.0,0.0,100.0,0.0,14.2,0.0,0.0,0.0,0.0,0.0,0.0,41.3,13.6,171016,One tablespoon,13.5
+peanut-oil,Peanut oil,condiment,884,0.0,0.0,0.0,100.0,,16.2,,,,,,,19.56,4.26,1750348,One tablespoon,13.5
+grapeseed-oil,Grapeseed oil,condiment,884.0,0.0,0.0,0.0,100.0,0.0,9.6,0.0,0.0,0.0,0.0,0.0,0.0,69.6,0.0,171028,One tablespoon,13.5
+beef-tallow,Beef tallow,condiment,902.0,0.0,0.0,0.0,100.0,0.0,49.8,109.0,0.0,0.0,0.0,0.0,0.0,3.1,0.0,171400,One tablespoon,13.5

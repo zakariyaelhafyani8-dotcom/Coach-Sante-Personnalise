@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coach Santé — Nutrition tester</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #16202c; }
+    main { max-width: 960px; margin: 40px auto; padding: 0 20px; }
+    h1 { margin-bottom: 4px; }
+    .hint { color: #5c6b7a; margin-top: 0; }
+    form { background: #fff; border: 1px solid #dce2e8; border-radius: 10px; padding: 20px; }
+    .row { display: flex; gap: 20px; margin: 14px 0; flex-wrap: wrap; }
+    label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+    input, select { padding: 6px 8px; border: 1px solid #c8d2dc; border-radius: 6px; font: inherit; min-width: 160px; }
+    button { padding: 9px 16px; border: 0; border-radius: 6px; background: #1769aa; color: #fff; font: inherit; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    #status { min-height: 20px; font-size: 14px; }
+    #status.error { color: #b3261e; }
+    h2 { font-size: 16px; margin-top: 26px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .card { background: #fff; border: 1px solid #dce2e8; border-radius: 10px; padding: 14px; }
+    .card h3 { font-size: 15px; margin: 0 0 6px; }
+    .card p { margin: 4px 0; font-size: 13px; color: #5c6b7a; }
+    .score { font-weight: 600; color: #1769aa; }
+    a { font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Nutrition recommendation tester</h1>
+    <p class="hint">Select a health profile or force a goal, then get foods matching the profile.</p>
+
+    <form id="form">
+      <div class="row">
+        <label>Profile
+          <select id="profile_id">
+            <option value="">No profile</option>
+          </select>
+        </label>
+        <label>Goal
+          <select id="goal">
+            <option value="">Inferred from profile</option>
+            <option value="weight_loss">weight_loss</option>
+            <option value="maintenance">maintenance</option>
+            <option value="muscle_gain">muscle_gain</option>
+          </select>
+        </label>
+        <label>Diet
+          <select id="diet">
+            <option value="">No restriction</option>
+            <option value="vegetarian">vegetarian</option>
+            <option value="vegan">vegan</option>
+            <option value="halal">halal</option>
+            <option value="gluten_free">gluten_free</option>
+          </select>
+        </label>
+        <label>Top N <input id="top_n" type="number" min="1" max="20" value="5"></label>
+      </div>
+      <div class="row">
+        <label>Excluded categories <input id="excluded" placeholder="treat, condiment"></label>
+        <button type="submit">Recommend foods</button>
+      </div>
+    </form>
+
+    <p id="status"></p>
+    <h2>Recommendations</h2>
+    <div id="results">—</div>
+    <p><a href="/">Back to exercise tester</a></p>
+  </main>
+
+  <script>
+    const form = document.getElementById('form');
+    const statusEl = document.getElementById('status');
+    const resultsEl = document.getElementById('results');
+
+    fetch('/profiles')
+      .then((response) => response.json())
+      .then((profiles) => {
+        const select = document.getElementById('profile_id');
+        profiles.forEach((profile) => {
+          const option = document.createElement('option');
+          option.value = String(profile.id);
+          option.textContent = `Profile ${profile.id}`;
+          select.appendChild(option);
+        });
+      })
+      .catch(() => {
+        statusEl.className = 'error';
+        statusEl.textContent = 'Profiles unavailable.';
+      });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const profileValue = document.getElementById('profile_id').value;
+      const payload = {
+        profile_id: profileValue ? Number(profileValue) : null,
+        goal: document.getElementById('goal').value || null,
+        diet: document.getElementById('diet').value || null,
+        top_n: Number(document.getElementById('top_n').value),
+        excluded_categories: document.getElementById('excluded').value
+          .split(',')
+          .map((value) => value.trim().toLowerCase())
+          .filter(Boolean)
+      };
+      statusEl.className = '';
+      statusEl.textContent = 'Loading…';
+      fetch('/nutrition/recommend', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(async (response) => {
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.detail || 'Request failed');
+          statusEl.textContent = `Goal: ${data.goal}${data.inferred ? ' (inferred)' : ''}`;
+          render(data.items);
+        })
+        .catch((error) => {
+          statusEl.className = 'error';
+          statusEl.textContent = error.message;
+        });
+    });
+
+    function render(rows) {
+      resultsEl.replaceChildren();
+      if (!rows || rows.length === 0) {
+        resultsEl.textContent = 'No recommendation.';
+        return;
+      }
+      const cards = document.createElement('div');
+      cards.className = 'cards';
+      rows.forEach((row) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        const title = document.createElement('h3');
+        title.textContent = row.name;
+        card.appendChild(title);
+        const category = document.createElement('p');
+        category.textContent = `${row.category || 'unknown'} — ${row.serving_label || ''} ${row.serving_g || ''} g`;
+        card.appendChild(category);
+        const macros = document.createElement('p');
+        macros.textContent = [
+          `${row.kcal} kcal`,
+          `${row.protein_g} g protein`,
+          `${row.fiber_g} g fiber`,
+          `${row.carbs_g} g carbs`,
+          `${row.fat_g} g fat`
+        ].join(' · ');
+        card.appendChild(macros);
+        const score = document.createElement('p');
+        score.className = 'score';
+        score.textContent = `Score: ${Number(row.score).toFixed(3)}`;
+        card.appendChild(score);
+        const matched = document.createElement('p');
+        matched.textContent = row.matched;
+        card.appendChild(matched);
+        cards.appendChild(card);
+      });
+      resultsEl.appendChild(cards);
+    }
+  </script>
+</body>
+</html>

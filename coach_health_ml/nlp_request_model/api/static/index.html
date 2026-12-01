@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coach Santé — NLP tester</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #16202c; }
+    main { max-width: 960px; margin: 40px auto; padding: 0 20px; }
+    h1 { margin-bottom: 4px; }
+    .hint { color: #5c6b7a; margin-top: 0; }
+    form { background: #fff; border: 1px solid #dce2e8; border-radius: 10px; padding: 20px; }
+    textarea { width: 100%; min-height: 90px; box-sizing: border-box; padding: 10px; font: inherit; border: 1px solid #c8d2dc; border-radius: 6px; resize: vertical; }
+    .row { display: flex; gap: 20px; margin: 14px 0; flex-wrap: wrap; }
+    label { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+    input, select { width: 90px; padding: 6px 8px; border: 1px solid #c8d2dc; border-radius: 6px; font: inherit; }
+    select#profile_id { width: 360px; max-width: 100%; }
+    input#images_only { width: auto; }
+    button { padding: 9px 16px; border: 0; border-radius: 6px; background: #1769aa; color: #fff; font: inherit; cursor: pointer; }
+    button.secondary { background: #e7eef5; color: #1769aa; }
+    button:disabled { opacity: .6; cursor: wait; }
+    #status { min-height: 20px; font-size: 14px; }
+    #status.error { color: #b3261e; }
+    h2 { font-size: 16px; margin-top: 26px; }
+    pre { background: #fff; border: 1px solid #dce2e8; border-radius: 10px; padding: 16px; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e4e9ee; vertical-align: top; }
+    th { background: #eef3f7; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .card { background: #fff; border: 1px solid #dce2e8; border-radius: 10px; overflow: hidden; }
+    .card img { width: 100%; height: 150px; object-fit: cover; display: block; background: #eef3f7; }
+    .card-body { padding: 12px; }
+    .card h3 { font-size: 15px; margin: 0 0 6px; }
+    .card p { margin: 4px 0; font-size: 13px; color: #5c6b7a; }
+    .card .description { color: #16202c; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .card a { font-size: 12px; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>NLP request tester</h1>
+    <p class="hint">Enter an English fitness request, then parse it or get recommendations.</p>
+
+    <form id="form">
+      <textarea id="text" required>I want a 45 minute beginner dumbbell workout for chest</textarea>
+      <div class="row">
+        <label>Top N <input id="top_n" type="number" min="1" max="20" value="5"></label>
+        <label>Lambda <input id="lambda" type="number" min="0" max="1" step="0.05" placeholder="default"></label>
+        <label>Profile
+          <select id="profile_id">
+            <option value="">No profile</option>
+          </select>
+        </label>
+        <label><input id="images_only" type="checkbox"> Images only</label>
+      </div>
+      <div class="row">
+        <button type="submit" data-mode="parse" class="secondary">Parse</button>
+        <button type="submit" data-mode="recommend">Parse + recommend</button>
+      </div>
+    </form>
+
+    <p id="status"></p>
+    <h2>Parsed JSON</h2>
+    <pre id="parsed">—</pre>
+    <h2>Recommendations</h2>
+    <div id="results">—</div>
+  </main>
+
+  <script>
+    const form = document.getElementById('form');
+    const statusEl = document.getElementById('status');
+    const parsedEl = document.getElementById('parsed');
+    const resultsEl = document.getElementById('results');
+
+    fetch('/profiles')
+      .then((response) => response.json())
+      .then((profiles) => {
+        const select = document.getElementById('profile_id');
+        profiles.forEach((profile) => {
+          const details = [
+            ...Object.entries(profile.hints).map(([key, value]) => `${key}=${value}`),
+            ...profile.excluded.map((value) => `no ${value}`)
+          ];
+          const option = document.createElement('option');
+          option.value = String(profile.id);
+          option.textContent = `Profile ${profile.id}${details.length ? ' — ' + details.join(', ') : ''}`;
+          select.appendChild(option);
+        });
+      })
+      .catch(() => {
+        statusEl.className = 'error';
+        statusEl.textContent = 'Profiles unavailable.';
+      });
+
+    function renderRecommendations(rows) {
+      resultsEl.replaceChildren();
+      if (!rows || rows.length === 0) {
+        resultsEl.textContent = 'No recommendation.';
+        return;
+      }
+      const cards = document.createElement('div');
+      cards.className = 'cards';
+      rows.forEach((row) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        if (row.image_url) {
+          const img = document.createElement('img');
+          img.src = row.image_url;
+          img.alt = row.name || '';
+          img.loading = 'lazy';
+          img.onerror = () => { img.remove(); };
+          card.appendChild(img);
+        }
+        const body = document.createElement('div');
+        body.className = 'card-body';
+        const title = document.createElement('h3');
+        title.textContent = row.name || row.exercise_id || '';
+        body.appendChild(title);
+        if (row.description) {
+          const description = document.createElement('p');
+          description.className = 'description';
+          description.textContent = row.description;
+          body.appendChild(description);
+        }
+        const score = document.createElement('p');
+        score.textContent = `score: ${row.score}`;
+        body.appendChild(score);
+        const matched = document.createElement('p');
+        matched.textContent = row.matched || '';
+        body.appendChild(matched);
+        if (row.image_url) {
+          const link = document.createElement('a');
+          link.href = row.image_url;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.textContent = 'image URL';
+          body.appendChild(link);
+        }
+        card.appendChild(body);
+        cards.appendChild(card);
+      });
+      resultsEl.appendChild(cards);
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const mode = event.submitter.dataset.mode;
+      const payload = {
+        text: document.getElementById('text').value.trim(),
+        top_n: Number(document.getElementById('top_n').value)
+      };
+      const lambdaValue = document.getElementById('lambda').value;
+      if (lambdaValue !== '') payload.lambda = Number(lambdaValue);
+      const profileValue = document.getElementById('profile_id').value;
+      if (profileValue !== '') payload.profile_id = Number(profileValue);
+
+      statusEl.className = '';
+      statusEl.textContent = 'Loading…';
+      document.querySelectorAll('button').forEach((button) => { button.disabled = true; });
+
+      try {
+        const response = await fetch(mode === 'parse' ? '/nlp/parse' : '/nlp/recommend', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(JSON.stringify(data.detail || data));
+        const parsed = mode === 'parse' ? data : data.parsed;
+        parsedEl.textContent = JSON.stringify(parsed, null, 2);
+        renderRecommendations(mode === 'parse' ? [] : data.recommendations);
+        const profileText = payload.profile_id ? ` · profile ${payload.profile_id}` : '';
+        statusEl.textContent = `OK — ${parsed.intent}${profileText}`;
+      } catch (error) {
+        statusEl.className = 'error';
+        statusEl.textContent = `Error: ${error.message}`;
+      } finally {
+        document.querySelectorAll('button').forEach((button) => { button.disabled = false; });
+      }
+    });
+  </script>
+</body>
+</html>

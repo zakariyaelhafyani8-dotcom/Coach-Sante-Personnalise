@@ -1,0 +1,7 @@
+.venv
+__pycache__
+*.pyc
+.git
+notebooks
+datasets/raw/exercise-dataset-main
+*.log
