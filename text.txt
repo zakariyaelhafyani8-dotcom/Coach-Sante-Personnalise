@@ -1,0 +1,1 @@
+j'ai deja tester le modele de recommandation des exercices et va donne une reponse avec image mais apres la fusione de les deux application la recommandation st sans image est ce que possible de returner la recommendation avec image et si possible le faire
