@@ -1,0 +1,172 @@
+name: coach-sante
+
+x-ai-common: &ai-common
+  build:
+    context: ../coach_health_ml
+    dockerfile: Dockerfile
+  volumes:
+    - ../coach_health_ml/models:/app/models:ro
+    - ../coach_health_ml/datasets:/app/datasets:ro
+  restart: unless-stopped
+  networks:
+    - ai-net
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB is required}
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER is required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+    networks:
+      - db-net
+
+  nlp-service:
+    <<: *ai-common
+    image: coach-sante-nlp:1.0.0
+    build:
+      context: ../coach_health_ml
+      dockerfile: Dockerfile
+      args:
+        SERVICE_MODULE: services.nlp_service:app
+        SERVICE_PORT: 8001
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8001/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+
+  exercise-service:
+    <<: *ai-common
+    image: coach-sante-exercise:1.0.0
+    build:
+      context: ../coach_health_ml
+      dockerfile: Dockerfile
+      args:
+        SERVICE_MODULE: services.exercise_service:app
+        SERVICE_PORT: 8002
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8002/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+
+  nutrition-service:
+    <<: *ai-common
+    image: coach-sante-nutrition:1.0.0
+    build:
+      context: ../coach_health_ml
+      dockerfile: Dockerfile
+      args:
+        SERVICE_MODULE: services.nutrition_service:app
+        SERVICE_PORT: 8003
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8003/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+
+  lifestyle-service:
+    <<: *ai-common
+    image: coach-sante-lifestyle:1.0.0
+    build:
+      context: ../coach_health_ml
+      dockerfile: Dockerfile
+      args:
+        SERVICE_MODULE: services.lifestyle_service:app
+        SERVICE_PORT: 8004
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8004/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+
+  backend:
+    build:
+      context: ../gym-tracker/backend
+      dockerfile: Dockerfile
+    image: coach-sante-backend:2.0.0
+    environment:
+      SERVER_PORT: 8080
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:?POSTGRES_DB is required}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:?POSTGRES_USER is required}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-604800000}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-https://localhost}
+      SEED_DEMO_ENABLED: ${SEED_DEMO_ENABLED:-false}
+      NLP_SERVICE_URL: http://nlp-service:8001
+      EXERCISE_SERVICE_URL: http://exercise-service:8002
+      NUTRITION_SERVICE_URL: http://nutrition-service:8003
+      LIFESTYLE_SERVICE_URL: http://lifestyle-service:8004
+      AI_CONNECT_TIMEOUT_MS: ${AI_CONNECT_TIMEOUT_MS:-2000}
+      AI_READ_TIMEOUT_MS: ${AI_READ_TIMEOUT_MS:-8000}
+      AI_MAX_RETRIES: ${AI_MAX_RETRIES:-2}
+      AI_RETRY_BACKOFF_MS: ${AI_RETRY_BACKOFF_MS:-200}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nlp-service:
+        condition: service_healthy
+      exercise-service:
+        condition: service_healthy
+      nutrition-service:
+        condition: service_healthy
+      lifestyle-service:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - backend-net
+      - ai-net
+      - db-net
+
+  frontend:
+    build:
+      context: ../gym-tracker/frontend
+      dockerfile: Dockerfile
+    image: coach-sante-frontend:1.0.0
+    restart: unless-stopped
+    networks:
+      - frontend-net
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./nginx/templates:/etc/nginx/templates:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      - frontend
+      - backend
+    restart: unless-stopped
+    networks:
+      - frontend-net
+      - backend-net
+
+networks:
+  frontend-net:
+  backend-net:
+  ai-net:
+    internal: true
+  db-net:
+    internal: true
+
+volumes:
+  postgres_data:
