@@ -2,7 +2,12 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { FoodItem, NutritionPlan } from '../models/gym.models';
+import {
+  FoodItem,
+  NutritionPlan,
+  NutritionPlanGenerateRequest,
+  NutritionPlanRecommendation
+} from '../models/gym.models';
 
 @Injectable({
   providedIn: 'root'
@@ -22,6 +27,10 @@ export class NutritionService {
 
   getPlans(): Observable<NutritionPlan[]> {
     return this.http.get<NutritionPlan[]>(`${environment.apiUrl}/nutrition/plans`);
+  }
+
+  generatePlan(request: NutritionPlanGenerateRequest): Observable<NutritionPlanRecommendation> {
+    return this.http.post<NutritionPlanRecommendation>(`${environment.apiUrl}/nutrition/plans/generate`, request);
   }
 
   createPlan(plan: NutritionPlan): Observable<NutritionPlan> {

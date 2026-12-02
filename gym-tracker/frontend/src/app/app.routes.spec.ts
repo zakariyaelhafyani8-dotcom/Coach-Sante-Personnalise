@@ -4,7 +4,7 @@ import { routes } from './app.routes';
 describe('application routes', () => {
   it('guards every feature route', () => {
     const featurePaths = [
-      'dashboard', 'analytics', 'workouts', 'exercises', 'profile',
+      'dashboard', 'workout-dashboard', 'analytics', 'workouts', 'exercises', 'profile',
       'coach', 'nutrition', 'lifestyle', 'workout-plans', 'progress',
       'history', 'settings'
     ];

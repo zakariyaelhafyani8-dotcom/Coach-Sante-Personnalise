@@ -68,6 +68,9 @@ public class WorkoutService {
         session.setTitle(dto.getTitle());
         session.setNotes(dto.getNotes());
         session.setDurationMinutes(dto.getDurationMinutes());
+        session.setProgramVersionId(dto.getProgramVersionId());
+        session.setProgramDayId(dto.getProgramDayId());
+        session.setWeekIndex(dto.getWeekIndex());
 
         if (dto.getExercises() != null) {
             int orderIndex = 0;
@@ -119,6 +122,9 @@ public class WorkoutService {
         dto.setTitle(session.getTitle());
         dto.setNotes(session.getNotes());
         dto.setDurationMinutes(session.getDurationMinutes());
+        dto.setProgramVersionId(session.getProgramVersionId());
+        dto.setProgramDayId(session.getProgramDayId());
+        dto.setWeekIndex(session.getWeekIndex());
 
         int totalSets = 0;
         int totalReps = 0;

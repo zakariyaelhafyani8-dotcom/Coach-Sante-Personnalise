@@ -29,6 +29,9 @@ public class MealItem {
     private String mealType = "SNACK";
 
     @Column(nullable = false)
+    private Integer dayIndex = 1;
+
+    @Column(nullable = false)
     private Double servings = 1.0;
 
     private Double kcal;
@@ -57,6 +60,8 @@ public class MealItem {
     public void setCategory(String category) { this.category = category; }
     public String getMealType() { return mealType; }
     public void setMealType(String mealType) { this.mealType = mealType; }
+    public Integer getDayIndex() { return dayIndex; }
+    public void setDayIndex(Integer dayIndex) { this.dayIndex = dayIndex; }
     public Double getServings() { return servings; }
     public void setServings(Double servings) { this.servings = servings; }
     public Double getKcal() { return kcal; }

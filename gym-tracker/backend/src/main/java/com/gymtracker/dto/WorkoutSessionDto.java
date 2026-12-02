@@ -18,6 +18,9 @@ public class WorkoutSessionDto {
 
     private String notes;
     private Integer durationMinutes;
+    private Long programVersionId;
+    private Long programDayId;
+    private Integer weekIndex;
 
     @Valid
     private List<WorkoutExerciseDto> exercises = new ArrayList<>();
@@ -39,6 +42,12 @@ public class WorkoutSessionDto {
     public void setNotes(String notes) { this.notes = notes; }
     public Integer getDurationMinutes() { return durationMinutes; }
     public void setDurationMinutes(Integer durationMinutes) { this.durationMinutes = durationMinutes; }
+    public Long getProgramVersionId() { return programVersionId; }
+    public void setProgramVersionId(Long programVersionId) { this.programVersionId = programVersionId; }
+    public Long getProgramDayId() { return programDayId; }
+    public void setProgramDayId(Long programDayId) { this.programDayId = programDayId; }
+    public Integer getWeekIndex() { return weekIndex; }
+    public void setWeekIndex(Integer weekIndex) { this.weekIndex = weekIndex; }
     public List<WorkoutExerciseDto> getExercises() { return exercises; }
     public void setExercises(List<WorkoutExerciseDto> exercises) { this.exercises = exercises; }
     public Integer getTotalSets() { return totalSets; }

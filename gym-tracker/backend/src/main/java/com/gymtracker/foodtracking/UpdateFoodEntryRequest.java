@@ -1,0 +1,24 @@
+package com.gymtracker.foodtracking;
+
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+import java.math.BigDecimal;
+
+public class UpdateFoodEntryRequest {
+
+    @NotNull(message = "Quantity is required")
+    @DecimalMin(value = "0.000001", message = "Quantity must be greater than zero")
+    @DecimalMax(value = "999999999.999999", message = "Quantity is too high")
+    private BigDecimal quantity;
+
+    @NotBlank(message = "Unit is required")
+    private String unit;
+
+    public BigDecimal getQuantity() { return quantity; }
+    public void setQuantity(BigDecimal quantity) { this.quantity = quantity; }
+    public String getUnit() { return unit; }
+    public void setUnit(String unit) { this.unit = unit; }
+}

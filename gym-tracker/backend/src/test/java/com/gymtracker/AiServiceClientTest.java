@@ -1,13 +1,16 @@
 package com.gymtracker;
 
+import com.gymtracker.ai.AiClientConfig;
 import com.gymtracker.ai.AiClientProperties;
 import com.gymtracker.ai.AiDtos;
 import com.gymtracker.ai.AiServiceClient;
 import com.gymtracker.ai.AiServiceException;
+import com.gymtracker.config.RequestIdFilter;
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
+import org.slf4j.MDC;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
 
@@ -15,6 +18,7 @@ import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -41,7 +45,7 @@ class AiServiceClientTest {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(1000);
         factory.setReadTimeout(1000);
-        return new AiServiceClient(RestClient.builder().requestFactory(factory).build(), props);
+        return new AiServiceClient(new AiClientConfig().aiRestClient(props), props);
     }
 
     @Test
@@ -95,5 +99,31 @@ class AiServiceClientTest {
 
         assertEquals(1, calls.get());
         assertEquals(HttpStatus.UNPROCESSABLE_ENTITY, ex.getStatus());
+    }
+
+    @Test
+    void propagatesRequestIdHeaderToAiService() throws Exception {
+        AtomicReference<String> received = new AtomicReference<>();
+        server = HttpServer.create(new InetSocketAddress(0), 0);
+        server.createContext("/nlp/parse", exchange -> {
+            received.set(exchange.getRequestHeaders().getFirst(RequestIdFilter.HEADER));
+            byte[] payload = "{\"intent\":\"workout_generation\",\"recommender_request\":\"chest\"}".getBytes(StandardCharsets.UTF_8);
+            exchange.getResponseHeaders().add("Content-Type", "application/json");
+            exchange.sendResponseHeaders(200, payload.length);
+            try (OutputStream os = exchange.getResponseBody()) {
+                os.write(payload);
+            }
+        });
+        server.start();
+
+        MDC.put(RequestIdFilter.MDC_KEY, "corr-test-123");
+        try {
+            AiServiceClient client = buildClient(server.getAddress().getPort(), 0);
+            client.parseNlp("chest");
+        } finally {
+            MDC.remove(RequestIdFilter.MDC_KEY);
+        }
+
+        assertEquals("corr-test-123", received.get());
     }
 }

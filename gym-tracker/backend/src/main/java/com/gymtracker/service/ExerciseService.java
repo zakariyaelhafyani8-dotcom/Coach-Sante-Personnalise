@@ -45,6 +45,16 @@ public class ExerciseService {
         return mapToDto(exercise);
     }
 
+    @Transactional(readOnly = true)
+    public Exercise getAccessibleExercise(User user, Long exerciseId) {
+        Exercise exercise = exerciseRepository.findById(exerciseId)
+                .orElseThrow(() -> new IllegalArgumentException("Exercise not found with id: " + exerciseId));
+        if (exercise.getUser() != null && (user == null || !exercise.getUser().getId().equals(user.getId()))) {
+            throw new SecurityException("Unauthorized access to exercise");
+        }
+        return exercise;
+    }
+
     @Transactional
     public ExerciseDto createCustomExercise(User user, ExerciseDto dto) {
         Exercise exercise = new Exercise();
@@ -66,6 +76,12 @@ public class ExerciseService {
 
     @Transactional
     public Exercise resolveOrImportExternalExercise(String externalId, String name, String description, String imageUrl) {
+        return resolveOrImportExternalExercise(externalId, name, description, imageUrl, null, null, null);
+    }
+
+    @Transactional
+    public Exercise resolveOrImportExternalExercise(String externalId, String name, String description, String imageUrl,
+                                                    MuscleGroup muscleGroup, Equipment equipment, String level) {
         if (externalId != null && !externalId.isBlank()) {
             var byExt = exerciseRepository.findByExternalId(externalId);
             if (byExt.isPresent()) {
@@ -81,10 +97,11 @@ public class ExerciseService {
         Exercise exercise = new Exercise();
         exercise.setExternalId(externalId);
         exercise.setName(name != null ? name.trim() : "AI Recommended Exercise");
-        exercise.setMuscleGroup(MuscleGroup.FULL_BODY);
-        exercise.setEquipment(Equipment.OTHER);
+        exercise.setMuscleGroup(muscleGroup != null ? muscleGroup : MuscleGroup.FULL_BODY);
+        exercise.setEquipment(equipment != null ? equipment : Equipment.OTHER);
         exercise.setDescription(description);
         exercise.setImageUrl(imageUrl);
+        exercise.setLevel(level);
         exercise.setSource("AI_RECOMMENDED");
         exercise.setIsCustom(false);
         exercise.setUpdatedAt(LocalDateTime.now());

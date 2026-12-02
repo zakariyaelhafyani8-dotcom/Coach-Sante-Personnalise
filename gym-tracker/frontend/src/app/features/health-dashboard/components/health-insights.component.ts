@@ -1,0 +1,7 @@
+import { CommonModule } from '@angular/common';
+import { Component, Input } from '@angular/core';
+import { HealthInsightDto } from '../models/health-dashboard.models';
+import { DashboardEmptyStateComponent } from './dashboard-empty-state.component';
+
+@Component({ selector: 'app-health-insights', standalone: true, imports: [CommonModule, DashboardEmptyStateComponent], template: `<section class="card" aria-label="Insights"><h2>Insights</h2><p>Deterministic statistical observations, not a medical diagnosis.</p><ng-container *ngIf="insights.length; else empty"><article *ngFor="let i of insights" class="insight"><header><strong>{{ i.title }}</strong><span *ngIf="i.severity">{{ i.severity }}</span></header><p>{{ i.description }}</p><strong *ngIf="i.dataAvailable && i.value !== null && i.value !== undefined">{{ display(i.value) }}{{ i.unit ? ' ' + i.unit : '' }}</strong><small *ngIf="!i.dataAvailable">Data unavailable.</small><small>{{ i.explanation }}</small></article></ng-container><ng-template #empty><app-dashboard-empty-state title="No insight available"></app-dashboard-empty-state></ng-template></section>`, styles: [`.insight { padding:.75rem 0; border-top:1px solid var(--border-color); }.insight header { display:flex; justify-content:space-between; }small { display:block; color:var(--text-muted); }`] })
+export class HealthInsightsComponent { @Input() insights: HealthInsightDto[] = []; display(value: unknown): string { return typeof value === 'number' ? `${Math.round(value * 100) / 100}` : `${value}`; } }

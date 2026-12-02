@@ -21,6 +21,11 @@ from src.nutrition_recommender import (
     NutritionRecommender,
     infer_goal,
 )
+from services.nutrition_plan_generator import (
+    PLAN_GENERATOR_VERSION,
+    NutritionPlanGenerateRequest,
+    generate_nutrition_plan,
+)
 
 
 class NutritionRequest(BaseModel):
@@ -95,6 +100,7 @@ def health():
         "foods": len(recommender.foods),
         "goals": sorted(GOAL_TARGETS.keys()),
         "diets": ["none", *sorted(DIET_KEYWORDS.keys())],
+        "plan_generator_version": PLAN_GENERATOR_VERSION,
     }
 
 
@@ -154,3 +160,22 @@ def recommend_nutrition(payload: NutritionRequest):
         "count": len(results),
         "items": dataframe_to_records(results),
     }
+
+
+@app.post("/nutrition/plans/generate", tags=["Nutrition"])
+def generate_nutrition_plan_endpoint(payload: NutritionPlanGenerateRequest):
+    """Generate a personalized 1-day or 1-week meal plan using NutritionRecommender."""
+    recommender = get_nutrition_recommender()
+    try:
+        profile = resolve_profile(
+            app.state.profiles,
+            payload.profile_id,
+            payload.profile,
+        )
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc).strip("'\"")) from exc
+
+    try:
+        return generate_nutrition_plan(recommender, payload, profile=profile)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc

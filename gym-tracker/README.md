@@ -28,13 +28,19 @@ IronPulse enables gym athletes to record their workouts, monitor progressive ove
    - Ability to create and save custom exercises.
    - 1-click "Log in Workout" quick-action.
 
-4. **Workout Logging & Journal**:
+4. **Food Tracking Phase 4**:
+   - `/nutrition/tracking`, `/nutrition/tracking/journal`, `/nutrition/tracking/history`, `/nutrition/tracking/goals`, `/nutrition/tracking/meals/:mealId`.
+   - Daily nutrition summary, calories/macros, meals, entries, quantities/units, goals, Chart.js history.
+   - Reuse Food Catalog, recommendation conversion only `confirmed=true`, no frontend calculations, no FastAPI direct.
+
+5. **Workout Logging & Journal**:
    - Create, view, and delete training sessions.
    - Add exercises and multiple sets per exercise.
    - Track **Weight (kg)**, **Reps**, **RPE**, and flag Warmup sets.
    - **Live real-time calculations**: Auto-computes working sets, total reps, and total workout volume (kg) as values are typed.
 
-5. **Preloaded Demo Data**:
+6. **Unified Health Dashboard Phase 6**: `/dashboard`, `/workout-dashboard`, `features/health-dashboard`, `HealthDashboardService`, `/api/health-dashboard`, `TODAY/LAST_7_DAYS/LAST_30_DAYS/LAST_90_DAYS/CUSTOM`, timezone, null/partial, Chart.js.
+7. **Preloaded Demo Data**:
    - Includes demo user **`alex@fitness.com`** with password **`password123`**, pre-seeded with **4+ weeks of realistic progressive overload workout history** across Chest, Back, Legs, Shoulders, and Arms, enabling immediate preview of weekly and monthly charts.
 
 ---

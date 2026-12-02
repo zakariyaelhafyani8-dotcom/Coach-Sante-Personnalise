@@ -30,6 +30,12 @@ public class NutritionPlan {
     @Column(length = 1000)
     private String notes;
 
+    @Column(nullable = false, length = 30)
+    private String planType = "MANUAL";
+
+    @Column(nullable = false)
+    private Integer daysCount = 1;
+
     @OneToMany(mappedBy = "nutritionPlan", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<MealItem> mealItems = new ArrayList<>();
 
@@ -62,6 +68,10 @@ public class NutritionPlan {
     public void setDailyCalories(Integer dailyCalories) { this.dailyCalories = dailyCalories; }
     public String getNotes() { return notes; }
     public void setNotes(String notes) { this.notes = notes; }
+    public String getPlanType() { return planType; }
+    public void setPlanType(String planType) { this.planType = planType; }
+    public Integer getDaysCount() { return daysCount; }
+    public void setDaysCount(Integer daysCount) { this.daysCount = daysCount; }
     public List<MealItem> getMealItems() { return mealItems; }
     public void setMealItems(List<MealItem> mealItems) { this.mealItems = mealItems; }
     public LocalDateTime getCreatedAt() { return createdAt; }

@@ -16,6 +16,12 @@ from services.common import (
     register_error_handlers,
     resolve_profile,
 )
+from services.program_generator import (
+    GENERATOR_VERSION,
+    ProgramGenerateRequest,
+    ProgramTemplate,
+    generate_program,
+)
 
 
 class RecommendationRequest(BaseModel):
@@ -101,6 +107,7 @@ def health():
         "exercises": len(recommender.df_model),
         "profiles": len(recommender.profiles),
         "default_lambda": recommender.default_lambda,
+        "program_generator_version": GENERATOR_VERSION,
     }
 
 
@@ -202,3 +209,25 @@ def create_recommendations(payload: RecommendationRequest):
         "count": len(records),
         "recommendations": records,
     }
+
+
+@app.post("/programs/generate", response_model=ProgramTemplate, tags=["Programs"])
+def generate_workout_program(payload: ProgramGenerateRequest):
+    """Assemble a structured multi-day program from the existing recommender.
+
+    The generator is deterministic (seeded) and never writes to any database.
+    """
+    recommender = get_recommender()
+    metadata = app.state.metadata
+
+    try:
+        profile = resolve_profile(
+            recommender.profiles,
+            payload.profile_id,
+            payload.profile,
+            id_column=recommender.profile_id_column,
+        )
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc).strip("'\"")) from exc
+
+    return generate_program(payload, recommender, metadata, profile)

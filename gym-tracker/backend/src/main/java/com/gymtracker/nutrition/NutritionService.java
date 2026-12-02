@@ -1,5 +1,6 @@
 package com.gymtracker.nutrition;
 
+import com.gymtracker.food.FoodCatalogService;
 import com.gymtracker.model.User;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.stereotype.Service;
@@ -13,22 +14,19 @@ public class NutritionService {
 
     private final FoodItemRepository foodItemRepository;
     private final NutritionPlanRepository nutritionPlanRepository;
+    private final FoodCatalogService foodCatalogService;
 
     public NutritionService(FoodItemRepository foodItemRepository,
-                            NutritionPlanRepository nutritionPlanRepository) {
+                            NutritionPlanRepository nutritionPlanRepository,
+                            FoodCatalogService foodCatalogService) {
         this.foodItemRepository = foodItemRepository;
         this.nutritionPlanRepository = nutritionPlanRepository;
+        this.foodCatalogService = foodCatalogService;
     }
 
     @Transactional(readOnly = true)
-    public List<FoodItem> getFoods(String category, String search) {
-        if (search != null && !search.isBlank()) {
-            return foodItemRepository.findByNameContainingIgnoreCaseOrderByNameAsc(search.trim());
-        }
-        if (category != null && !category.isBlank()) {
-            return foodItemRepository.findByCategoryIgnoreCaseOrderByNameAsc(category.trim());
-        }
-        return foodItemRepository.findAll();
+    public List<FoodItem> getFoods(User user, String category, String search) {
+        return foodCatalogService.listLegacy(user, category, search);
     }
 
     @Transactional(readOnly = true)
@@ -48,17 +46,23 @@ public class NutritionService {
         plan.setDiet(dto.getDiet());
         plan.setDailyCalories(dto.getDailyCalories());
         plan.setNotes(dto.getNotes());
+        plan.setPlanType(dto.getPlanType() != null && !dto.getPlanType().isBlank() ? dto.getPlanType() : "MANUAL");
+        plan.setDaysCount(dto.getDaysCount() != null ? dto.getDaysCount() : 1);
 
         if (dto.getMeals() != null) {
             for (MealItemDto mDto : dto.getMeals()) {
                 MealItem item = new MealItem();
                 if (mDto.getFoodSlug() != null && !mDto.getFoodSlug().isBlank()) {
-                    foodItemRepository.findBySlug(mDto.getFoodSlug()).ifPresent(item::setFoodItem);
+                    foodItemRepository.findBySlug(mDto.getFoodSlug())
+                            .filter(food -> food.getSourceType() != FoodSourceType.CUSTOM
+                                    || (food.getOwnerUserId() != null && food.getOwnerUserId().equals(user.getId())))
+                            .ifPresent(item::setFoodItem);
                 }
                 item.setFoodSlug(mDto.getFoodSlug());
                 item.setFoodName(mDto.getFoodName());
                 item.setCategory(mDto.getCategory());
                 item.setMealType(mDto.getMealType() != null ? mDto.getMealType() : "SNACK");
+                item.setDayIndex(mDto.getDayIndex() != null && mDto.getDayIndex() >= 1 ? mDto.getDayIndex() : 1);
                 item.setServings(mDto.getServings() != null ? mDto.getServings() : 1.0);
                 item.setKcal(mDto.getKcal());
                 item.setProteinG(mDto.getProteinG());
@@ -68,6 +72,13 @@ public class NutritionService {
                 item.setMatchedReason(mDto.getMatchedReason());
                 plan.addMealItem(item);
             }
+        }
+        int computedDays = plan.getMealItems().stream()
+                .mapToInt(MealItem::getDayIndex)
+                .max()
+                .orElse(1);
+        if (dto.getDaysCount() == null) {
+            plan.setDaysCount(computedDays);
         }
         return toDto(nutritionPlanRepository.save(plan));
     }
@@ -90,6 +101,8 @@ public class NutritionService {
         dto.setDiet(plan.getDiet());
         dto.setDailyCalories(plan.getDailyCalories());
         dto.setNotes(plan.getNotes());
+        dto.setPlanType(plan.getPlanType());
+        dto.setDaysCount(plan.getDaysCount());
         dto.setCreatedAt(plan.getCreatedAt());
         dto.setMeals(plan.getMealItems().stream().map(m -> {
             MealItemDto mDto = new MealItemDto();
@@ -98,6 +111,7 @@ public class NutritionService {
             mDto.setFoodName(m.getFoodName());
             mDto.setCategory(m.getCategory());
             mDto.setMealType(m.getMealType());
+            mDto.setDayIndex(m.getDayIndex());
             mDto.setServings(m.getServings());
             mDto.setKcal(m.getKcal());
             mDto.setProteinG(m.getProteinG());
@@ -119,6 +133,8 @@ public class NutritionService {
         private String diet;
         private Integer dailyCalories;
         private String notes;
+        private String planType;
+        private Integer daysCount;
         private List<MealItemDto> meals;
         private LocalDateTime createdAt;
 
@@ -134,6 +150,10 @@ public class NutritionService {
         public void setDailyCalories(Integer dailyCalories) { this.dailyCalories = dailyCalories; }
         public String getNotes() { return notes; }
         public void setNotes(String notes) { this.notes = notes; }
+        public String getPlanType() { return planType; }
+        public void setPlanType(String planType) { this.planType = planType; }
+        public Integer getDaysCount() { return daysCount; }
+        public void setDaysCount(Integer daysCount) { this.daysCount = daysCount; }
         public List<MealItemDto> getMeals() { return meals; }
         public void setMeals(List<MealItemDto> meals) { this.meals = meals; }
         public LocalDateTime getCreatedAt() { return createdAt; }
@@ -147,6 +167,7 @@ public class NutritionService {
         private String foodName;
         private String category;
         private String mealType;
+        private Integer dayIndex;
         private Double servings;
         private Double kcal;
         private Double proteinG;
@@ -165,6 +186,8 @@ public class NutritionService {
         public void setCategory(String category) { this.category = category; }
         public String getMealType() { return mealType; }
         public void setMealType(String mealType) { this.mealType = mealType; }
+        public Integer getDayIndex() { return dayIndex; }
+        public void setDayIndex(Integer dayIndex) { this.dayIndex = dayIndex; }
         public Double getServings() { return servings; }
         public void setServings(Double servings) { this.servings = servings; }
         public Double getKcal() { return kcal; }

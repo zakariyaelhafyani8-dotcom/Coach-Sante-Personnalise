@@ -44,6 +44,16 @@ To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use th
 ng test
 ```
 
+### Unified Health Dashboard Phase 6
+`/dashboard` = `HealthDashboardComponent`, `/workout-dashboard` = existing `DashboardComponent`. `features/health-dashboard`. `HealthDashboardService` `/api/health-dashboard/{overview,nutrition,workouts,body-progress,goals,adherence,trends,insights}`. `HealthPeriod`,`HealthPeriodType`,`HealthTrendMetric`, Phase5 DTO. `TODAY/LAST_7_DAYS/LAST_30_DAYS/LAST_90_DAYS/CUSTOM`, local `ZoneId`, no UTC shift. No frontend business calculation, no invented data, `null`, partial, independent errors. Chart.js `HealthTrendChartComponent`, destruction. `/nutrition`,`/nutrition/foods`,`/nutrition/tracking*`,`/progress`,`/workouts`,`/programs`,`/workout-plans`. No Spring/FastAPI/PostgreSQL changes in Phase 6.
+### Food Tracking Phase 4
+Routes auth `/nutrition/tracking`, `/nutrition/tracking/journal`, `/nutrition/tracking/history`, `/nutrition/tracking/goals`, `/nutrition/tracking/meals/:mealId`. `/nutrition`, `/nutrition/foods` intacts.
+`FoodTrackingComponent`, `FoodJournalComponent`, `MealFormComponent`, `MealDetailsComponent`, `MealEntryFormComponent`, `MealEntryListComponent`, `FoodSelectorComponent`, `FoodQuantityFormComponent`, `NutritionGoalsComponent`, `NutritionHistoryComponent`, `RecommendationConversionComponent`, `DailyNutritionSummaryComponent`.
+Services `FoodTrackingService`, `MealLogService`, `FoodEntryService`, `NutritionGoalService`, `NutritionSummaryService`, `NutritionHistoryService`, `RecommendationConversionService`.
+Reuse Phase2 `FoodCatalogService`, `CustomFoodService`, `ExternalFoodService`, `FoodImportService`, `CustomFoodFormComponent`, `FoodSearchComponent`, `FoodDetailsComponent`, `NutritionService`, `authInterceptor`.
+No `/api` direct FastAPI/DB, no nutrition math in Angular. Backend DTO `MealLogDto`, `FoodEntryDto`, `DailyNutritionSummaryDto`, `NutritionHistoryDto`, `NutritionGoalDto`. `null`, snapshots, `@Version`, `409`, `timezone`.
+`MealItemDto` doesn’t expose `foodId`; explicit `FoodDto` match/reselection for `POST /api/nutrition/meals/from-recommendation` `confirmed=true`.
+
 ## Running end-to-end tests
 
 For end-to-end (e2e) testing, run:

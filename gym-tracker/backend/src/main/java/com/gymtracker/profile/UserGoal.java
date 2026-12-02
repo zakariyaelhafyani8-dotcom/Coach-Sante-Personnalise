@@ -2,6 +2,8 @@ package com.gymtracker.profile;
 
 import com.gymtracker.model.User;
 import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -28,8 +30,20 @@ public class UserGoal {
     @Column(nullable = false)
     private Boolean active = true;
 
+    @Column(name = "daily_carbohydrate_g", precision = 18, scale = 6)
+    private BigDecimal dailyCarbohydrateG;
+    @Column(name = "daily_fat_g", precision = 18, scale = 6)
+    private BigDecimal dailyFatG;
+    @Column(name = "daily_fiber_g", precision = 18, scale = 6)
+    private BigDecimal dailyFiberG;
+    @Column(name = "effective_from", nullable = false)
+    private LocalDate effectiveFrom = LocalDate.now();
+
     @Column(length = 500)
     private String notes;
+
+    @Version
+    private Long version = 0L;
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
@@ -57,8 +71,18 @@ public class UserGoal {
     public void setWeeklyWorkoutTarget(Integer weeklyWorkoutTarget) { this.weeklyWorkoutTarget = weeklyWorkoutTarget; }
     public Boolean getActive() { return active; }
     public void setActive(Boolean active) { this.active = active; }
+    public BigDecimal getDailyCarbohydrateG() { return dailyCarbohydrateG; }
+    public void setDailyCarbohydrateG(BigDecimal dailyCarbohydrateG) { this.dailyCarbohydrateG = dailyCarbohydrateG; }
+    public BigDecimal getDailyFatG() { return dailyFatG; }
+    public void setDailyFatG(BigDecimal dailyFatG) { this.dailyFatG = dailyFatG; }
+    public BigDecimal getDailyFiberG() { return dailyFiberG; }
+    public void setDailyFiberG(BigDecimal dailyFiberG) { this.dailyFiberG = dailyFiberG; }
+    public LocalDate getEffectiveFrom() { return effectiveFrom; }
+    public void setEffectiveFrom(LocalDate effectiveFrom) { this.effectiveFrom = effectiveFrom; }
     public String getNotes() { return notes; }
     public void setNotes(String notes) { this.notes = notes; }
+    public Long getVersion() { return version; }
+    public void setVersion(Long version) { this.version = version; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }

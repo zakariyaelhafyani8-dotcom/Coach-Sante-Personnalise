@@ -21,6 +21,14 @@ public class WorkoutSession {
     @Column(name = "workout_plan_id")
     private Long workoutPlanId;
 
+    @Column(name = "program_version_id")
+    private Long programVersionId;
+
+    @Column(name = "program_day_id")
+    private Long programDayId;
+
+    private Integer weekIndex;
+
     @Column(nullable = false)
     private LocalDate sessionDate;
 
@@ -34,6 +42,7 @@ public class WorkoutSession {
 
     @OneToMany(mappedBy = "workoutSession", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("orderIndex ASC")
+    @org.hibernate.annotations.Fetch(org.hibernate.annotations.FetchMode.SUBSELECT)
     private List<WorkoutExercise> workoutExercises = new ArrayList<>();
 
     @Column(nullable = false, updatable = false)
@@ -125,6 +134,30 @@ public class WorkoutSession {
 
     public void setWorkoutPlanId(Long workoutPlanId) {
         this.workoutPlanId = workoutPlanId;
+    }
+
+    public Long getProgramVersionId() {
+        return programVersionId;
+    }
+
+    public void setProgramVersionId(Long programVersionId) {
+        this.programVersionId = programVersionId;
+    }
+
+    public Long getProgramDayId() {
+        return programDayId;
+    }
+
+    public void setProgramDayId(Long programDayId) {
+        this.programDayId = programDayId;
+    }
+
+    public Integer getWeekIndex() {
+        return weekIndex;
+    }
+
+    public void setWeekIndex(Integer weekIndex) {
+        this.weekIndex = weekIndex;
     }
 
     public LocalDateTime getUpdatedAt() {

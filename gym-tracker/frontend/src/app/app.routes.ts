@@ -14,6 +14,11 @@ export const routes: Routes = [
   {
     path: 'dashboard',
     canActivate: [authGuard],
+    loadComponent: () => import('./features/health-dashboard/components/health-dashboard.component').then(m => m.HealthDashboardComponent)
+  },
+  {
+    path: 'workout-dashboard',
+    canActivate: [authGuard],
     loadComponent: () => import('./components/dashboard/dashboard.component').then(m => m.DashboardComponent)
   },
   {
@@ -47,9 +52,44 @@ export const routes: Routes = [
     loadComponent: () => import('./components/nutrition/nutrition.component').then(m => m.NutritionComponent)
   },
   {
+    path: 'nutrition/foods',
+    canActivate: [authGuard],
+    loadComponent: () => import('./components/nutrition/food-catalog.component').then(m => m.FoodCatalogComponent)
+  },
+  {
+    path: 'nutrition/tracking',
+    canActivate: [authGuard],
+    loadComponent: () => import('./components/nutrition/food-tracking.component').then(m => m.FoodTrackingComponent)
+  },
+  {
+    path: 'nutrition/tracking/journal',
+    canActivate: [authGuard],
+    loadComponent: () => import('./components/nutrition/food-journal.component').then(m => m.FoodJournalComponent)
+  },
+  {
+    path: 'nutrition/tracking/history',
+    canActivate: [authGuard],
+    loadComponent: () => import('./components/nutrition/nutrition-history.component').then(m => m.NutritionHistoryComponent)
+  },
+  {
+    path: 'nutrition/tracking/goals',
+    canActivate: [authGuard],
+    loadComponent: () => import('./components/nutrition/nutrition-goals.component').then(m => m.NutritionGoalsComponent)
+  },
+  {
+    path: 'nutrition/tracking/meals/:mealId',
+    canActivate: [authGuard],
+    loadComponent: () => import('./components/nutrition/meal-details.component').then(m => m.MealDetailsComponent)
+  },
+  {
     path: 'lifestyle',
     canActivate: [authGuard],
     loadComponent: () => import('./components/lifestyle/lifestyle.component').then(m => m.LifestyleComponent)
+  },
+  {
+    path: 'programs',
+    canActivate: [authGuard],
+    loadComponent: () => import('./components/programs/programs.component').then(m => m.ProgramsComponent)
   },
   {
     path: 'workout-plans',

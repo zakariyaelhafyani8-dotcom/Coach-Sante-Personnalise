@@ -27,6 +27,19 @@ Variables obligatoires :
 
 `SEED_DEMO_ENABLED=false` est appliqué par défaut en production : aucun compte démo n'est créé.
 
+### Food Catalog / Open Food Facts
+
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `OPEN_FOOD_FACTS_ENABLED` | `true` | Activer le fournisseur externe ; le catalogue interne fonctionne sans lui |
+| `OPEN_FOOD_FACTS_BASE_URL` | `https://world.openfoodfacts.org` | Base URL configurée, aucune URL arbitraire côté Angular |
+| `OPEN_FOOD_FACTS_USER_AGENT` | `GymTracker/1.0 (Food Catalog)` | User-Agent requis |
+| `OPEN_FOOD_FACTS_CONNECT_TIMEOUT_MS` | `2000` | Timeout connexion |
+| `OPEN_FOOD_FACTS_READ_TIMEOUT_MS` | `5000` | Timeout lecture |
+| `OPEN_FOOD_FACTS_MAX_RESULTS` | `20` | Taille maximale page externe |
+
+Import ML admin `POST /api/foods/admin/import-ml`, `dryRun`, `page`, `size`; aucune reconstruction `ml`, `ALLOW_ML_REBUILD` indépendant.
+
 ## 3. Certificats TLS
 
 Placer les fichiers obtenus via Let's Encrypt (ou fournis par l'infrastructure) :
@@ -92,4 +105,4 @@ docker compose restart backend
 docker compose pull && docker compose up -d --build
 ```
 
-Le volume `postgres_data` conserve la base entre les redémarrages. Toute migrationFlyway est appliquée au démarrage de `backend` ; ne jamais lancer `src/database.py build_database()` sur la base partagée.
+Le volume `postgres_data` conserve la base entre les redémarrages. Toute migration Flyway est appliquée au démarrage de `backend`, notamment **V6__hybrid_food_catalog.sql** et **V7__food_tracking.sql** (additives) ; ne jamais supprimer `postgres_data`, lancer `DROP`, ni `src/database.py build_database()` sur la base partagée.

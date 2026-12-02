@@ -52,12 +52,16 @@ export interface AuthResponse {
 
 export interface Exercise {
   id: number;
+  externalId?: string;
   name: string;
   muscleGroup: MuscleGroup;
   secondaryMuscle?: MuscleGroup;
   equipment: Equipment;
   description: string;
   instructions: string;
+  imageUrl?: string;
+  level?: string;
+  category?: string;
   isCustom?: boolean;
 }
 
@@ -87,6 +91,9 @@ export interface WorkoutSession {
   title: string;
   notes?: string;
   durationMinutes?: number;
+  programVersionId?: number;
+  programDayId?: number;
+  weekIndex?: number;
   exercises: WorkoutExercise[];
   totalSets?: number;
   totalReps?: number;
@@ -236,6 +243,170 @@ export interface FoodItem {
   magnesiumMg?: number;
   potassiumMg?: number;
   createdAt?: string;
+  description?: string;
+  brand?: string;
+  barcode?: string;
+  referenceUnit?: ReferenceUnit;
+  nutritionBasis?: NutritionBasis;
+  sourceType?: FoodSourceType;
+  externalProvider?: string;
+  externalId?: string;
+  externalSourceUrl?: string;
+  ownerUserId?: number;
+  updatedAt?: string;
+  version?: number;
+}
+
+export type Food = FoodItem;
+
+export type FoodSourceType = 'INTERNAL' | 'EXTERNAL_IMPORTED' | 'CUSTOM';
+export type NutritionBasis = 'PER_100_G' | 'PER_100_ML' | 'PER_SERVING' | 'UNKNOWN';
+export type ReferenceUnit = 'g' | 'ml';
+
+export interface FoodNutrition {
+  kcal?: number;
+  proteinG?: number;
+  carbohydratesG?: number;
+  fatG?: number;
+  fiberG?: number;
+  sugarG?: number;
+  saturatedFatG?: number;
+  sodiumMg?: number;
+  magnesiumMg?: number;
+  potassiumMg?: number;
+}
+
+export interface FoodDto {
+  id: number;
+  slug?: string;
+  name: string;
+  description?: string;
+  brand?: string;
+  barcode?: string;
+  category?: string;
+  caloriesPer100g?: number;
+  proteinPer100g?: number;
+  carbohydratesPer100g?: number;
+  fatPer100g?: number;
+  fiberPer100g?: number;
+  sugarPer100g?: number;
+  saturatedFatPer100g?: number;
+  sodiumPer100g?: number;
+  magnesiumPer100g?: number;
+  potassiumPer100g?: number;
+  caloriesPer100ml?: number;
+  proteinPer100ml?: number;
+  carbohydratesPer100ml?: number;
+  fatPer100ml?: number;
+  fiberPer100ml?: number;
+  sugarPer100ml?: number;
+  saturatedFatPer100ml?: number;
+  sodiumPer100ml?: number;
+  magnesiumPer100ml?: number;
+  potassiumPer100ml?: number;
+  caloriesPerServing?: number;
+  proteinPerServing?: number;
+  carbohydratesPerServing?: number;
+  fatPerServing?: number;
+  fiberPerServing?: number;
+  sugarPerServing?: number;
+  saturatedFatPerServing?: number;
+  sodiumPerServing?: number;
+  magnesiumPerServing?: number;
+  potassiumPerServing?: number;
+  referenceUnit?: ReferenceUnit;
+  nutritionBasis: NutritionBasis;
+  sourceType: FoodSourceType;
+  externalProvider?: string;
+  externalId?: string;
+  externalSourceUrl?: string;
+  servingLabel?: string;
+  servingGrams?: number;
+  servingMl?: number;
+  ownerUserId?: number;
+  createdAt?: string;
+  updatedAt?: string;
+  version?: number;
+}
+
+export interface FoodCatalogPage {
+  content: FoodDto[];
+  totalElements: number;
+  totalPages: number;
+  number: number;
+  size: number;
+}
+
+export interface CustomFoodRequest {
+  name: string;
+  description?: string;
+  brand?: string;
+  barcode?: string;
+  category?: string;
+  referenceUnit: ReferenceUnit;
+  nutritionBasis: NutritionBasis;
+  calories?: number;
+  proteinG?: number;
+  carbohydratesG?: number;
+  fatG?: number;
+  fiberG?: number;
+  sugarG?: number;
+  saturatedFatG?: number;
+  sodiumMg?: number;
+  magnesiumMg?: number;
+  potassiumMg?: number;
+  servingLabel?: string;
+  servingAmount?: number;
+}
+
+export interface ExternalFoodDto {
+  externalProvider: string;
+  externalId?: string;
+  name: string;
+  description?: string;
+  brand?: string;
+  barcode?: string;
+  category?: string;
+  nutritionBasis: NutritionBasis;
+  referenceUnit: ReferenceUnit;
+  nutrition: FoodNutrition;
+  servingLabel?: string;
+  servingGrams?: number;
+  externalSourceUrl?: string;
+  missingFields: string[];
+  alreadyImported: boolean;
+}
+
+export type ExternalFood = ExternalFoodDto;
+
+export interface FoodImportRequest {
+  externalProvider: string;
+  externalId: string;
+  barcode?: string;
+}
+
+export interface FoodImportResult {
+  food: FoodDto;
+  duplicate: boolean;
+  message: string;
+}
+
+export interface MlFoodImportRequest {
+  dryRun: boolean;
+  page: number;
+  size: number;
+}
+
+export interface MlFoodImportReport {
+  totalCandidates: number;
+  imported: number;
+  skippedExisting: number;
+  invalid: number;
+  unknownNutritionBasis: number;
+  page: number;
+  size: number;
+  nextOffset: number;
+  dryRun: boolean;
 }
 
 export interface MealItem {
@@ -244,6 +415,7 @@ export interface MealItem {
   foodName: string;
   category?: string;
   mealType?: string;
+  dayIndex?: number;
   servings?: number;
   kcal?: number;
   proteinG?: number;
@@ -260,8 +432,72 @@ export interface NutritionPlan {
   diet?: string;
   dailyCalories?: number;
   notes?: string;
+  planType?: string;
+  daysCount?: number;
   meals: MealItem[];
   createdAt?: string;
+}
+
+export type NutritionPlanType = 'daily' | 'weekly';
+
+export interface NutritionPlanGenerateRequest {
+  planType: NutritionPlanType;
+  goal?: string;
+  diet?: string;
+  mealsPerDay?: number;
+  dailyCalories?: number;
+  excludedCategories?: string[];
+  days?: number;
+  seed?: number;
+}
+
+export interface NutritionMacros {
+  proteinG?: number;
+  carbsG?: number;
+  fatG?: number;
+}
+
+export interface NutritionMealRecommendation {
+  mealType: string;
+  foodSlug?: string;
+  foodName: string;
+  category?: string;
+  servingLabel?: string;
+  servingG?: number;
+  servings?: number;
+  kcal?: number;
+  proteinG?: number;
+  carbsG?: number;
+  fatG?: number;
+  score?: number;
+  matchedReason?: string;
+}
+
+export interface NutritionDayRecommendation {
+  dayIndex: number;
+  dayName: string;
+  totalKcal?: number;
+  totalProteinG?: number;
+  totalCarbsG?: number;
+  totalFatG?: number;
+  meals: NutritionMealRecommendation[];
+}
+
+export interface NutritionPlanRecommendation {
+  generatorVersion?: string;
+  planType: string;
+  daysCount: number;
+  title: string;
+  goal: string;
+  inferred?: boolean;
+  diet?: string;
+  seed?: number;
+  targetDailyCalories?: number;
+  targetMacros?: NutritionMacros;
+  averageDailyCalories?: number;
+  averageMacros?: NutritionMacros;
+  days: NutritionDayRecommendation[];
+  assumptions?: string[];
 }
 
 export interface LifestyleRecord {
@@ -467,4 +703,416 @@ export interface AppNotification {
   category?: string;
   isRead?: boolean;
   createdAt: string;
+}
+
+
+export interface ProgramRequest {
+  request: string;
+  goal?: string;
+  experienceLevel?: string;
+  daysPerWeek?: number;
+  sessionDurationMinutes?: number;
+  weeks?: number;
+  exercisesPerDay?: number;
+  split?: string;
+  equipmentAvailable?: string[];
+  excludedEquipment?: string[];
+  excludedMuscles?: string[];
+  seed?: number;
+}
+
+export interface ProgramExercise {
+  id?: number;
+  exerciseId?: number;
+  externalExerciseId?: string;
+  exerciseName: string;
+  description?: string;
+  imageUrl?: string;
+  primaryMuscles?: string[];
+  secondaryMuscles?: string[];
+  equipment?: string;
+  level?: string;
+  isCompound?: boolean;
+  orderIndex?: number;
+  sets: number;
+  repsMin: number;
+  repsMax: number;
+  rir?: number;
+  restSeconds: number;
+  tempo?: string;
+  progressionNote?: string;
+  matched?: string;
+}
+
+export interface ProgramDay {
+  id?: number;
+  dayIndex: number;
+  name: string;
+  focusMuscles?: string[];
+  estimatedDurationMinutes?: number;
+  exercises: ProgramExercise[];
+}
+
+export interface ProgramVersion {
+  id?: number;
+  versionNumber: number;
+  origin?: string;
+  generatorVersion?: string;
+  seed?: number;
+  progressionType?: string;
+  deloadWeek?: number;
+  weeklyLoadIncrementPct?: number;
+  weeklySetIncrement?: number;
+  reassessment?: string;
+  weeklyVolumeSets?: Record<string, number>;
+  assumptions?: string[];
+  notes?: string;
+  days: ProgramDay[];
+  createdAt?: string;
+}
+
+export interface ProgramConstraints {
+  sessionDurationMinutes?: number;
+  daysPerWeek?: number;
+  equipmentAvailable?: string[];
+  excludedEquipment?: string[];
+  excludedMuscles?: string[];
+}
+
+export interface Program {
+  id?: number;
+  title: string;
+  goal?: string;
+  experienceLevel?: string;
+  split?: string;
+  daysPerWeek: number;
+  weeks: number;
+  status: string;
+  source?: string;
+  currentVersionNumber: number;
+  generatorVersion?: string;
+  seed?: number;
+  startDate?: string;
+  createdAt?: string;
+  updatedAt?: string;
+  constraints?: ProgramConstraints;
+  version?: ProgramVersion;
+  versions?: ProgramVersion[];
+}
+
+export interface ProgramSummary {
+  id: number;
+  title: string;
+  goal?: string;
+  split?: string;
+  daysPerWeek: number;
+  weeks: number;
+  status: string;
+  currentVersionNumber: number;
+  totalExercises?: number;
+  weeklyVolumeSets?: Record<string, number>;
+  startDate?: string;
+  createdAt?: string;
+}
+
+export interface ProgramEvaluation {
+  programId: number;
+  currentVersionNumber: number;
+  plannedSessions: number;
+  completedSessions: number;
+  adherencePct: number;
+  feedbackCount: number;
+  averageDifficulty?: number;
+  averagePain?: number;
+  averageCompletionPct?: number;
+  reassessmentDue: boolean;
+  recommendation: string;
+  reasons: string[];
+}
+
+export interface ProgramFeedback {
+  id?: number;
+  programId?: number;
+  weekIndex?: number;
+  dayIndex?: number;
+  difficulty?: number;
+  painLevel?: number;
+  completionPct?: number;
+  notes?: string;
+  createdAt?: string;
+}
+
+export interface ProgramAdaptation {
+  id: number;
+  fromVersion?: number;
+  toVersion?: number;
+  origin?: string;
+  reason?: string;
+  changesJson?: string;
+  createdAt: string;
+}
+
+export interface ProgramEditExerciseInput {
+  programExerciseId?: number;
+  exerciseId: number;
+  sets: number;
+  repsMin: number;
+  repsMax: number;
+  rir: number;
+  restSeconds: number;
+}
+
+export interface ProgramEditDayInput {
+  programDayId?: number;
+  dayIndex: number;
+  name: string;
+  focusMuscles: string[];
+  exercises: ProgramEditExerciseInput[];
+}
+
+export interface ProgramEditRequest {
+  baseVersionNumber: number;
+  notes?: string;
+  days: ProgramEditDayInput[];
+}
+
+export interface ProgramEditIssue {
+  code: string;
+  message: string;
+  severity: 'ERROR' | 'WARNING' | string;
+  dayIndex?: number;
+  exerciseId?: number;
+  muscle?: string;
+}
+
+export interface ProgramEditDiff {
+  daysAdded: number;
+  daysRemoved: number;
+  daysRenamed: number;
+  daysReordered: number;
+  exercisesAdded: number;
+  exercisesRemoved: number;
+  exercisesReplaced: number;
+  exercisesReordered: number;
+  prescriptionChanges: number;
+}
+
+export interface ProgramEditPreview {
+  valid: boolean;
+  baseVersionNumber: number;
+  proposedVersionNumber: number;
+  errors: ProgramEditIssue[];
+  warnings: ProgramEditIssue[];
+  weeklyVolumeSets: Record<string, number>;
+  estimatedDurationMinutes: Record<number, number>;
+  diff: ProgramEditDiff;
+}
+
+export enum MealType {
+  BREAKFAST = 'BREAKFAST',
+  LUNCH = 'LUNCH',
+  DINNER = 'DINNER',
+  SNACK = 'SNACK'
+}
+
+export type NutritionHistoryPeriod =
+  | 'TODAY'
+  | 'LAST_7_DAYS'
+  | 'LAST_30_DAYS'
+  | 'LAST_90_DAYS'
+  | 'CUSTOM';
+
+export interface PageResponse<T> {
+  content: T[];
+  totalElements: number;
+  totalPages: number;
+  number: number;
+  size: number;
+  first?: boolean;
+  last?: boolean;
+  numberOfElements?: number;
+  empty?: boolean;
+}
+
+export interface NutritionTotals {
+  calories?: number | null;
+  proteinG?: number | null;
+  carbohydratesG?: number | null;
+  fatG?: number | null;
+  fiberG?: number | null;
+  sugarG?: number | null;
+  saturatedFatG?: number | null;
+  sodiumMg?: number | null;
+}
+
+export interface FoodNutritionSnapshot {
+  foodId?: number | null;
+  slug?: string | null;
+  name?: string | null;
+  brand?: string | null;
+  category?: string | null;
+  nutritionBasis?: NutritionBasis | null;
+  referenceUnit?: ReferenceUnit | null;
+  servingAmount?: number | null;
+  nutrientsPerReference?: {
+    calories?: number | null;
+    proteinG?: number | null;
+    carbohydratesG?: number | null;
+    fatG?: number | null;
+    fiberG?: number | null;
+    sugarG?: number | null;
+    saturatedFatG?: number | null;
+    sodiumMg?: number | null;
+  };
+  sourceType?: FoodSourceType | null;
+  externalProvider?: string | null;
+  externalId?: string | null;
+  externalSourceUrl?: string | null;
+  sourceMealItemId?: number | null;
+  [key: string]: unknown;
+}
+
+export interface FoodEntryDto {
+  id: number;
+  mealLogId: number;
+  foodId?: number | null;
+  foodName: string;
+  quantity: number;
+  unit: string;
+  originalQuantity?: number | null;
+  originalUnit?: string | null;
+  nutritionBasis: NutritionBasis;
+  calories?: number | null;
+  proteinG?: number | null;
+  carbohydratesG?: number | null;
+  fatG?: number | null;
+  fiberG?: number | null;
+  sugarG?: number | null;
+  saturatedFatG?: number | null;
+  sodiumMg?: number | null;
+  nutritionSnapshot: FoodNutritionSnapshot;
+  sourceMealItemId?: number | null;
+  createdAt?: string;
+  updatedAt?: string;
+  version?: number;
+}
+
+export type FoodEntry = FoodEntryDto;
+
+export interface MealLogDto {
+  id: number;
+  mealType: MealType;
+  mealDate: string;
+  mealTime?: string | null;
+  notes?: string | null;
+  sourceNutritionPlanId?: number | null;
+  entries: FoodEntryDto[];
+  totals: NutritionTotals;
+  createdAt?: string;
+  updatedAt?: string;
+  version?: number;
+}
+
+export type MealLog = MealLogDto;
+
+export interface CreateFoodEntryRequest {
+  foodId: number;
+  quantity: number;
+  unit: string;
+}
+
+export interface UpdateFoodEntryRequest {
+  quantity: number;
+  unit: string;
+}
+
+export interface CreateMealRequest {
+  mealType: MealType;
+  mealDate: string;
+  mealTime?: string | null;
+  notes?: string | null;
+  entries?: CreateFoodEntryRequest[];
+}
+
+export interface UpdateMealRequest {
+  mealType: MealType;
+  mealDate: string;
+  mealTime?: string | null;
+  notes?: string | null;
+}
+
+export interface CaloriesSummaryDto {
+  consumed?: number | null;
+  target?: number | null;
+  remaining?: number | null;
+  completionPercentage?: number | null;
+}
+
+export interface MacroSummaryDto {
+  consumed?: number | null;
+  target?: number | null;
+}
+
+export interface DailyNutritionSummaryDto {
+  date: string;
+  timezone: string;
+  calories: CaloriesSummaryDto;
+  proteinG: MacroSummaryDto;
+  carbohydratesG: MacroSummaryDto;
+  fatG: MacroSummaryDto;
+  fiberG: MacroSummaryDto;
+  mealCount: number;
+  entryCount: number;
+  hasPartialNutritionData: boolean;
+}
+
+export interface NutritionHistoryDto {
+  date: string;
+  mealCount: number;
+  entryCount: number;
+  calories?: number | null;
+  proteinG?: number | null;
+  carbohydratesG?: number | null;
+  fatG?: number | null;
+  fiberG?: number | null;
+  hasPartialNutritionData: boolean;
+}
+
+export interface NutritionGoalDto {
+  id?: number;
+  dailyCalories?: number | null;
+  proteinGoal?: number | null;
+  carbohydrateGoal?: number | null;
+  fatGoal?: number | null;
+  fiberGoal?: number | null;
+  effectiveFrom?: string | null;
+  active?: boolean | null;
+  version?: number;
+}
+
+export interface UpdateNutritionGoalRequest {
+  dailyCalories?: number | null;
+  proteinGoal?: number | null;
+  carbohydrateGoal?: number | null;
+  fatGoal?: number | null;
+  fiberGoal?: number | null;
+  effectiveFrom?: string | null;
+}
+
+export interface RecommendationEntry {
+  mealItemId: number;
+  foodId: number;
+  quantity: number;
+  unit: string;
+}
+
+export interface MealFromRecommendationRequest {
+  confirmed: boolean;
+  recommendationId?: number;
+  planId?: number;
+  mealDate: string;
+  mealType: MealType;
+  mealTime?: string | null;
+  notes?: string | null;
+  entries: RecommendationEntry[];
 }

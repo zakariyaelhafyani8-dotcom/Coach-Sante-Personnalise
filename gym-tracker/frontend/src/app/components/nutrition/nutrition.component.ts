@@ -1,14 +1,21 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { AiService } from '../../services/ai.service';
 import { NutritionService } from '../../services/nutrition.service';
-import { FoodItem, MealItem, NutritionPlan, NutritionRecResponse } from '../../models/gym.models';
+import {
+  FoodItem,
+  MealItem,
+  NutritionPlan,
+  NutritionPlanRecommendation,
+  NutritionRecResponse
+} from '../../models/gym.models';
 
 @Component({
   selector: 'app-nutrition',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   template: `
     <div class="container">
       <div class="header-section">
@@ -16,9 +23,13 @@ import { FoodItem, MealItem, NutritionPlan, NutritionRecResponse } from '../../m
           <h1 class="page-title">Nutrition & Food Advisor</h1>
           <p class="page-subtitle">Browse the local food catalog, generate AI recommendations and save your plans</p>
         </div>
-        <button class="btn btn-secondary" (click)="loadAll()">
-          <i class="fa-solid fa-rotate"></i> Refresh
-        </button>
+        <div class="flex items-center gap-2">
+          <a class="btn btn-secondary" routerLink="/nutrition/foods">Food Catalog</a>
+          <a class="btn btn-secondary" routerLink="/nutrition/tracking">Food Tracking</a>
+          <button class="btn btn-secondary" (click)="loadAll()">
+            <i class="fa-solid fa-rotate"></i> Refresh
+          </button>
+        </div>
       </div>
 
       <div class="grid grid-cols-2 gap-6 top-grid">
@@ -115,6 +126,89 @@ import { FoodItem, MealItem, NutritionPlan, NutritionRecResponse } from '../../m
         </div>
       </div>
 
+      <div class="card plan-generator-card">
+        <div class="section-header">
+          <h3><i class="fa-solid fa-calendar-days text-primary"></i> Recommandation personnalisée</h3>
+          <span class="badge badge-equipment">1 jour / 1 semaine</span>
+        </div>
+        <p class="card-desc">Génère un plan équilibré à partir de votre profil, de votre objectif et de votre régime, sans recommandation de produits ou de compléments.</p>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="form-group">
+            <label class="form-label">Période</label>
+            <select class="form-control" name="planType" [(ngModel)]="planType">
+              <option value="daily">1 jour</option>
+              <option value="weekly">1 semaine (7 jours)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Repas / jour</label>
+            <select class="form-control" name="mealsPerDay" [(ngModel)]="mealsPerDay">
+              <option [ngValue]="3">3</option>
+              <option [ngValue]="4">4</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Objectif kcal / jour</label>
+            <input class="form-control" type="number" min="1100" max="5000" step="50" name="dailyCalories"
+                   [(ngModel)]="dailyCalories" placeholder="Calcul automatique" />
+          </div>
+        </div>
+
+        <button class="btn btn-primary" (click)="generatePlan()" [disabled]="generatingPlan()">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          {{ generatingPlan() ? 'Génération…' : (planType === 'weekly' ? 'Générer 1 semaine' : 'Générer 1 jour') }}
+        </button>
+
+        <div *ngIf="generatedPlan() as plan" class="recommendation-result generated-plan">
+          <div class="result-header">
+            <strong>{{ plan.title }}</strong>
+            <span class="badge badge-LEGS">{{ plan.daysCount }} jour(s)</span>
+            <span class="kcal">Objectif {{ plan.targetDailyCalories || 0 }} kcal/j</span>
+            <span class="badge badge-equipment">Moyenne {{ round(plan.averageDailyCalories) }} kcal/j</span>
+            <button class="btn btn-secondary btn-sm" (click)="saveGeneratedPlan()" [disabled]="savingGenerated()">
+              <i class="fa-solid fa-bookmark"></i> {{ savingGenerated() ? 'Sauvegarde…' : 'Sauvegarder' }}
+            </button>
+          </div>
+
+          <div class="macro-row generated-summary">
+            <span>Protéines {{ round(plan.averageMacros?.proteinG) }} g/j</span>
+            <span>Glucides {{ round(plan.averageMacros?.carbsG) }} g/j</span>
+            <span>Lipides {{ round(plan.averageMacros?.fatG) }} g/j</span>
+          </div>
+
+          <div class="plan-days-grid">
+            <section *ngFor="let day of plan.days" class="plan-day-card">
+              <div class="plan-day-head">
+                <h4>{{ day.dayName }}</h4>
+                <span class="kcal">{{ round(day.totalKcal) }} kcal</span>
+              </div>
+              <div class="macro-row">
+                <span>P {{ round(day.totalProteinG) }}g</span>
+                <span>C {{ round(day.totalCarbsG) }}g</span>
+                <span>F {{ round(day.totalFatG) }}g</span>
+              </div>
+              <div *ngFor="let meal of day.meals" class="plan-meal">
+                <div class="food-result-top">
+                  <strong>{{ meal.mealType }} · {{ meal.foodName }}</strong>
+                  <span class="kcal">{{ round(meal.kcal) }} kcal</span>
+                </div>
+                <div class="macro-row">
+                  <span>{{ meal.servingLabel || 'Portion' }} × {{ meal.servings || 1 }}</span>
+                  <span>P {{ round(meal.proteinG) }}g</span>
+                  <span>C {{ round(meal.carbsG) }}g</span>
+                  <span>F {{ round(meal.fatG) }}g</span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <ul *ngIf="plan.assumptions?.length" class="assumptions">
+            <li *ngFor="let note of plan.assumptions">{{ note }}</li>
+          </ul>
+        </div>
+      </div>
+
       <div class="card plans-card">
         <div class="section-header">
           <h3><i class="fa-solid fa-list-check text-secondary"></i> Saved Nutrition Plans</h3>
@@ -126,6 +220,8 @@ import { FoodItem, MealItem, NutritionPlan, NutritionRecResponse } from '../../m
               <strong>{{ plan.title }}</strong>
               <span class="badge badge-LEGS">{{ plan.goal }}</span>
               <span class="badge badge-equipment" *ngIf="plan.diet">{{ plan.diet }}</span>
+              <span class="badge badge-BACK" *ngIf="plan.planType">{{ plan.planType }}</span>
+              <span class="badge badge-LEGS" *ngIf="plan.daysCount">{{ plan.daysCount }} jour(s)</span>
               <small *ngIf="plan.dailyCalories">≈ {{ plan.dailyCalories }} kcal/day</small>
             </div>
             <div class="flex items-center gap-2">
@@ -141,7 +237,7 @@ import { FoodItem, MealItem, NutritionPlan, NutritionRecResponse } from '../../m
           <div *ngIf="expandedPlan() === plan.id" class="meal-list">
             <div *ngFor="let meal of plan.meals" class="meal-item">
               <span>{{ meal.foodName }}</span>
-              <span class="badge badge-equipment">{{ meal.mealType }}</span>
+              <span class="badge badge-equipment">J{{ meal.dayIndex || 1 }} · {{ meal.mealType }}</span>
               <span>{{ meal.kcal || 0 }} kcal · {{ meal.proteinG || 0 }}g P</span>
             </div>
           </div>
@@ -157,7 +253,17 @@ import { FoodItem, MealItem, NutritionPlan, NutritionRecResponse } from '../../m
     .top-grid { align-items: start; margin-bottom: 1.5rem; }
     .card h3 { font-size: 1.1rem; color: #fff; display: flex; align-items: center; gap: 0.5rem; }
     .card-desc { font-size: 0.8rem; color: var(--text-dim); margin: 0.4rem 0 1rem; }
-    .recommender-card, .catalog-card, .plans-card { padding: 1.5rem; }
+    .recommender-card, .catalog-card, .plans-card, .plan-generator-card { padding: 1.5rem; }
+    .plan-generator-card { margin-bottom: 1.5rem; }
+    .generated-plan { margin-top: 1.25rem; }
+    .generated-summary { font-size: 0.8rem; margin-top: 0.25rem; }
+    .plan-days-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+    .plan-day-card { border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem; background: rgba(255,255,255,0.02); }
+    .plan-day-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.4rem; }
+    .plan-day-head h4 { color: #fff; font-size: 0.95rem; margin: 0; }
+    .plan-meal { border-top: 1px solid var(--border-color); padding: 0.5rem 0; }
+    .plan-meal strong { color: #fff; font-size: 0.82rem; }
+    .assumptions { color: var(--text-dim); font-size: 0.75rem; margin: 0.75rem 0 0 1rem; }
     .error-banner { color: #f87171; font-size: 0.8rem; margin-top: 0.75rem; }
     .recommendation-result { margin-top: 1.25rem; border-top: 1px solid var(--border-color); padding-top: 1rem; }
     .result-header { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
@@ -200,6 +306,13 @@ export class NutritionComponent implements OnInit {
   loading = signal(false);
   saving = signal(false);
   error = signal<string | null>(null);
+  generatedPlan = signal<NutritionPlanRecommendation | null>(null);
+  generatingPlan = signal(false);
+  savingGenerated = signal(false);
+
+  planType: 'daily' | 'weekly' = 'daily';
+  mealsPerDay = 4;
+  dailyCalories: number | null = null;
 
   searchTerm = '';
   goal = 'maintenance';
@@ -284,6 +397,74 @@ export class NutritionComponent implements OnInit {
         this.saving.set(false);
       }
     });
+  }
+
+  generatePlan(): void {
+    this.generatingPlan.set(true);
+    this.error.set(null);
+    this.nutritionService.generatePlan({
+      planType: this.planType,
+      goal: this.goal,
+      diet: this.diet,
+      mealsPerDay: this.mealsPerDay,
+      dailyCalories: this.dailyCalories ?? undefined
+    }).subscribe({
+      next: plan => {
+        this.generatedPlan.set(plan);
+        this.generatingPlan.set(false);
+      },
+      error: err => {
+        this.error.set(err?.error?.message || 'Génération du plan nutritionnel impossible.');
+        this.generatingPlan.set(false);
+      }
+    });
+  }
+
+  saveGeneratedPlan(): void {
+    const generated = this.generatedPlan();
+    if (!generated) return;
+
+    this.savingGenerated.set(true);
+    const meals: MealItem[] = generated.days.flatMap(day => day.meals.map(meal => ({
+      foodSlug: meal.foodSlug,
+      foodName: meal.foodName,
+      category: meal.category,
+      mealType: meal.mealType,
+      dayIndex: day.dayIndex,
+      servings: meal.servings ?? 1,
+      kcal: meal.kcal,
+      proteinG: meal.proteinG,
+      carbsG: meal.carbsG,
+      fatG: meal.fatG,
+      score: meal.score,
+      matchedReason: meal.matchedReason
+    })));
+
+    const plan: NutritionPlan = {
+      title: generated.title,
+      goal: generated.goal,
+      diet: generated.diet,
+      dailyCalories: generated.targetDailyCalories,
+      notes: `Généré par le moteur nutritionnel (${generated.planType}, ${generated.daysCount} jour(s)).`,
+      planType: generated.daysCount > 1 ? 'WEEKLY' : 'DAILY',
+      daysCount: generated.daysCount,
+      meals
+    };
+
+    this.nutritionService.createPlan(plan).subscribe({
+      next: created => {
+        this.plans.update(prev => [created, ...prev]);
+        this.savingGenerated.set(false);
+      },
+      error: err => {
+        this.error.set(err?.error?.message || 'Sauvegarde du plan impossible.');
+        this.savingGenerated.set(false);
+      }
+    });
+  }
+
+  round(value: number | undefined | null): number {
+    return Math.round((value ?? 0) * 10) / 10;
   }
 
   deletePlan(id: number): void {

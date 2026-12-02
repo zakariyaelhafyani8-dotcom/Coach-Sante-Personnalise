@@ -529,6 +529,9 @@ export class WorkoutsComponent implements OnInit {
     this.loadExercises();
 
     this.route.queryParams.subscribe(params => {
+      if (params['fromProgram']) {
+        this.loadProgramDraft();
+      }
       if (params['addExerciseId']) {
         const exId = Number(params['addExerciseId']);
         this.openLogModal();
@@ -536,6 +539,34 @@ export class WorkoutsComponent implements OnInit {
         setTimeout(() => this.addExerciseToSession(), 100);
       }
     });
+  }
+
+  loadProgramDraft(): void {
+    const raw = localStorage.getItem('gym.programDraft');
+    if (!raw) {
+      return;
+    }
+    localStorage.removeItem('gym.programDraft');
+    try {
+      const draft = JSON.parse(raw);
+      const exercises = (draft.exercises || []).filter((we: WorkoutExercise) => !!we.exerciseId);
+      if (exercises.length === 0) {
+        return;
+      }
+      this.newSession = {
+        sessionDate: new Date().toISOString().substring(0, 10),
+        title: draft.title || 'Program Session',
+        durationMinutes: draft.durationMinutes || 60,
+        notes: '',
+        programVersionId: draft.programVersionId,
+        programDayId: draft.programDayId,
+        weekIndex: draft.weekIndex,
+        exercises
+      };
+      this.showModal.set(true);
+    } catch (err) {
+      console.error('Could not restore program draft', err);
+    }
   }
 
   loadWorkouts(): void {

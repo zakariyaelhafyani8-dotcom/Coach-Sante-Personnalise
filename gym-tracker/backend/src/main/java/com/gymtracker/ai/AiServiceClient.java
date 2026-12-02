@@ -48,6 +48,46 @@ public class AiServiceClient {
         return postWithRetry("exercise-service", props.getExerciseUrl() + "/recommendations", body, AiDtos.ExerciseRecResponseDto.class);
     }
 
+    public AiDtos.ProgramTemplateDto generateProgram(Map<String, Object> body) {
+        return postWithRetry(
+                "exercise-service",
+                props.getExerciseUrl() + "/programs/generate",
+                body,
+                AiDtos.ProgramTemplateDto.class
+        );
+    }
+
+    @SuppressWarnings("unchecked")
+    public Map<String, Object> getNutritionFoods(int limit, int offset) {
+        try {
+            Map<String, Object> response = restClient.get()
+                    .uri(uriBuilder -> uriBuilder
+                            .path(props.getNutritionUrl() + "/foods")
+                            .queryParam("limit", Math.max(1, limit))
+                            .queryParam("offset", Math.max(0, offset))
+                            .build())
+                    .retrieve()
+                    .body(Map.class);
+            return response != null ? response : Map.of();
+        } catch (RuntimeException ex) {
+            throw new AiServiceException(
+                    "nutrition-service",
+                    HttpStatus.SERVICE_UNAVAILABLE,
+                    "nutrition-service food catalog is unavailable",
+                    ex
+            );
+        }
+    }
+
+    public AiDtos.NutritionPlanRecResponseDto generateNutritionPlan(Map<String, Object> body) {
+        return postWithRetry(
+                "nutrition-service",
+                props.getNutritionUrl() + "/nutrition/plans/generate",
+                body,
+                AiDtos.NutritionPlanRecResponseDto.class
+        );
+    }
+
     public AiDtos.NutritionRecResponseDto recommendNutrition(Map<String, Object> profile,
                                                              String goal,
                                                              String diet,

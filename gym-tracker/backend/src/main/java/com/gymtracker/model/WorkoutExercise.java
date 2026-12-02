@@ -27,6 +27,7 @@ public class WorkoutExercise {
 
     @OneToMany(mappedBy = "workoutExercise", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("setNumber ASC")
+    @org.hibernate.annotations.Fetch(org.hibernate.annotations.FetchMode.SUBSELECT)
     private List<ExerciseSet> exerciseSets = new ArrayList<>();
 
     public WorkoutExercise() {

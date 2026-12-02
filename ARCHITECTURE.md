@@ -86,6 +86,11 @@ Organisation modulaire sous `com.gymtracker` (ou refactorisation progressive par
 - `exercise` : Catalogue unifié d'exercices (`exercises` avec `external_id` / `image_url`), filtres, exercices personnalisés.
 - `workout` : Programmes d'entraînement (`workout_plans`, `workout_plan_exercises`), génération assistée par IA, journal des séances (`workout_sessions`, `workout_exercises`, `exercise_sets`).
 - `nutrition` : Aliments (`food_items`), plans nutritionnels (`nutrition_plans`, `meal_items`), appels au service Nutrition IA.
+- `food` : `FoodCatalogService`, `CustomFoodService`, `ExternalFoodSearchService`, `FoodImportService`, `OpenFoodFactsProvider`, `ExternalFoodProvider`, `FoodNutritionNormalizer`, DTO catalogue hybride `INTERNAL` / `EXTERNAL_IMPORTED` / `CUSTOM`, sans nouveau stockage ni schéma `ml`.
+- `foodtracking` : `MealLog`, `FoodEntry`, `MealLogService`, `FoodEntryService`, `NutritionCalculationService`, `NutritionGoalService`, `NutritionTrackingService`, `NutritionHistoryService`, `meal_logs`, `food_entries`, `user_goals NUTRITION`, snapshots, BigDecimal, consommation réelle séparée des recommandations `nutrition_plans` / `meal_items`, V7.
+
+**Phase 6 Unified Health Dashboard Angular** `/dashboard`, `/workout-dashboard`, `features/health-dashboard`, `HealthDashboardService`, Phase5 `/api/health-dashboard`, `HealthDashboardDto`, Chart.js, no Angular business calculation.
+**Phase 4 Angular** (`components/nutrition`, `services`, `gym.models`) : `FoodTrackingComponent`, `FoodJournalComponent`, `MealDetailsComponent`, `MealFormComponent`, `MealEntryFormComponent`, `FoodSelectorComponent`, `NutritionGoalsComponent`, `NutritionHistoryComponent`, `RecommendationConversionComponent`, `FoodTrackingService`, `MealLogService`, `FoodEntryService`, `NutritionGoalService`, `NutritionSummaryService`, `NutritionHistoryService`, routes `/nutrition/tracking*`, Chart.js. Angular no math/direct DB/FastAPI. Reuse Phase2.
 - `lifestyle` : Enregistrements de mode de vie (`lifestyle_records`, `sleep_records`, `daily_activity`), appels au service Lifestyle IA.
 - `progress` : Suivi du poids, mensurations (`progress_records`) et analytique sportive existante (`AnalyticsService` : 1RM Epley, tonnage, PRs).
 - `history` : Journal unifié des recommandations (`recommendation_history`) et activités passées.

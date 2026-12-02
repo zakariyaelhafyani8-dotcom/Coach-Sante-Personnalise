@@ -172,6 +172,56 @@ public class AiOrchestrationService {
     }
 
     @Transactional
+    public AiDtos.NutritionPlanRecResponseDto generateNutritionPlan(User user,
+                                                                     AiDtos.NutritionPlanGenerateRequest request) {
+        Map<String, Object> profileMap = profileService.buildMlProfileMap(user);
+        HealthProfile hp = profileService.getOrCreateProfile(user);
+
+        String resolvedGoal = normalizeNutritionGoal(request.getGoal(), hp.getFitnessGoal());
+        String resolvedDiet = request.getDiet() != null && !request.getDiet().isBlank()
+                ? request.getDiet().trim().toLowerCase()
+                : normalizeDiet(hp.getDietaryPreference());
+        String planType = request.getPlanType() != null && !request.getPlanType().isBlank()
+                ? request.getPlanType().trim().toLowerCase()
+                : "daily";
+        int mealsPerDay = request.getMealsPerDay() != null ? request.getMealsPerDay() : 4;
+
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("profile", profileMap);
+        body.put("plan_type", planType);
+        if (request.getDays() != null) {
+            body.put("days", request.getDays());
+        }
+        if (resolvedGoal != null) {
+            body.put("goal", resolvedGoal);
+        }
+        if (resolvedDiet != null) {
+            body.put("diet", resolvedDiet);
+        }
+        body.put("meals_per_day", mealsPerDay);
+        if (request.getDailyCalories() != null) {
+            body.put("daily_calories", request.getDailyCalories());
+        }
+        body.put("excluded_categories", request.getExcludedCategories() != null
+                ? request.getExcludedCategories() : List.of());
+        if (request.getSeed() != null) {
+            body.put("seed", request.getSeed());
+        }
+
+        AiDtos.NutritionPlanRecResponseDto response = aiServiceClient.generateNutritionPlan(body);
+
+        historyService.saveRecommendation(
+                user,
+                "NUTRITION_PLAN",
+                toJson(body),
+                toJson(response),
+                "Nutrition plan: " + planType + ", goal " + String.valueOf(response.getGoal())
+                        + " (" + response.getDaysCount() + " day(s))"
+        );
+        return response;
+    }
+
+    @Transactional
     public AiDtos.LifestyleAnalyzeResponseDto analyzeLifestyle(User user, AiDtos.LifestyleAnalyzeRequest request) {
         HealthProfile hp = profileService.getOrCreateProfile(user);
         Map<String, Object> payload = new LinkedHashMap<>();
