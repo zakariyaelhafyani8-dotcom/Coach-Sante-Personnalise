@@ -10,7 +10,7 @@ import { FoodSourceType } from '../../models/gym.models';
   template: `
     <div class="search-box">
       <div class="search-row">
-        <input class="form-control" type="search" placeholder="Rechercher un aliment…"
+        <input class="form-control" type="search" aria-label="Rechercher un aliment" placeholder="Rechercher un aliment…"
                [(ngModel)]="search" name="search" (ngModelChange)="searchChange.emit($event)" />
         <button type="button" class="btn btn-primary" (click)="searchChange.emit(search)">
           <i class="fa-solid fa-magnifying-glass"></i> Chercher
@@ -20,13 +20,13 @@ import { FoodSourceType } from '../../models/gym.models';
         </button>
       </div>
       <div class="filters">
-        <input class="form-control" placeholder="Catégorie" [(ngModel)]="category" name="category"
+        <input class="form-control" aria-label="Catégorie" placeholder="Catégorie" [(ngModel)]="category" name="category"
                (ngModelChange)="categoryChange.emit($event)" />
-        <input class="form-control" placeholder="Marque" [(ngModel)]="brand" name="brand"
+        <input class="form-control" aria-label="Marque" placeholder="Marque" [(ngModel)]="brand" name="brand"
                (ngModelChange)="brandChange.emit($event)" />
-        <input class="form-control" placeholder="Code-barres" [(ngModel)]="barcode" name="barcode"
+        <input class="form-control" aria-label="Code-barres" placeholder="Code-barres" [(ngModel)]="barcode" name="barcode"
                (ngModelChange)="barcodeChange.emit($event)" />
-        <select class="form-control" [(ngModel)]="source" name="source" (ngModelChange)="sourceChange.emit($event)">
+        <select class="form-control" [(ngModel)]="source" name="source" aria-label="Source des aliments" (ngModelChange)="sourceChange.emit($event)">
           <option value="">Toutes sources</option>
           <option value="INTERNAL">Interne</option>
           <option value="EXTERNAL_IMPORTED">Importé</option>

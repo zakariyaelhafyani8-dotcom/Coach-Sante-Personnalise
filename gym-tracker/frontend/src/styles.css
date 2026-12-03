@@ -34,7 +34,7 @@
 
   --text-primary: #f1f5f9;
   --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-muted: #8496ad;
 
   /* ---- Legacy aliases (keep existing components working) ---- */
   --bg-dark: var(--background);
@@ -452,7 +452,7 @@ img { max-width: 100%; }
   border-radius: var(--radius-md);
 }
 
-.btn-block { width: 100%; }
+.btn-block { width: 100%; white-space: normal; }
 
 .btn:disabled {
   opacity: 0.45;

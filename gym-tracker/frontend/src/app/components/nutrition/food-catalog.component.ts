@@ -40,7 +40,7 @@ import { CustomFoodFormComponent } from './custom-food-form.component';
         </app-food-search>
         <label class="inline"><input type="checkbox" [(ngModel)]="includeCustom" (ngModelChange)="includeCustom = $event; load()" /> Inclure mes aliments</label>
         <div class="toolbar">
-          <select class="form-control" [(ngModel)]="sort" (ngModelChange)="sort = $event; page.set(0); load()">
+          <select class="form-control" [(ngModel)]="sort" (ngModelChange)="sort = $event; page.set(0); load()" aria-label="Trier les aliments">
             <option value="name,asc">Nom A-Z</option><option value="name,desc">Nom Z-A</option>
             <option value="createdAt,desc">Ajouts récents</option><option value="updatedAt,desc">Mis à jour</option>
           </select>

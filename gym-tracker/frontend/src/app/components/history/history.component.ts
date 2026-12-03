@@ -103,7 +103,7 @@ import { HistoryResponse, RecommendationHistory, TimelineEvent } from '../../mod
     .section-header h3 { font-size: 1.1rem; color: #fff; display: flex; align-items: center; gap: 0.5rem; }
     .filter-pills { display: flex; gap: 0.4rem; flex-wrap: wrap; }
     .pill { background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: var(--text-muted); border-radius: 9999px; padding: 0.3rem 0.65rem; font-size: 0.7rem; cursor: pointer; }
-    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .pill.active { background: var(--primary); color: #03202e; border-color: var(--primary); }
     .timeline { border-left: 2px solid var(--border-color); margin-left: 1rem; padding-left: 1.5rem; }
     .timeline-row { position: relative; padding-bottom: 1.25rem; }
     .timeline-icon { position: absolute; left: -2.35rem; top: 0; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; background: rgba(139, 92, 246, 0.15); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.3); }

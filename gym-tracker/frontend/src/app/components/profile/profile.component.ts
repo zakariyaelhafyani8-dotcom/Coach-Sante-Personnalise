@@ -91,18 +91,18 @@ import { UserProfile } from '../../models/gym.models';
             <div class="grid grid-cols-2 gap-4">
               <div class="form-group">
                 <label class="form-label">Full Name</label>
-                <input type="text" class="form-control" [(ngModel)]="editForm.fullName" name="fullName" required />
+                <input type="text" class="form-control" [(ngModel)]="editForm.fullName" name="fullName" aria-label="Full Name" required />
               </div>
               <div class="form-group">
                 <label class="form-label">Age (Years)</label>
-                <input type="number" class="form-control" [(ngModel)]="editForm.age" name="age" />
+                <input type="number" class="form-control" [(ngModel)]="editForm.age" name="age" aria-label="Age (Years)" />
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-4">
               <div class="form-group">
                 <label class="form-label">Gender</label>
-                <select class="form-control" [(ngModel)]="editForm.gender" name="gender">
+                <select class="form-control" [(ngModel)]="editForm.gender" name="gender" aria-label="Gender">
                   <option value="MALE">Male</option>
                   <option value="FEMALE">Female</option>
                   <option value="OTHER">Other</option>
@@ -110,7 +110,7 @@ import { UserProfile } from '../../models/gym.models';
               </div>
               <div class="form-group">
                 <label class="form-label">Height (cm)</label>
-                <input type="number" class="form-control" [(ngModel)]="editForm.heightCm" name="heightCm" />
+                <input type="number" class="form-control" [(ngModel)]="editForm.heightCm" name="heightCm" aria-label="Height (cm)" />
               </div>
             </div>
 
@@ -121,18 +121,18 @@ import { UserProfile } from '../../models/gym.models';
             <div class="grid grid-cols-2 gap-4">
               <div class="form-group">
                 <label class="form-label">Current Weight (kg)</label>
-                <input type="number" step="0.5" class="form-control" [(ngModel)]="editForm.weightKg" name="weightKg" />
+                <input type="number" step="0.5" class="form-control" [(ngModel)]="editForm.weightKg" name="weightKg" aria-label="Current Weight (kg)" />
               </div>
               <div class="form-group">
                 <label class="form-label">Target Weight (kg)</label>
-                <input type="number" step="0.5" class="form-control" [(ngModel)]="editForm.targetWeightKg" name="targetWeightKg" />
+                <input type="number" step="0.5" class="form-control" [(ngModel)]="editForm.targetWeightKg" name="targetWeightKg" aria-label="Target Weight (kg)" />
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-4">
               <div class="form-group">
                 <label class="form-label">Primary Fitness Goal</label>
-                <select class="form-control" [(ngModel)]="editForm.fitnessGoal" name="fitnessGoal">
+                <select class="form-control" [(ngModel)]="editForm.fitnessGoal" name="fitnessGoal" aria-label="Primary Fitness Goal">
                   <option value="MUSCLE_GAIN">Muscle Hypertrophy</option>
                   <option value="STRENGTH">Strength & Powerlifting</option>
                   <option value="FAT_LOSS">Fat Loss & Leaning</option>
@@ -141,7 +141,7 @@ import { UserProfile } from '../../models/gym.models';
               </div>
               <div class="form-group">
                 <label class="form-label">Experience Level</label>
-                <select class="form-control" [(ngModel)]="editForm.experienceLevel" name="experienceLevel">
+                <select class="form-control" [(ngModel)]="editForm.experienceLevel" name="experienceLevel" aria-label="Experience Level">
                   <option value="BEGINNER">Beginner (&lt; 1 year)</option>
                   <option value="INTERMEDIATE">Intermediate (1-3 years)</option>
                   <option value="ADVANCED">Advanced (3+ years)</option>

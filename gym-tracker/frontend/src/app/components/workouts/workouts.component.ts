@@ -406,7 +406,7 @@ import { Exercise, WorkoutExercise, WorkoutSession } from '../../models/gym.mode
       height: 24px;
       border-radius: 50%;
       background: var(--primary);
-      color: #fff;
+      color: #03202e;
       display: flex;
       align-items: center;
       justify-content: center;

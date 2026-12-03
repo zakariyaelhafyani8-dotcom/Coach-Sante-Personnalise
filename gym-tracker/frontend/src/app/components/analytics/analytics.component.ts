@@ -200,7 +200,7 @@ Chart.register(...registerables);
             </div>
           </div>
           
-          <div class="muscle-stats-list">
+          <div class="muscle-stats-list" tabindex="0" role="region" aria-label="Muscle volume distribution">
             <div *ngFor="let ms of analytics()?.muscleStats" class="muscle-stat-row">
               <div class="ms-muscle">
                 <span class="badge" [ngClass]="'badge-' + ms.muscleGroup">{{ ms.displayName }}</span>
@@ -304,7 +304,7 @@ Chart.register(...registerables);
     }
     .period-btn.active {
       background: var(--primary);
-      color: #fff;
+      color: #03202e;
       box-shadow: 0 2px 10px rgba(56, 189, 248, 0.4);
     }
     .muscle-pills-bar {
@@ -350,7 +350,7 @@ Chart.register(...registerables);
     }
     .muscle-pill.active {
       background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
-      color: #fff;
+      color: #03202e;
       border-color: #38bdf8;
       box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
     }
@@ -426,9 +426,9 @@ Chart.register(...registerables);
       color: #fff;
     }
     .exercise-filter-tag.active {
-      background: #8b5cf6;
+      background: var(--secondary-hover);
       color: #fff;
-      border-color: #8b5cf6;
+      border-color: var(--secondary-hover);
     }
     .charts-grid {
       margin-bottom: 1.5rem;
@@ -601,6 +601,10 @@ Chart.register(...registerables);
     }
     @media (max-width: 640px) {
       .grid-cols-4 { grid-template-columns: 1fr !important; }
+    }
+    @media (max-width: 480px) {
+      .period-selector { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+      .period-btn { justify-content: center; }
     }
   `]
 })

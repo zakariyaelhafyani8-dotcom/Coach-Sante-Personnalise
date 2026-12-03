@@ -10,7 +10,7 @@ import { AuthService } from '../../services/auth.service';
   imports: [CommonModule, FormsModule, RouterLink],
   template: `
     <div class="auth-shell">
-      <section class="auth-visual" aria-hidden="true">
+      <section class="auth-visual">
         <a routerLink="/login" class="brand">
           <span class="brand-mark"><i class="fa-solid fa-heart-pulse"></i></span>
           <span class="brand-copy">
@@ -166,12 +166,14 @@ import { AuthService } from '../../services/auth.service';
 
     .auth-panel {
       display: flex; align-items: center; justify-content: center;
+      min-width: 0;
       padding: clamp(24px, 4vw, 48px);
       background: radial-gradient(600px 400px at 70% 0%, rgba(56, 189, 248, 0.06), transparent 60%);
     }
 
     .auth-card {
       width: 100%;
+      min-width: 0;
       max-width: 430px;
       background: var(--surface);
       border: 1px solid var(--border-color);
@@ -205,16 +207,20 @@ import { AuthService } from '../../services/auth.service';
       position: relative; background: var(--surface); padding: 0 0.75rem;
       font-size: 0.66rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.12em;
     }
-    .demo-btn { border: 1px dashed rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.05); color: #7dd3fc; }
+    .demo-btn { white-space: normal; text-align: center; border: 1px dashed rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.05); color: #7dd3fc; }
     .demo-btn:hover { background: rgba(56, 189, 248, 0.12); border-color: var(--primary); }
     .highlight-icon { color: var(--warning); }
 
     .auth-footer { margin-top: 1.5rem; text-align: center; font-size: 0.85rem; color: var(--text-muted); }
+    .auth-footer a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
 
     @media (max-width: 900px) {
-      .auth-shell { grid-template-columns: 1fr; }
+      .auth-shell { grid-template-columns: minmax(0, 1fr); }
       .auth-visual { display: none; }
       .auth-panel { min-height: 100vh; }
+    }
+    @media (max-width: 560px) {
+      .auth-panel { padding: 16px; }
     }
   `]
 })

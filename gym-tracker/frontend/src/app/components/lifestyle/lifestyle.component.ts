@@ -28,31 +28,31 @@ import { DailyActivity, LifestyleAnalyzeRequest, LifestyleAnalyzeResponse, Lifes
             <div class="grid grid-cols-2 gap-3">
               <div class="form-group">
                 <label class="form-label">Age</label>
-                <input class="form-control" type="number" name="age" [(ngModel)]="analysisForm.age" min="10" max="100" />
+                <input class="form-control" type="number" name="age" [(ngModel)]="analysisForm.age" aria-label="Age" min="10" max="100" />
               </div>
               <div class="form-group">
                 <label class="form-label">Sleep duration (h)</label>
-                <input class="form-control" type="number" step="0.5" name="sleepDuration" [(ngModel)]="analysisForm.sleepDuration" min="0" max="24" />
+                <input class="form-control" type="number" step="0.5" name="sleepDuration" [(ngModel)]="analysisForm.sleepDuration" aria-label="Sleep duration in hours" min="0" max="24" />
               </div>
               <div class="form-group">
                 <label class="form-label">Sleep quality (0-10)</label>
-                <input class="form-control" type="number" name="qualityOfSleep" [(ngModel)]="analysisForm.qualityOfSleep" min="0" max="10" />
+                <input class="form-control" type="number" name="qualityOfSleep" [(ngModel)]="analysisForm.qualityOfSleep" aria-label="Sleep quality from 0 to 10" min="0" max="10" />
               </div>
               <div class="form-group">
                 <label class="form-label">Physical activity (0-100)</label>
-                <input class="form-control" type="number" name="physicalActivityLevel" [(ngModel)]="analysisForm.physicalActivityLevel" min="0" max="100" />
+                <input class="form-control" type="number" name="physicalActivityLevel" [(ngModel)]="analysisForm.physicalActivityLevel" aria-label="Physical activity level from 0 to 100" min="0" max="100" />
               </div>
               <div class="form-group">
                 <label class="form-label">Stress level (0-10)</label>
-                <input class="form-control" type="number" name="stressLevel" [(ngModel)]="analysisForm.stressLevel" min="0" max="10" />
+                <input class="form-control" type="number" name="stressLevel" [(ngModel)]="analysisForm.stressLevel" aria-label="Stress level from 0 to 10" min="0" max="10" />
               </div>
               <div class="form-group">
                 <label class="form-label">Resting heart rate</label>
-                <input class="form-control" type="number" name="heartRate" [(ngModel)]="analysisForm.heartRate" min="30" max="220" />
+                <input class="form-control" type="number" name="heartRate" [(ngModel)]="analysisForm.heartRate" aria-label="Resting heart rate" min="30" max="220" />
               </div>
               <div class="form-group">
                 <label class="form-label">Daily steps</label>
-                <input class="form-control" type="number" name="dailySteps" [(ngModel)]="analysisForm.dailySteps" min="0" max="100000" />
+                <input class="form-control" type="number" name="dailySteps" [(ngModel)]="analysisForm.dailySteps" aria-label="Daily steps" min="0" max="100000" />
               </div>
             </div>
             <button class="btn btn-primary" type="submit" [disabled]="analyzing()">
@@ -105,9 +105,9 @@ import { DailyActivity, LifestyleAnalyzeRequest, LifestyleAnalyzeResponse, Lifes
           <div class="card tracker-card">
             <h3><i class="fa-solid fa-moon text-secondary"></i> Sleep Tracker</h3>
             <form class="tracker-form" (ngSubmit)="saveSleep()">
-              <input class="form-control" type="date" name="sleepDate" [(ngModel)]="sleepForm.recordDate" required />
-              <input class="form-control" type="number" step="0.5" name="durationHours" [(ngModel)]="sleepForm.durationHours" min="0" max="24" placeholder="Hours" required />
-              <input class="form-control" type="number" name="qualityScore" [(ngModel)]="sleepForm.qualityScore" min="0" max="10" placeholder="Quality 0-10" required />
+              <input class="form-control" type="date" name="sleepDate" [(ngModel)]="sleepForm.recordDate" aria-label="Sleep record date" required />
+              <input class="form-control" type="number" step="0.5" name="durationHours" [(ngModel)]="sleepForm.durationHours" aria-label="Sleep duration in hours" min="0" max="24" placeholder="Hours" required />
+              <input class="form-control" type="number" name="qualityScore" [(ngModel)]="sleepForm.qualityScore" aria-label="Sleep quality from 0 to 10" min="0" max="10" placeholder="Quality 0-10" required />
               <button class="btn btn-primary btn-sm" type="submit">Add</button>
             </form>
             <div class="tracker-list">
@@ -124,9 +124,9 @@ import { DailyActivity, LifestyleAnalyzeRequest, LifestyleAnalyzeResponse, Lifes
           <div class="card tracker-card">
             <h3><i class="fa-solid fa-person-running text-orange"></i> Daily Activity</h3>
             <form class="tracker-form" (ngSubmit)="saveActivity()">
-              <input class="form-control" type="date" name="activityDate" [(ngModel)]="activityForm.activityDate" required />
-              <input class="form-control" type="number" name="steps" [(ngModel)]="activityForm.steps" placeholder="Steps" />
-              <input class="form-control" type="number" name="activeMinutes" [(ngModel)]="activityForm.activeMinutes" placeholder="Active minutes" />
+              <input class="form-control" type="date" name="activityDate" [(ngModel)]="activityForm.activityDate" aria-label="Activity date" required />
+              <input class="form-control" type="number" name="steps" [(ngModel)]="activityForm.steps" aria-label="Steps" placeholder="Steps" />
+              <input class="form-control" type="number" name="activeMinutes" [(ngModel)]="activityForm.activeMinutes" aria-label="Active minutes" placeholder="Active minutes" />
               <button class="btn btn-primary btn-sm" type="submit">Add</button>
             </form>
             <div class="tracker-list">

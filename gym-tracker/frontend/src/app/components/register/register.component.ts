@@ -10,7 +10,7 @@ import { AuthService } from '../../services/auth.service';
   imports: [CommonModule, FormsModule, RouterLink],
   template: `
     <div class="auth-shell">
-      <section class="auth-visual" aria-hidden="true">
+      <section class="auth-visual">
         <a routerLink="/login" class="brand">
           <span class="brand-mark"><i class="fa-solid fa-heart-pulse"></i></span>
           <span class="brand-copy">
@@ -82,7 +82,7 @@ import { AuthService } from '../../services/auth.service';
               </div>
               <div class="form-group">
                 <label class="form-label">Genre</label>
-                <select class="form-control" [(ngModel)]="form.gender" name="gender">
+                <select class="form-control" [(ngModel)]="form.gender" name="gender" aria-label="Genre">
                   <option value="MALE">Homme</option>
                   <option value="FEMALE">Femme</option>
                   <option value="OTHER">Autre</option>
@@ -110,7 +110,7 @@ import { AuthService } from '../../services/auth.service';
             <div class="grid grid-cols-2 gap-3">
               <div class="form-group">
                 <label class="form-label">Objectif principal</label>
-                <select class="form-control" [(ngModel)]="form.fitnessGoal" name="fitnessGoal">
+                <select class="form-control" [(ngModel)]="form.fitnessGoal" name="fitnessGoal" aria-label="Objectif principal">
                   <option value="MUSCLE_GAIN">Hypertrophie musculaire</option>
                   <option value="STRENGTH">Force & powerlifting</option>
                   <option value="FAT_LOSS">Perte de gras & conditionnement</option>
@@ -119,7 +119,7 @@ import { AuthService } from '../../services/auth.service';
               </div>
               <div class="form-group">
                 <label class="form-label">Niveau</label>
-                <select class="form-control" [(ngModel)]="form.experienceLevel" name="experienceLevel">
+                <select class="form-control" [(ngModel)]="form.experienceLevel" name="experienceLevel" aria-label="Niveau">
                   <option value="BEGINNER">Débutant (&lt; 1 an)</option>
                   <option value="INTERMEDIATE">Intermédiaire (1-3 ans)</option>
                   <option value="ADVANCED">Avancé (3+ ans)</option>
@@ -168,12 +168,14 @@ import { AuthService } from '../../services/auth.service';
       display: flex;
       align-items: center;
       justify-content: center;
+      min-width: 0;
       padding: clamp(24px, 4vw, 48px);
       background: radial-gradient(600px 400px at 70% 0%, rgba(139, 92, 246, 0.05), transparent 60%);
     }
 
     .auth-card {
       width: 100%;
+      min-width: 0;
       max-width: 600px;
       background: var(--surface);
       border: 1px solid var(--border-color);
@@ -230,14 +232,16 @@ import { AuthService } from '../../services/auth.service';
     .btn-block { width: 100%; min-height: 46px; margin-top: 1.5rem; }
     .alert-error { margin-bottom: 1.25rem; }
     .auth-footer { margin-top: 1.4rem; text-align: center; font-size: 0.85rem; color: var(--text-muted); }
+    .auth-footer a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
 
     @media (max-width: 900px) {
-      .auth-shell { grid-template-columns: 1fr; }
+      .auth-shell { grid-template-columns: minmax(0, 1fr); }
       .auth-visual { display: none; }
       .auth-panel { min-height: 100vh; }
     }
 
     @media (max-width: 560px) {
+      .auth-panel { padding: 16px; }
       .auth-card .grid { grid-template-columns: 1fr !important; }
     }
   `]

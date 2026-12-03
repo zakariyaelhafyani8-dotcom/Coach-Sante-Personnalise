@@ -249,7 +249,7 @@ import { Equipment, Exercise, MuscleGroup } from '../../models/gym.models';
     }
     .tab-btn.active {
       background: var(--primary);
-      color: #fff;
+      color: #03202e;
       border-color: var(--primary);
       box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
     }

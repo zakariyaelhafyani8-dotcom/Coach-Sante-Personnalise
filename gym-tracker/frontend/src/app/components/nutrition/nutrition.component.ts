@@ -23,7 +23,7 @@ import {
           <h1 class="page-title">Nutrition & Food Advisor</h1>
           <p class="page-subtitle">Browse the local food catalog, generate AI recommendations and save your plans</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
           <a class="btn btn-secondary" routerLink="/nutrition/foods">Food Catalog</a>
           <a class="btn btn-secondary" routerLink="/nutrition/tracking">Food Tracking</a>
           <button class="btn btn-secondary" (click)="loadAll()">
@@ -40,7 +40,7 @@ import {
           <div class="grid grid-cols-2 gap-3">
             <div class="form-group">
               <label class="form-label">Goal</label>
-              <select class="form-control" name="goal" [(ngModel)]="goal">
+              <select class="form-control" name="goal" [(ngModel)]="goal" aria-label="Goal">
                 <option value="weight_loss">Weight loss</option>
                 <option value="maintenance">Maintenance</option>
                 <option value="muscle_gain">Muscle gain</option>
@@ -48,7 +48,7 @@ import {
             </div>
             <div class="form-group">
               <label class="form-label">Diet</label>
-              <select class="form-control" name="diet" [(ngModel)]="diet">
+              <select class="form-control" name="diet" [(ngModel)]="diet" aria-label="Diet">
                 <option value="none">None</option>
                 <option value="vegetarian">Vegetarian</option>
                 <option value="vegan">Vegan</option>
@@ -60,7 +60,7 @@ import {
 
           <div class="form-group">
             <label class="form-label">Number of foods ({{ topN }})</label>
-            <input class="form-control" type="range" min="1" max="20" name="topN" [(ngModel)]="topN" />
+            <input class="form-control" type="range" min="1" max="20" name="topN" [(ngModel)]="topN" aria-label="Number of recommendations" />
           </div>
 
           <button class="btn btn-primary" (click)="recommend()" [disabled]="loading()">
@@ -136,14 +136,14 @@ import {
         <div class="grid grid-cols-3 gap-3">
           <div class="form-group">
             <label class="form-label">Période</label>
-            <select class="form-control" name="planType" [(ngModel)]="planType">
+            <select class="form-control" name="planType" [(ngModel)]="planType" aria-label="Plan type">
               <option value="daily">1 jour</option>
               <option value="weekly">1 semaine (7 jours)</option>
             </select>
           </div>
           <div class="form-group">
             <label class="form-label">Repas / jour</label>
-            <select class="form-control" name="mealsPerDay" [(ngModel)]="mealsPerDay">
+            <select class="form-control" name="mealsPerDay" [(ngModel)]="mealsPerDay" aria-label="Meals per day">
               <option [ngValue]="3">3</option>
               <option [ngValue]="4">4</option>
             </select>
@@ -276,7 +276,7 @@ import {
     .food-result small { color: var(--text-dim); font-size: 0.7rem; }
     .category-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.75rem 0; }
     .pill { background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: var(--text-muted); border-radius: 9999px; padding: 0.3rem 0.7rem; font-size: 0.75rem; cursor: pointer; }
-    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .pill.active { background: var(--primary); color: #03202e; border-color: var(--primary); }
     .food-list { max-height: 380px; overflow-y: auto; }
     .food-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border-color); }
     .food-row strong { color: #fff; font-size: 0.85rem; margin-right: 0.5rem; }

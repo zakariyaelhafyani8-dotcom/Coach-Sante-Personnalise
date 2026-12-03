@@ -7,9 +7,9 @@ import { DailyNutritionSummaryDto } from '../../models/gym.models';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="progress-block" aria-label="Progression calorique">
+    <div class="progress-block" role="group" aria-label="Progression calorique">
       <div class="progress-label"><span>Calories</span><strong>{{ value(consumed) }} / {{ value(target) }} kcal</strong></div>
-      <div class="bar" role="progressbar" [attr.aria-valuenow]="percent" aria-valuemin="0" aria-valuemax="100"><span [style.width.%]="percent"></span></div>
+      <div class="bar" role="progressbar" aria-label="Progression calorique" [attr.aria-valuenow]="percent" aria-valuemin="0" aria-valuemax="100"><span [style.width.%]="percent"></span></div>
       <small>{{ remaining === null || remaining === undefined ? 'Restant inconnu' : value(remaining) + ' kcal restantes' }}</small>
     </div>
   `,
@@ -29,7 +29,7 @@ export class CalorieProgressComponent {
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="macro" [attr.aria-label]="label + ' progression'">
+    <div class="macro" role="group" [attr.aria-label]="label + ' progression'">
       <span>{{ label }}</span><strong>{{ value(consumed) }} / {{ value(target) }}{{ unit }}</strong>
       <div class="bar"><span [style.width.%]="progress"></span></div>
     </div>

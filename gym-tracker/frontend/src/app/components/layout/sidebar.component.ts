@@ -310,8 +310,12 @@ interface NavGroup {
       .sidebar.collapsed .nav-group-label,
       .sidebar.collapsed .nav-label,
       .sidebar.collapsed .user-copy { display: none; }
-      .sidebar.collapsed .sidebar-brand { justify-content: center; padding-inline: 0.5rem; }
-      .sidebar.collapsed .collapse-btn { display: none; }
+      .sidebar.collapsed .sidebar-brand {
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.65rem 0.5rem;
+      }
       .sidebar.collapsed .nav-link { justify-content: center; padding-inline: 0.5rem; }
       .sidebar.collapsed .nav-link.active::before { display: none; }
       .sidebar.collapsed .sidebar-footer { flex-direction: column; }
@@ -331,7 +335,7 @@ interface NavGroup {
         .sidebar.collapsed .user-copy { display: flex; }
         .sidebar.collapsed .nav-group-label { display: block; }
         .sidebar.collapsed .collapse-btn { display: none; }
-        .sidebar.collapsed .sidebar-brand { justify-content: space-between; padding-inline: 1rem; }
+        .sidebar.collapsed .sidebar-brand { flex-direction: row; justify-content: space-between; padding-inline: 1rem; }
         .sidebar.collapsed .nav-link { justify-content: flex-start; padding-inline: 0.65rem; }
         .sidebar.collapsed .sidebar-footer { flex-direction: row; }
         .sidebar.collapsed .user-mini { justify-content: flex-start; }

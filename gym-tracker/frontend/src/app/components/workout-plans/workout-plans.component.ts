@@ -37,7 +37,7 @@ import { GenerateWorkoutRequest, WorkoutPlan, WorkoutPlanExercise } from '../../
             <div class="grid grid-cols-2 gap-3">
               <div class="form-group">
                 <label class="form-label">Goal</label>
-                <select class="form-control" name="goal" [(ngModel)]="generateForm.goal">
+                <select class="form-control" name="goal" [(ngModel)]="generateForm.goal" aria-label="Goal">
                   <option value="">Infer from profile</option>
                   <option value="muscle_gain">Muscle gain</option>
                   <option value="weight_loss">Weight loss</option>
@@ -46,18 +46,18 @@ import { GenerateWorkoutRequest, WorkoutPlan, WorkoutPlanExercise } from '../../
               </div>
               <div class="form-group">
                 <label class="form-label">Target muscle</label>
-                <select class="form-control" name="targetMuscle" [(ngModel)]="generateForm.targetMuscle">
+                <select class="form-control" name="targetMuscle" [(ngModel)]="generateForm.targetMuscle" aria-label="Target muscle">
                   <option value="">Full body</option>
                   <option *ngFor="let muscle of muscleGroups" [value]="muscle">{{ muscle }}</option>
                 </select>
               </div>
               <div class="form-group">
                 <label class="form-label">Days / week</label>
-                <input class="form-control" type="number" name="frequencyPerWeek" [(ngModel)]="generateForm.frequencyPerWeek" min="1" max="7" />
+                <input class="form-control" type="number" name="frequencyPerWeek" [(ngModel)]="generateForm.frequencyPerWeek" aria-label="Days per week" min="1" max="7" />
               </div>
               <div class="form-group">
                 <label class="form-label">Exercises</label>
-                <input class="form-control" type="number" name="exerciseCount" [(ngModel)]="generateForm.exerciseCount" min="1" max="15" />
+                <input class="form-control" type="number" name="exerciseCount" [(ngModel)]="generateForm.exerciseCount" aria-label="Exercises per session" min="1" max="15" />
               </div>
             </div>
             <button class="btn btn-primary" type="submit" [disabled]="generating()">
@@ -194,7 +194,7 @@ import { GenerateWorkoutRequest, WorkoutPlan, WorkoutPlanExercise } from '../../
     .plan-thumb { width: 44px; height: 44px; object-fit: cover; border-radius: var(--radius-sm); flex-shrink: 0; background: rgba(255,255,255,0.05); }
     .exercise-row strong { color: #fff; }
     .exercise-row small { color: var(--text-dim); }
-    .ex-index { width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 0.7rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .ex-index { width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: #03202e; font-size: 0.7rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
     .hint { color: var(--text-dim); font-size: 0.85rem; }
     .modal-large { max-width: 850px; }
     .exercise-editor { margin-top: 1rem; border: 1px dashed var(--border-color); border-radius: var(--radius-md); padding: 1rem; }
