@@ -39,7 +39,7 @@ import { Exercise, WorkoutExercise, WorkoutSession } from '../../models/gym.mode
                 <div class="session-meta">
                   <span *ngIf="session.durationMinutes"><i class="fa-solid fa-clock"></i> {{ session.durationMinutes }} mins</span>
                   <span><i class="fa-solid fa-layer-group"></i> {{ session.totalSets }} sets</span>
-                  <span><i class="fa-solid fa-dumbbell"></i> {{ formatNumber(session.totalVolumeKg || 0) }} kg volume</span>
+                  <span><i class="fa-solid fa-dumbbell"></i> {{ metric(session.totalVolumeKg) }} kg volume</span>
                 </div>
               </div>
             </div>
@@ -273,8 +273,8 @@ import { Exercise, WorkoutExercise, WorkoutSession } from '../../models/gym.mode
     .date-badge {
       width: 50px;
       height: 50px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       border-radius: var(--radius-md);
       display: flex;
       flex-direction: column;
@@ -286,7 +286,7 @@ import { Exercise, WorkoutExercise, WorkoutSession } from '../../models/gym.mode
       font-family: var(--font-heading);
       font-size: 1.25rem;
       font-weight: 800;
-      color: #10b981;
+      color: #38bdf8;
     }
     .date-badge .month {
       font-size: 0.65rem;
@@ -361,7 +361,7 @@ import { Exercise, WorkoutExercise, WorkoutSession } from '../../models/gym.mode
     }
     .bold-weight {
       font-weight: 700;
-      color: #34d399;
+      color: #38bdf8;
     }
     .bold-reps {
       font-weight: 700;
@@ -464,14 +464,14 @@ import { Exercise, WorkoutExercise, WorkoutSession } from '../../models/gym.mode
       gap: 0.4rem;
     }
     .btn-add-set:hover {
-      background: rgba(16, 185, 129, 0.1);
+      background: rgba(56, 189, 248, 0.1);
       border-color: var(--primary);
     }
     .live-calc-box {
       display: flex;
       justify-content: space-around;
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.25);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: var(--radius-md);
       padding: 0.9rem;
       margin-top: 1rem;
@@ -492,7 +492,7 @@ import { Exercise, WorkoutExercise, WorkoutSession } from '../../models/gym.mode
       color: #fff;
     }
     .calc-item.highlight .calc-val {
-      color: #34d399;
+      color: #38bdf8;
     }
     .empty-state {
       text-align: center;
@@ -706,6 +706,10 @@ export class WorkoutsComponent implements OnInit {
     } catch {
       return 'JAN';
     }
+  }
+
+  metric(value: number | null | undefined): string {
+    return value === null || value === undefined ? '—' : Math.round(value).toLocaleString();
   }
 
   formatNumber(n: number): string {

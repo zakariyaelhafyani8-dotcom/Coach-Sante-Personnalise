@@ -1,4 +1,31 @@
-.main-content {
-  min-height: calc(100vh - 70px);
-  padding-bottom: 3rem;
+.app-body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left var(--duration-base) var(--ease-out);
+}
+
+.app-body.authenticated {
+  margin-left: var(--sidebar-width);
+}
+
+.app-body.authenticated.sidebar-collapsed {
+  margin-left: var(--sidebar-width-collapsed);
+}
+
+.app-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-content.auth-content {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 1024px) {
+  .app-body.authenticated,
+  .app-body.authenticated.sidebar-collapsed {
+    margin-left: 0;
+  }
 }

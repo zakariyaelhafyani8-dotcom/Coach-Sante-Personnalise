@@ -17,7 +17,7 @@ import { AnalyticsResponse, WorkoutSession } from '../../models/gym.models';
         <div class="hero-content">
           <span class="hero-tag"><i class="fa-solid fa-bolt"></i> GYM GROWTH DASHBOARD</span>
           <h1 class="hero-title">Welcome Back, <span class="highlight">{{ authService.currentUser()?.fullName || 'Athlete' }}</span></h1>
-          <p class="hero-desc">Your progressive overload is tracking strongly. Check your week & month charts or record today's training.</p>
+          <p class="hero-desc">Consultez vos statistiques d'entraînement, vos records personnels et enregistrez votre prochaine séance.</p>
           <div class="hero-actions">
             <a routerLink="/workouts" class="btn btn-primary">
               <i class="fa-solid fa-plus"></i>
@@ -39,7 +39,7 @@ import { AnalyticsResponse, WorkoutSession } from '../../models/gym.models';
           </div>
           <div class="stat-content">
             <span class="stat-label">Past 30d Workouts</span>
-            <span class="stat-value">{{ analytics()?.totalWorkouts || 0 }}</span>
+            <span class="stat-value">{{ metric(analytics()?.totalWorkouts) }}</span>
             <span class="stat-meta">Training sessions</span>
           </div>
         </div>
@@ -50,7 +50,7 @@ import { AnalyticsResponse, WorkoutSession } from '../../models/gym.models';
           </div>
           <div class="stat-content">
             <span class="stat-label">Monthly Volume</span>
-            <span class="stat-value">{{ formatNumber(analytics()?.totalVolumeKg || 0) }} <small>kg</small></span>
+            <span class="stat-value">{{ metric(analytics()?.totalVolumeKg) }} <small>kg</small></span>
             <span class="stat-meta">Tonnage lifted</span>
           </div>
         </div>
@@ -61,7 +61,7 @@ import { AnalyticsResponse, WorkoutSession } from '../../models/gym.models';
           </div>
           <div class="stat-content">
             <span class="stat-label">Working Sets</span>
-            <span class="stat-value">{{ analytics()?.totalSets || 0 }}</span>
+            <span class="stat-value">{{ metric(analytics()?.totalSets) }}</span>
             <span class="stat-meta">Hard efforts</span>
           </div>
         </div>
@@ -72,7 +72,7 @@ import { AnalyticsResponse, WorkoutSession } from '../../models/gym.models';
           </div>
           <div class="stat-content">
             <span class="stat-label">Personal Records</span>
-            <span class="stat-value">{{ analytics()?.personalRecords?.length || 0 }}</span>
+            <span class="stat-value">{{ metric(analytics()?.personalRecords?.length) }}</span>
             <span class="stat-meta">Max PRs set</span>
           </div>
         </div>
@@ -105,8 +105,8 @@ import { AnalyticsResponse, WorkoutSession } from '../../models/gym.models';
                 </div>
               </div>
               <div class="rw-stats">
-                <span class="rw-vol">{{ formatNumber(w.totalVolumeKg || 0) }} kg</span>
-                <span class="rw-meta">{{ w.totalSets }} sets • {{ w.durationMinutes || 60 }}m</span>
+                <span class="rw-vol">{{ metric(w.totalVolumeKg) }} kg</span>
+                <span class="rw-meta">{{ metric(w.totalSets) }} sets • {{ durationLabel(w.durationMinutes) }}</span>
               </div>
             </div>
 
@@ -163,8 +163,8 @@ import { AnalyticsResponse, WorkoutSession } from '../../models/gym.models';
   `,
   styles: [`
     .hero-banner {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(99, 102, 241, 0.1) 100%), var(--bg-card);
-      border: 1px solid rgba(16, 185, 129, 0.25);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.15) 0%, rgba(139, 92, 246, 0.1) 100%), var(--bg-card);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: var(--radius-xl);
       padding: 2.5rem 2rem;
       margin-bottom: 2rem;
@@ -179,7 +179,7 @@ import { AnalyticsResponse, WorkoutSession } from '../../models/gym.models';
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background: rgba(16, 185, 129, 0.12);
+      background: rgba(56, 189, 248, 0.12);
       padding: 0.3rem 0.65rem;
       border-radius: 9999px;
       margin-bottom: 0.75rem;
@@ -191,7 +191,7 @@ import { AnalyticsResponse, WorkoutSession } from '../../models/gym.models';
       letter-spacing: -0.03em;
     }
     .hero-title .highlight {
-      color: #34d399;
+      color: #38bdf8;
     }
     .hero-desc {
       color: var(--text-muted);
@@ -223,9 +223,9 @@ import { AnalyticsResponse, WorkoutSession } from '../../models/gym.models';
       font-size: 1.4rem;
       flex-shrink: 0;
     }
-    .icon-workouts { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+    .icon-workouts { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
     .icon-volume { background: rgba(6, 182, 212, 0.15); color: #06b6d4; }
-    .icon-sets { background: rgba(99, 102, 241, 0.15); color: #818cf8; }
+    .icon-sets { background: rgba(139, 92, 246, 0.15); color: #a78bfa; }
     .icon-prs { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
     .stat-content {
       display: flex;
@@ -293,7 +293,7 @@ import { AnalyticsResponse, WorkoutSession } from '../../models/gym.models';
     .rw-date {
       width: 44px;
       height: 44px;
-      background: rgba(16, 185, 129, 0.1);
+      background: rgba(56, 189, 248, 0.1);
       border-radius: var(--radius-sm);
       display: flex;
       flex-direction: column;
@@ -305,7 +305,7 @@ import { AnalyticsResponse, WorkoutSession } from '../../models/gym.models';
       font-family: var(--font-heading);
       font-weight: 800;
       font-size: 1.1rem;
-      color: #10b981;
+      color: #38bdf8;
       line-height: 1;
     }
     .rw-month {
@@ -335,7 +335,7 @@ import { AnalyticsResponse, WorkoutSession } from '../../models/gym.models';
     .rw-vol {
       font-family: var(--font-heading);
       font-weight: 700;
-      color: #34d399;
+      color: #38bdf8;
       font-size: 1rem;
     }
     .rw-meta {
@@ -371,7 +371,7 @@ import { AnalyticsResponse, WorkoutSession } from '../../models/gym.models';
     }
     .progress-bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, #10b981, #06b6d4);
+      background: linear-gradient(90deg, #38bdf8, #06b6d4);
       border-radius: 9999px;
     }
     .pr-spotlight-card {
@@ -490,5 +490,13 @@ export class DashboardComponent implements OnInit {
 
   formatNumber(n: number): string {
     return Math.round(n).toLocaleString();
+  }
+
+  metric(value: number | null | undefined): string {
+    return value === null || value === undefined ? '—' : Math.round(value).toLocaleString();
+  }
+
+  durationLabel(minutes: number | null | undefined): string {
+    return minutes === null || minutes === undefined ? '—' : `${minutes}m`;
   }
 }

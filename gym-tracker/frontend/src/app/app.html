@@ -1,4 +1,16 @@
-<app-navbar></app-navbar>
-<main class="main-content">
-  <router-outlet></router-outlet>
-</main>
+@if (authService.isAuthenticated()) {
+  <app-sidebar></app-sidebar>
+}
+
+<div
+  class="app-body"
+  [class.authenticated]="authService.isAuthenticated()"
+  [class.sidebar-collapsed]="layout.collapsed()"
+>
+  @if (authService.isAuthenticated()) {
+    <app-topbar></app-topbar>
+  }
+  <main class="app-content" [class.auth-content]="!authService.isAuthenticated()">
+    <router-outlet></router-outlet>
+  </main>
+</div>

@@ -299,21 +299,21 @@ export interface EditorDayDraft {
     </div>
   `,
   styles: [`
-    .editor-card { border-color: rgba(16, 185, 129, 0.35); margin-top: 1.25rem; }
+    .editor-card { border-color: rgba(56, 189, 248, 0.35); margin-top: 1.25rem; }
     .editor-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
-    .editor-badge { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary); background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.2rem 0.6rem; border-radius: 999px; margin-bottom: 0.4rem; }
+    .editor-badge { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary); background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 0.2rem 0.6rem; border-radius: 999px; margin-bottom: 0.4rem; }
     .editor-head h3 { color: #fff; font-size: 1.2rem; }
     .editor-sub { color: var(--text-muted); font-size: 0.85rem; margin-top: 0.2rem; }
     .editor-head-actions { display: flex; gap: 0.5rem; }
     .constraints-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; padding: 0.65rem 0.85rem; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); margin-bottom: 1rem; }
     .bar-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--text-dim); }
-    .constraint-chip { font-size: 0.75rem; padding: 0.15rem 0.55rem; border-radius: 999px; background: rgba(99, 102, 241, 0.14); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.3); }
+    .constraint-chip { font-size: 0.75rem; padding: 0.15rem 0.55rem; border-radius: 999px; background: rgba(139, 92, 246, 0.14); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.3); }
     .constraint-chip.warn { background: rgba(245, 158, 11, 0.14); color: #fbbf24; border-color: rgba(245, 158, 11, 0.3); }
     .notes-row { margin-bottom: 1.15rem; display: flex; flex-direction: column; gap: 0.35rem; }
     .days-editor-list { display: flex; flex-direction: column; gap: 1rem; }
     .day-editor-card { background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1rem; }
     .day-editor-header { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
-    .day-index-pill { font-family: var(--font-heading); font-weight: 800; font-size: 0.8rem; color: var(--primary); background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.25); padding: 0.35rem 0.7rem; border-radius: 999px; white-space: nowrap; }
+    .day-index-pill { font-family: var(--font-heading); font-weight: 800; font-size: 0.8rem; color: var(--primary); background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.25); padding: 0.35rem 0.7rem; border-radius: 999px; white-space: nowrap; }
     .day-name-input { flex: 1; min-width: 180px; padding: 0.5rem 0.75rem; }
     .day-controls { display: flex; gap: 0.35rem; }
     .day-exercises-list { display: flex; flex-direction: column; gap: 0.65rem; }
@@ -321,7 +321,7 @@ export interface EditorDayDraft {
     .ex-editor-row { background: var(--bg-dark); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.75rem; }
     .ex-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.65rem; }
     .ex-identity { display: flex; align-items: center; gap: 0.6rem; }
-    .ex-order { width: 24px; height: 24px; border-radius: 50%; background: rgba(99, 102, 241, 0.2); color: #a5b4fc; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
+    .ex-order { width: 24px; height: 24px; border-radius: 50%; background: rgba(139, 92, 246, 0.2); color: #c4b5fd; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
     .ex-identity strong { color: #fff; font-size: 0.92rem; }
     .ex-meta { font-size: 0.75rem; color: var(--text-dim); display: flex; gap: 0.45rem; flex-wrap: wrap; }
     .ex-actions { display: flex; gap: 0.3rem; flex-wrap: wrap; }
@@ -334,8 +334,8 @@ export interface EditorDayDraft {
     .preview-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
     .stale-hint { font-size: 0.75rem; color: var(--accent-amber); }
     .diff-chips, .volume-preview { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
-    .diff-chip { font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(99, 102, 241, 0.14); color: #c7d2fe; }
-    .vol-pill { font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(16, 185, 129, 0.14); color: #34d399; }
+    .diff-chip { font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(139, 92, 246, 0.14); color: #c7d2fe; }
+    .vol-pill { font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: #38bdf8; }
     .issues-list { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.5rem; }
     .issue-row { padding: 0.55rem 0.8rem; border-radius: var(--radius-sm); font-size: 0.82rem; }
     .issue-row.error { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; }

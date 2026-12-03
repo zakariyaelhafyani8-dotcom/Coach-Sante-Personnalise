@@ -34,7 +34,14 @@ import { DashboardErrorComponent } from './dashboard-error.component';
       <div class="section-errors" *ngIf="sectionErrors().length"><app-dashboard-error *ngFor="let section of sectionErrors()" [title]="section + ' unavailable'" (retry)="reload()"></app-dashboard-error></div>
     </div>
   `,
-  styles: [`.health-dashboard { max-width:1400px; }.sections { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1rem; margin-bottom:1rem; }@media(max-width:768px){ .sections { grid-template-columns:1fr; } }`]
+  styles: [`
+    .health-dashboard { max-width: 1440px; display: flex; flex-direction: column; gap: 1.25rem; }
+    .sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; margin-bottom: 0; }
+    .sections > * { min-width: 0; }
+    .health-dashboard ::ng-deep .card { height: 100%; }
+    .section-errors { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.85rem; }
+    @media (max-width: 768px) { .sections { grid-template-columns: 1fr; } }
+  `]
 })
 export class HealthDashboardComponent implements OnInit {
   private readonly healthDashboard = inject(HealthDashboardService);

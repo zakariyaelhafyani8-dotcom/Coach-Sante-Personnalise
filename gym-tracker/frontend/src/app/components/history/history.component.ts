@@ -20,17 +20,17 @@ import { HistoryResponse, RecommendationHistory, TimelineEvent } from '../../mod
       <div class="grid grid-cols-3 gap-4 summary-grid">
         <div class="card stat-card">
           <span class="stat-label">Timeline Events</span>
-          <span class="stat-value">{{ history()?.timeline?.length || 0 }}</span>
+          <span class="stat-value">{{ count(history()?.timeline?.length) }}</span>
           <span class="stat-meta">Recorded activities</span>
         </div>
         <div class="card stat-card">
           <span class="stat-label">AI Recommendations</span>
-          <span class="stat-value">{{ history()?.recommendations?.length || 0 }}</span>
+          <span class="stat-value">{{ count(history()?.recommendations?.length) }}</span>
           <span class="stat-meta">Saved ML responses</span>
         </div>
         <div class="card stat-card">
           <span class="stat-label">Event Types</span>
-          <span class="stat-value">{{ types().length - 1 }}</span>
+          <span class="stat-value">{{ count(types().length - 1) }}</span>
           <span class="stat-meta">Distinct sources</span>
         </div>
       </div>
@@ -66,7 +66,7 @@ import { HistoryResponse, RecommendationHistory, TimelineEvent } from '../../mod
       <div class="card recommendations-card">
         <div class="section-header">
           <h3><i class="fa-solid fa-microchip text-secondary"></i> Recommendation Archive</h3>
-          <span class="badge badge-BACK">{{ history()?.recommendations?.length || 0 }}</span>
+          <span class="badge badge-BACK">{{ count(history()?.recommendations?.length) }}</span>
         </div>
         <details *ngFor="let rec of history()?.recommendations" class="rec-details">
           <summary>
@@ -106,8 +106,8 @@ import { HistoryResponse, RecommendationHistory, TimelineEvent } from '../../mod
     .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .timeline { border-left: 2px solid var(--border-color); margin-left: 1rem; padding-left: 1.5rem; }
     .timeline-row { position: relative; padding-bottom: 1.25rem; }
-    .timeline-icon { position: absolute; left: -2.35rem; top: 0; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; background: rgba(99,102,241,0.15); color: #818cf8; border: 1px solid rgba(99,102,241,0.3); }
-    .type-WORKOUT { background: rgba(16,185,129,0.15); color: #34d399; border-color: rgba(16,185,129,0.3); }
+    .timeline-icon { position: absolute; left: -2.35rem; top: 0; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; background: rgba(139, 92, 246, 0.15); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.3); }
+    .type-WORKOUT { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border-color: rgba(56, 189, 248, 0.3); }
     .type-PROGRESS { background: rgba(245,158,11,0.15); color: #fbbf24; border-color: rgba(245,158,11,0.3); }
     .type-LIFESTYLE { background: rgba(249,115,22,0.15); color: #fb923c; border-color: rgba(249,115,22,0.3); }
     .timeline-content { background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.75rem 1rem; }
@@ -177,6 +177,10 @@ export class HistoryComponent implements OnInit {
     if (!value) return '';
     const date = new Date(value);
     return isNaN(date.getTime()) ? value : date.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+  }
+
+  count(value: number | null | undefined): string {
+    return value === null || value === undefined || value < 0 ? '—' : String(value);
   }
 
   trackRecommendation(_index: number, rec: RecommendationHistory): number {

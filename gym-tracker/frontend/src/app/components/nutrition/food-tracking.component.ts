@@ -50,7 +50,41 @@ import { RecommendationConversionComponent } from './recommendation-conversion.c
       </section>
     </div>
   `,
-  styles: [`.header-section { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; } .page-title { margin:0; } .page-subtitle { color:var(--text-muted); } .header-actions,.section-nav,.date-nav { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; } .section-nav { margin-bottom:1rem; } .card { margin-bottom:1rem; } .date-card { display:flex; flex-direction:column; gap:.5rem; } .date-nav label { display:flex; flex-direction:column; gap:.25rem; } .goals-strip { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; } .recommendation-section { display:flex; flex-direction:column; gap:.75rem; } .error { color:#f87171; } @media(max-width:768px){ .date-nav { display:grid; grid-template-columns:1fr; } }`]
+  styles: [`
+    .header-section { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+    .page-title { margin: 0; }
+    .page-subtitle { color: var(--text-secondary); }
+    .header-actions, .section-nav, .date-nav { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .section-nav {
+      margin-bottom: 1.25rem;
+      padding: 0.35rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: rgba(148, 163, 184, 0.04);
+      width: fit-content;
+    }
+    .section-nav .btn { border: none; background: transparent; }
+    .section-nav .btn:hover { background: rgba(148, 163, 184, 0.12); }
+    .date-card { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.25rem; }
+    .date-nav label { display: flex; flex-direction: column; gap: 0.3rem; font-size: var(--fs-xs); color: var(--text-muted); }
+    .date-nav label input { min-width: 170px; }
+    .goals-strip {
+      display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.1), transparent), var(--surface);
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+    .goals-strip strong { font-family: var(--font-heading); font-size: 1.15rem; color: var(--text-primary); }
+    .goals-strip a { margin-left: auto; font-weight: 600; }
+    .recommendation-section { display: flex; flex-direction: column; gap: 0.75rem; }
+    .recommendation-section h2 { font-size: var(--fs-h2); }
+    @media (max-width: 768px) {
+      .date-nav { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+      .date-nav label { grid-column: 1 / -1; }
+      .date-nav label input { width: 100%; }
+      .section-nav { width: 100%; }
+    }
+  `]
 })
 export class FoodTrackingComponent implements OnInit {
   private foodTracking = inject(FoodTrackingService);

@@ -117,8 +117,8 @@ import {
                 <small>{{ food.servingLabel }}</small>
               </div>
               <div class="food-numbers">
-                <span class="kcal">{{ food.kcal || 0 }} kcal</span>
-                <small>{{ food.proteinG || 0 }}g P · {{ food.carbsG || 0 }}g C · {{ food.fatG || 0 }}g F</small>
+                <span class="kcal">{{ num(food.kcal) }} kcal</span>
+                <small>{{ num(food.proteinG) }}g P · {{ num(food.carbsG) }}g C · {{ num(food.fatG) }}g F</small>
               </div>
             </div>
             <p *ngIf="foods().length === 0" class="hint">No foods found.</p>
@@ -164,7 +164,7 @@ import {
           <div class="result-header">
             <strong>{{ plan.title }}</strong>
             <span class="badge badge-LEGS">{{ plan.daysCount }} jour(s)</span>
-            <span class="kcal">Objectif {{ plan.targetDailyCalories || 0 }} kcal/j</span>
+            <span class="kcal">Objectif {{ num(plan.targetDailyCalories) }} kcal/j</span>
             <span class="badge badge-equipment">Moyenne {{ round(plan.averageDailyCalories) }} kcal/j</span>
             <button class="btn btn-secondary btn-sm" (click)="saveGeneratedPlan()" [disabled]="savingGenerated()">
               <i class="fa-solid fa-bookmark"></i> {{ savingGenerated() ? 'Sauvegarde…' : 'Sauvegarder' }}
@@ -238,7 +238,7 @@ import {
             <div *ngFor="let meal of plan.meals" class="meal-item">
               <span>{{ meal.foodName }}</span>
               <span class="badge badge-equipment">J{{ meal.dayIndex || 1 }} · {{ meal.mealType }}</span>
-              <span>{{ meal.kcal || 0 }} kcal · {{ meal.proteinG || 0 }}g P</span>
+              <span>{{ num(meal.kcal) }} kcal · {{ num(meal.proteinG) }}g P</span>
             </div>
           </div>
         </div>
@@ -461,6 +461,10 @@ export class NutritionComponent implements OnInit {
         this.savingGenerated.set(false);
       }
     });
+  }
+
+  num(value: number | undefined | null): string {
+    return value === null || value === undefined ? '—' : String(value);
   }
 
   round(value: number | undefined | null): number {

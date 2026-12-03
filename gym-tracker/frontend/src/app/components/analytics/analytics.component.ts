@@ -77,7 +77,7 @@ Chart.register(...registerables);
           </div>
           <div class="stat-content">
             <span class="stat-label">Total Volume Lifted</span>
-            <span class="stat-value">{{ formatNumber(analytics()?.totalVolumeKg || 0) }} <small>kg</small></span>
+            <span class="stat-value">{{ metric(analytics()?.totalVolumeKg) }} <small>kg</small></span>
             <span class="stat-meta">Weight × Reps in {{ getPeriodLabel() }}</span>
           </div>
         </div>
@@ -88,7 +88,7 @@ Chart.register(...registerables);
           </div>
           <div class="stat-content">
             <span class="stat-label">Workouts Logged</span>
-            <span class="stat-value">{{ analytics()?.totalWorkouts || 0 }}</span>
+            <span class="stat-value">{{ metric(analytics()?.totalWorkouts) }}</span>
             <span class="stat-meta">Sessions recorded</span>
           </div>
         </div>
@@ -99,7 +99,7 @@ Chart.register(...registerables);
           </div>
           <div class="stat-content">
             <span class="stat-label">Total Working Sets</span>
-            <span class="stat-value">{{ analytics()?.totalSets || 0 }}</span>
+            <span class="stat-value">{{ metric(analytics()?.totalSets) }}</span>
             <span class="stat-meta">Hard sets completed</span>
           </div>
         </div>
@@ -110,7 +110,7 @@ Chart.register(...registerables);
           </div>
           <div class="stat-content">
             <span class="stat-label">Total Repetitions</span>
-            <span class="stat-value">{{ formatNumber(analytics()?.totalReps || 0) }}</span>
+            <span class="stat-value">{{ metric(analytics()?.totalReps) }}</span>
             <span class="stat-meta">Reps under tension</span>
           </div>
         </div>
@@ -305,7 +305,7 @@ Chart.register(...registerables);
     .period-btn.active {
       background: var(--primary);
       color: #fff;
-      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.4);
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.4);
     }
     .muscle-pills-bar {
       display: flex;
@@ -349,10 +349,10 @@ Chart.register(...registerables);
       color: #fff;
     }
     .muscle-pill.active {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
       color: #fff;
-      border-color: #10b981;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+      border-color: #38bdf8;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
     }
     .stats-grid {
       margin-bottom: 1.5rem;
@@ -373,9 +373,9 @@ Chart.register(...registerables);
       font-size: 1.4rem;
       flex-shrink: 0;
     }
-    .icon-volume { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+    .icon-volume { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
     .icon-workouts { background: rgba(249, 115, 22, 0.15); color: #f97316; }
-    .icon-sets { background: rgba(99, 102, 241, 0.15); color: #818cf8; }
+    .icon-sets { background: rgba(139, 92, 246, 0.15); color: #a78bfa; }
     .icon-reps { background: rgba(6, 182, 212, 0.15); color: #06b6d4; }
     .stat-content {
       display: flex;
@@ -426,9 +426,9 @@ Chart.register(...registerables);
       color: #fff;
     }
     .exercise-filter-tag.active {
-      background: #6366f1;
+      background: #8b5cf6;
       color: #fff;
-      border-color: #6366f1;
+      border-color: #8b5cf6;
     }
     .charts-grid {
       margin-bottom: 1.5rem;
@@ -464,7 +464,7 @@ Chart.register(...registerables);
       font-weight: 700;
       letter-spacing: 0.04em;
     }
-    .weight-badge { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+    .weight-badge { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
     .volume-badge { background: rgba(6, 182, 212, 0.15); color: #06b6d4; }
     .chart-container {
       position: relative;
@@ -587,7 +587,7 @@ Chart.register(...registerables);
       color: #fbbf24;
     }
     .volume-pr .pr-stat-val {
-      color: #34d399;
+      color: #38bdf8;
     }
     .pr-stat-sub {
       font-size: 0.75rem;
@@ -723,20 +723,20 @@ export class AnalyticsComponent implements OnInit {
           {
             label: 'Max Lifted Weight (kg)',
             data: maxWeights,
-            borderColor: '#10b981',
-            backgroundColor: 'rgba(16, 185, 129, 0.12)',
+            borderColor: '#38bdf8',
+            backgroundColor: 'rgba(56, 189, 248, 0.12)',
             fill: true,
             tension: 0.35,
-            pointBackgroundColor: '#10b981',
+            pointBackgroundColor: '#38bdf8',
             pointRadius: 5,
             pointHoverRadius: 7
           },
           {
             label: 'Estimated 1RM (kg)',
             data: estimated1RMs,
-            borderColor: '#6366f1',
+            borderColor: '#8b5cf6',
             borderDash: [5, 5],
-            pointBackgroundColor: '#6366f1',
+            pointBackgroundColor: '#8b5cf6',
             tension: 0.35,
             pointRadius: 4
           }
@@ -851,8 +851,8 @@ export class AnalyticsComponent implements OnInit {
     const data = activeStats.map(ms => ms.totalVolumeKg);
 
     const colors = [
-      '#f43f5e', '#6366f1', '#10b981', '#f59e0b',
-      '#a855f7', '#06b6d4', '#f97316', '#14b8a6'
+      '#f43f5e', '#8b5cf6', '#38bdf8', '#f59e0b',
+      '#8b5cf6', '#06b6d4', '#f97316', '#14b8a6'
     ];
 
     const ctx = this.donutCanvas.nativeElement.getContext('2d');
@@ -885,5 +885,9 @@ export class AnalyticsComponent implements OnInit {
 
   formatNumber(val: number): string {
     return Math.round(val).toLocaleString();
+  }
+
+  metric(val: number | null | undefined): string {
+    return val === null || val === undefined ? '—' : Math.round(val).toLocaleString();
   }
 }

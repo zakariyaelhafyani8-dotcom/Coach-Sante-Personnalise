@@ -32,7 +32,7 @@ import { UserProfile } from '../../models/gym.models';
 
             <div class="quick-stats-row">
               <div class="q-stat">
-                <span class="q-val">{{ profile()?.totalWorkouts || 0 }}</span>
+                <span class="q-val">{{ profile()?.totalWorkouts ?? '—' }}</span>
                 <span class="q-lbl">Workouts</span>
               </div>
               <div class="q-stat">
@@ -188,7 +188,7 @@ import { UserProfile } from '../../models/gym.models';
       width: 80px;
       height: 80px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #10b981 0%, #6366f1 100%);
+      background: linear-gradient(135deg, #38bdf8 0%, #8b5cf6 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -196,7 +196,7 @@ import { UserProfile } from '../../models/gym.models';
       font-size: 1.75rem;
       font-weight: 800;
       margin-bottom: 1rem;
-      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
     }
     .athlete-name {
       font-size: 1.35rem;
@@ -261,7 +261,7 @@ import { UserProfile } from '../../models/gym.models';
       display: flex;
       flex-direction: column;
       align-items: center;
-      background: rgba(16, 185, 129, 0.1);
+      background: rgba(56, 189, 248, 0.1);
       padding: 0.5rem 0.9rem;
       border-radius: var(--radius-sm);
     }
@@ -269,7 +269,7 @@ import { UserProfile } from '../../models/gym.models';
       font-family: var(--font-heading);
       font-size: 1.5rem;
       font-weight: 800;
-      color: #10b981;
+      color: #38bdf8;
     }
     .bmi-number .unit {
       font-size: 0.7rem;
@@ -325,9 +325,9 @@ import { UserProfile } from '../../models/gym.models';
       gap: 0.6rem;
     }
     .alert-success-badge {
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: #34d399;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #38bdf8;
       padding: 0.35rem 0.75rem;
       border-radius: var(--radius-sm);
       font-size: 0.8rem;

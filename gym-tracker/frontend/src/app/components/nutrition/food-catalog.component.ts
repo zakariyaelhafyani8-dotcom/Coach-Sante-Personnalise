@@ -119,7 +119,7 @@ import { CustomFoodFormComponent } from './custom-food-form.component';
     .food-row.selected { border-color:var(--primary); }.food-row small { color:var(--text-muted); }
     .pagination { display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-top:1rem; }
     .section-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:.75rem; }
-    .state { padding:1rem; color:var(--text-muted); }.error-banner { color:#f87171; }.success-banner { color:#34d399; }.hint { color:var(--text-muted); font-size:.8rem; }
+    .state { padding:1rem; color:var(--text-muted); }.error-banner { color:#f87171; }.success-banner { color:#38bdf8; }.hint { color:var(--text-muted); font-size:.8rem; }
     .external-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.5rem; }
     .external-item { display:flex; flex-direction:column; gap:.25rem; border:1px solid var(--border-color); border-radius:8px; padding:.7rem; cursor:pointer; }
     .external-item small { color:var(--text-muted); }.badge { align-self:flex-start; border:1px solid var(--border-color); border-radius:999px; padding:.1rem .45rem; }

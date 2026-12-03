@@ -31,8 +31,11 @@ Chart.register(...registerables);
         </div>
         <div class="card stat-card">
           <span class="stat-label">Total Change</span>
-          <span class="stat-value" [class.negative]="weightChange() < 0">{{ formatSigned(weightChange()) }} <small>kg</small></span>
-          <span class="stat-meta">Since first measurement</span>
+          <span class="stat-value" [class.negative]="weightChange() < 0">
+            <ng-container *ngIf="records().length > 1; else notEnough">{{ formatSigned(weightChange()) }} <small>kg</small></ng-container>
+            <ng-template #notEnough>—</ng-template>
+          </span>
+          <span class="stat-meta">{{ records().length > 1 ? 'Since first measurement' : 'Not enough data' }}</span>
         </div>
         <div class="card stat-card">
           <span class="stat-label">Body Fat</span>
@@ -130,7 +133,7 @@ Chart.register(...registerables);
     .stat-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em; }
     .stat-value { font-family: var(--font-heading); font-size: 1.75rem; font-weight: 800; color: #fff; }
     .stat-value small { font-size: 0.9rem; color: var(--text-muted); }
-    .stat-value.negative { color: #34d399; }
+    .stat-value.negative { color: #38bdf8; }
     .stat-meta { font-size: 0.7rem; color: var(--text-dim); }
     .form-card, .chart-card, .history-card { padding: 1.5rem; margin-bottom: 1.5rem; }
     .card h3, .section-header h3 { font-size: 1.1rem; color: #fff; display: flex; align-items: center; gap: 0.5rem; }
@@ -140,7 +143,7 @@ Chart.register(...registerables);
     .progress-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     .progress-table th { text-align: left; color: var(--text-dim); font-size: 0.75rem; text-transform: uppercase; border-bottom: 1px solid var(--border-color); padding: 0.6rem 0.5rem; }
     .progress-table td { border-bottom: 1px solid rgba(255,255,255,0.04); padding: 0.65rem 0.5rem; color: var(--text-muted); }
-    .bold-weight { color: #34d399 !important; font-weight: 700; }
+    .bold-weight { color: #38bdf8 !important; font-weight: 700; }
     .notes-cell { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .hint { color: var(--text-dim); font-size: 0.85rem; padding: 0.75rem 0; }
     @media (max-width: 1024px) { .grid-cols-4 { grid-template-columns: repeat(2, 1fr) !important; } }
@@ -239,11 +242,11 @@ export class ProgressComponent implements OnInit {
         datasets: [{
           label: 'Weight (kg)',
           data: items.map(item => item.weightKg),
-          borderColor: '#10b981',
-          backgroundColor: 'rgba(16, 185, 129, 0.12)',
+          borderColor: '#38bdf8',
+          backgroundColor: 'rgba(56, 189, 248, 0.12)',
           fill: true,
           tension: 0.35,
-          pointBackgroundColor: '#10b981',
+          pointBackgroundColor: '#38bdf8',
           pointRadius: 4
         }]
       },

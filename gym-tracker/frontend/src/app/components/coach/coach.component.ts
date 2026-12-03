@@ -106,7 +106,7 @@ import { AiExercise, AiHealth, CoachMessage } from '../../models/gym.models';
     .health-strip { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .health-chip { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 0.3rem 0.6rem; border-radius: 9999px; background: rgba(239,68,68,0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.25); }
     .health-chip i { font-size: 0.55rem; margin-right: 0.3rem; }
-    .health-chip.online { background: rgba(16,185,129,0.12); color: #34d399; border-color: rgba(16,185,129,0.25); }
+    .health-chip.online { background: rgba(56, 189, 248, 0.12); color: #38bdf8; border-color: rgba(56, 189, 248, 0.25); }
     .coach-grid { align-items: start; }
     .col-span-2 { grid-column: span 2; }
     .chat-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; height: 680px; }
@@ -115,10 +115,10 @@ import { AiExercise, AiHealth, CoachMessage } from '../../models/gym.models';
     .chat-stream { flex: 1; overflow-y: auto; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
     .chat-row { display: flex; gap: 0.75rem; align-items: flex-start; max-width: 85%; }
     .chat-row.mine { align-self: flex-end; flex-direction: row-reverse; }
-    .avatar { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, #6366f1, #a855f7); }
-    .chat-row.mine .avatar { background: linear-gradient(135deg, #10b981, #059669); }
+    .avatar { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, #8b5cf6, #8b5cf6); }
+    .chat-row.mine .avatar { background: linear-gradient(135deg, #38bdf8, #0ea5e9); }
     .bubble { background: rgba(255,255,255,0.04); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.7rem 0.9rem; }
-    .chat-row.mine .bubble { background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.25); }
+    .chat-row.mine .bubble { background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.25); }
     .bubble-sender { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--primary); letter-spacing: 0.05em; }
     .bubble-sender small { color: var(--text-dim); text-transform: none; letter-spacing: 0; }
     .bubble p { font-size: 0.9rem; color: var(--text-main); margin-top: 0.3rem; white-space: pre-wrap; }
@@ -128,7 +128,7 @@ import { AiExercise, AiHealth, CoachMessage } from '../../models/gym.models';
     .empty-chat i { font-size: 2.5rem; }
     .empty-chat p { font-size: 0.9rem; margin-top: 0.75rem; }
     .quick-prompts { display: flex; gap: 0.4rem; overflow-x: auto; padding: 0.75rem 1.25rem 0; }
-    .prompt-chip { background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.3); color: #a5b4fc; border-radius: 9999px; padding: 0.35rem 0.75rem; font-size: 0.75rem; cursor: pointer; white-space: nowrap; }
+    .prompt-chip { background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.3); color: #c4b5fd; border-radius: 9999px; padding: 0.35rem 0.75rem; font-size: 0.75rem; cursor: pointer; white-space: nowrap; }
     .error-banner { margin: 0.5rem 1.25rem; color: #f87171; font-size: 0.8rem; }
     .chat-form { display: flex; gap: 0.75rem; padding: 1rem 1.25rem 1.25rem; }
     .rec-card, .tips-card { padding: 1.25rem; }
@@ -139,7 +139,7 @@ import { AiExercise, AiHealth, CoachMessage } from '../../models/gym.models';
     .rec-body { flex: 1; min-width: 0; }
     .rec-top { display: flex; justify-content: space-between; gap: 0.5rem; }
     .rec-name { font-weight: 700; font-size: 0.9rem; color: #fff; }
-    .rec-score { color: #34d399; font-weight: 700; font-size: 0.85rem; }
+    .rec-score { color: #38bdf8; font-weight: 700; font-size: 0.85rem; }
     .rec-desc { font-size: 0.75rem; color: var(--text-dim); margin-top: 0.35rem; }
     .hint { font-size: 0.8rem; color: var(--text-dim); }
     .tips-card ol { margin: 0.75rem 0 0 1.1rem; color: var(--text-muted); font-size: 0.8rem; }

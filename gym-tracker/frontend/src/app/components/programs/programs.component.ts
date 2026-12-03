@@ -321,14 +321,14 @@ import {
     .program-main { display: flex; flex-direction: column; gap: 1.25rem; }
     .program-row { width: 100%; text-align: left; background: transparent; border: 1px solid var(--border-color); border-radius: 10px; padding: 0.75rem; margin-bottom: 0.6rem; color: var(--text-main); cursor: pointer; }
     .program-row:hover { border-color: var(--primary); }
-    .program-row.selected { border-color: var(--primary); background: rgba(99, 102, 241, 0.08); }
+    .program-row.selected { border-color: var(--primary); background: rgba(139, 92, 246, 0.08); }
     .program-row-top { display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; }
     .program-row-meta { font-size: 0.8rem; color: var(--text-dim); margin-top: 0.25rem; }
     .status-pill { font-size: 0.7rem; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 999px; border: 1px solid var(--border-color); }
-    .origin-pill { font-size: 0.68rem; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 999px; background: rgba(99, 102, 241, 0.14); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.3); }
+    .origin-pill { font-size: 0.68rem; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 999px; background: rgba(139, 92, 246, 0.14); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.3); }
     .readonly-banner { margin-top: 0.9rem; padding: 0.65rem 0.9rem; border-radius: var(--radius-md); background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #fde68a; font-size: 0.84rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
     .adaptation-title { display: flex; align-items: center; gap: 0.5rem; }
-    .status-ACTIVE { color: #34d399; border-color: #34d399; }
+    .status-ACTIVE { color: #38bdf8; border-color: #38bdf8; }
     .status-PAUSED { color: #fbbf24; border-color: #fbbf24; }
     .status-COMPLETED { color: #60a5fa; border-color: #60a5fa; }
     .status-ARCHIVED { color: var(--text-dim); }
@@ -340,7 +340,7 @@ import {
     .chip { border: 1px solid var(--border-color); background: transparent; color: var(--text-main); border-radius: 999px; padding: 0.2rem 0.7rem; font-size: 0.8rem; cursor: pointer; }
     .chip-active { border-color: var(--primary); color: var(--primary); }
     .deload-note { font-size: 0.8rem; color: #fbbf24; margin-left: auto; }
-    .volume-chip { font-size: 0.75rem; padding: 0.15rem 0.55rem; border-radius: 999px; background: rgba(99, 102, 241, 0.12); color: var(--primary); }
+    .volume-chip { font-size: 0.75rem; padding: 0.15rem 0.55rem; border-radius: 999px; background: rgba(139, 92, 246, 0.12); color: var(--primary); }
     .days-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem; }
     .day-card { border: 1px solid var(--border-color); border-radius: 12px; padding: 0.9rem; background: rgba(255,255,255,0.015); }
     .day-head { display: flex; justify-content: space-between; gap: 0.5rem; align-items: flex-start; margin-bottom: 0.6rem; }
@@ -360,7 +360,7 @@ import {
     .metric strong { font-size: 1.05rem; }
     .reco-pill { font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 999px; }
     .reco-DELOAD { background: rgba(248,113,113,0.15); color: #f87171; }
-    .reco-PROGRESS { background: rgba(52,211,153,0.15); color: #34d399; }
+    .reco-PROGRESS { background: rgba(52,211,153,0.15); color: #38bdf8; }
     .reco-MAINTAIN { background: rgba(96,165,250,0.15); color: #60a5fa; }
     .reasons { margin: 0.7rem 0 0 1rem; font-size: 0.83rem; color: var(--text-dim); }
     .eval-actions { display: flex; justify-content: space-between; gap: 0.75rem; align-items: center; margin-top: 0.9rem; flex-wrap: wrap; }

@@ -132,8 +132,8 @@ import { DailyActivity, LifestyleAnalyzeRequest, LifestyleAnalyzeResponse, Lifes
             <div class="tracker-list">
               <div *ngFor="let a of activity()" class="tracker-row">
                 <span>{{ a.activityDate }}</span>
-                <strong>{{ a.steps || 0 }} steps</strong>
-                <span class="badge badge-BACK">{{ a.activeMinutes || 0 }} min active</span>
+                <strong>{{ a.steps ?? '—' }} steps</strong>
+                <span class="badge badge-BACK">{{ a.activeMinutes ?? '—' }} min active</span>
                 <small *ngIf="a.stressLevel !== undefined">Stress {{ a.stressLevel }}/10</small>
               </div>
               <p *ngIf="activity().length === 0" class="hint">No activity records yet.</p>
@@ -189,7 +189,7 @@ import { DailyActivity, LifestyleAnalyzeRequest, LifestyleAnalyzeResponse, Lifes
     .result-block p, .advice-block p { font-size: 0.8rem; color: var(--text-muted); }
     .result-block small { font-size: 0.75rem; color: var(--text-dim); }
     .value-grid { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
-    .value-chip { background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.2); border-radius: var(--radius-sm); padding: 0.3rem 0.5rem; font-size: 0.7rem; display: flex; gap: 0.4rem; }
+    .value-chip { background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: var(--radius-sm); padding: 0.3rem 0.5rem; font-size: 0.7rem; display: flex; gap: 0.4rem; }
     .value-chip span { color: var(--text-muted); }
     .value-chip strong { color: #fff; }
     .tracker-form { display: grid; grid-template-columns: 1.2fr 1fr 1fr auto; gap: 0.5rem; margin: 0.75rem 0 1rem; }
@@ -204,9 +204,9 @@ import { DailyActivity, LifestyleAnalyzeRequest, LifestyleAnalyzeResponse, Lifes
     .record-top { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     .record-top strong { color: #fff; font-size: 0.9rem; }
     .record-metrics { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; }
-    .record-advice { font-size: 0.75rem; color: #34d399; margin-top: 0.5rem; }
+    .record-advice { font-size: 0.75rem; color: #38bdf8; margin-top: 0.5rem; }
     .hint { color: var(--text-dim); font-size: 0.85rem; }
-    .text-green { color: #34d399; }
+    .text-green { color: #38bdf8; }
     .text-rose { color: #fb7185; }
     @media (max-width: 1024px) { .main-grid { grid-template-columns: 1fr; } }
     @media (max-width: 640px) { .result-grid { grid-template-columns: 1fr; } .tracker-form { grid-template-columns: 1fr 1fr; } }

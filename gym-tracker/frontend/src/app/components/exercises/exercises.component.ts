@@ -251,7 +251,7 @@ import { Equipment, Exercise, MuscleGroup } from '../../models/gym.models';
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
     }
     .count-badge {
       background: rgba(0, 0, 0, 0.25);
@@ -291,8 +291,8 @@ import { Equipment, Exercise, MuscleGroup } from '../../models/gym.models';
     .custom-badge {
       font-size: 0.7rem;
       padding: 0.2rem 0.5rem;
-      background: rgba(99, 102, 241, 0.2);
-      color: #a5b4fc;
+      background: rgba(139, 92, 246, 0.2);
+      color: #c4b5fd;
       border-radius: 4px;
       font-weight: 700;
       text-transform: uppercase;
