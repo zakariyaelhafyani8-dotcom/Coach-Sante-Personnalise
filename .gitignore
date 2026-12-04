@@ -1,0 +1,58 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+.conda/
+
+# ---------- Environment / secrets ----------
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets.json
+
+# ---------- Flask / app ----------
+instance/
+*.sqlite3
+*.db
+logs/
+*.log
+
+# ---------- Jupyter ----------
+.ipynb_checkpoints/
+
+# ---------- Testing ----------
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ---------- OS / editor ----------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# ---------- Node (if deployment folder uses it) ----------
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# ---------- Deployment artifacts ----------
+coach-sante-deployment/.git/
+coach-sante-deployment/node_modules/
+coach-sante-deployment/dist/
+coach-sante-deployment/build/
