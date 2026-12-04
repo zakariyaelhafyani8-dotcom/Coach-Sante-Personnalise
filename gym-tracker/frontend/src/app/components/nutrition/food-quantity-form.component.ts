@@ -11,23 +11,23 @@ import { FoodDto, FoodEntryDto, NutritionBasis, ReferenceUnit } from '../../mode
     <form class="quantity-form" (ngSubmit)="submit()" novalidate>
       <div class="selected-food" *ngIf="food || entry as selected">
         <strong>{{ selected.name ?? selected.foodName }}</strong>
-        <small>{{ basisLabel(selected.nutritionBasis) }} · référence {{ referenceUnit(selected) }}</small>
+        <small>{{ basisLabel(selected.nutritionBasis) }} · reference {{ referenceUnit(selected) }}</small>
       </div>
       <div class="quantity-row">
-        <label>Quantité
+        <label>Quantity
           <input name="quantity" type="number" min="0.000001" max="999999999.999999" step="0.001" required
-                 [(ngModel)]="quantity" (ngModelChange)="quantityChange.emit(quantity)" aria-label="Quantité" />
+                 [(ngModel)]="quantity" (ngModelChange)="quantityChange.emit(quantity)" aria-label="Quantity" />
         </label>
-        <label>Unité
-          <select name="unit" [(ngModel)]="unit" (ngModelChange)="unitChange.emit(unit)" aria-label="Unité">
+        <label>Unit
+          <select name="unit" [(ngModel)]="unit" (ngModelChange)="unitChange.emit(unit)" aria-label="Unit">
             <option *ngFor="let option of unitOptions()" [value]="option.value">{{ option.label }}</option>
           </select>
         </label>
       </div>
-      <p class="hint">Le backend calcule les valeurs nutritionnelles ; 100 ml n’équivaut pas à 100 g.</p>
+      <p class="hint">The backend calculates nutritional values; 100 ml is not equivalent to 100 g.</p>
       <div class="actions">
-        <button *ngIf="allowCancel" type="button" class="btn btn-secondary" (click)="cancelled.emit()">Annuler</button>
-        <button type="submit" class="btn btn-primary" [disabled]="saving || !isValid()">{{ saving ? 'Sauvegarde…' : submitLabel }}</button>
+        <button *ngIf="allowCancel" type="button" class="btn btn-secondary" (click)="cancelled.emit()">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="saving || !isValid()">{{ saving ? 'Saving…' : submitLabel }}</button>
       </div>
     </form>
   `,
@@ -45,7 +45,7 @@ export class FoodQuantityFormComponent implements OnChanges {
   @Input() entry: FoodEntryDto | null = null;
   @Input() saving = false;
   @Input() allowCancel = true;
-  @Input() submitLabel = 'Ajouter';
+  @Input() submitLabel = 'Add';
 
   @Output() quantityChange = new EventEmitter<number | null>();
   @Output() unitChange = new EventEmitter<string>();
@@ -74,18 +74,18 @@ export class FoodQuantityFormComponent implements OnChanges {
 
   unitOptions(): { value: string; label: string }[] {
     const nutritionBasis = this.food?.nutritionBasis ?? this.entry?.nutritionBasis;
-    if (nutritionBasis === 'PER_SERVING') return [{ value: 'serving', label: 'portion' }];
+    if (nutritionBasis === 'PER_SERVING') return [{ value: 'serving', label: 'serving' }];
     const referenceUnit = this.referenceUnit(this.food ?? this.entry);
     if (nutritionBasis === 'PER_100_ML' || referenceUnit === 'ml') {
-      return [{ value: 'ml', label: 'ml' }, { value: 'l', label: 'L' }, { value: 'cl', label: 'cl' }, ...(this.hasServingAmount() ? [{ value: 'serving', label: 'portion' }] : [])];
+      return [{ value: 'ml', label: 'ml' }, { value: 'l', label: 'L' }, { value: 'cl', label: 'cl' }, ...(this.hasServingAmount() ? [{ value: 'serving', label: 'serving' }] : [])];
     }
     if (nutritionBasis === 'PER_100_G') {
-      return [{ value: 'g', label: 'g' }, { value: 'kg', label: 'kg' }, ...(this.hasServingAmount() ? [{ value: 'serving', label: 'portion' }] : [])];
+      return [{ value: 'g', label: 'g' }, { value: 'kg', label: 'kg' }, ...(this.hasServingAmount() ? [{ value: 'serving', label: 'serving' }] : [])];
     }
-    return [{ value: 'g', label: 'g' }, { value: 'kg', label: 'kg' }, { value: 'ml', label: 'ml' }, { value: 'l', label: 'L' }, { value: 'cl', label: 'cl' }, { value: 'serving', label: 'portion' }];
+    return [{ value: 'g', label: 'g' }, { value: 'kg', label: 'kg' }, { value: 'ml', label: 'ml' }, { value: 'l', label: 'L' }, { value: 'cl', label: 'cl' }, { value: 'serving', label: 'serving' }];
   }
 
-  basisLabel(basis: NutritionBasis | undefined | null): string { return basis === 'PER_100_G' ? 'pour 100 g' : basis === 'PER_100_ML' ? 'pour 100 ml' : basis === 'PER_SERVING' ? 'par portion' : 'base inconnue'; }
+  basisLabel(basis: NutritionBasis | undefined | null): string { return basis === 'PER_100_G' ? 'per 100 g' : basis === 'PER_100_ML' ? 'per 100 ml' : basis === 'PER_SERVING' ? 'per serving' : 'unknown basis'; }
   referenceUnit(value: FoodDto | FoodEntryDto | null): ReferenceUnit {
     const snapshotUnit = value && 'nutritionSnapshot' in value ? value.nutritionSnapshot?.referenceUnit : null;
     const raw = this.food?.referenceUnit ?? snapshotUnit ?? 'g';

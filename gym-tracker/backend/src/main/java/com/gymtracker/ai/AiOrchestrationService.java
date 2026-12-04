@@ -290,7 +290,7 @@ public class AiOrchestrationService {
         if (response.getRisks() != null && !response.getRisks().isEmpty()) {
             notificationService.create(
                     user,
-                    "Analyse Lifestyle : points d'attention détectés",
+                    "Lifestyle analysis: attention points detected",
                     String.join(" ; ", response.getAdvice()),
                     "LIFESTYLE"
             );

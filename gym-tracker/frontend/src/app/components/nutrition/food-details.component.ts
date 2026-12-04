@@ -19,27 +19,27 @@ import { FoodDto, ExternalFoodDto } from '../../models/gym.models';
       <div class="meta">
         <span *ngIf="item.category">{{ item.category }}</span>
         <span *ngIf="item.barcode">EAN/UPC {{ item.barcode }}</span>
-        <span>Base {{ nutritionBasis(item) }}</span>
-        <span>Référence {{ referenceUnit(item) }}</span>
-        <span *ngIf="item.servingLabel || servingGrams(item)">Portion {{ item.servingLabel || '' }} {{ servingGrams(item) || '' }}</span>
+        <span>Basis {{ nutritionBasis(item) }}</span>
+        <span>Reference {{ referenceUnit(item) }}</span>
+        <span *ngIf="item.servingLabel || servingGrams(item)">Serving {{ item.servingLabel || '' }} {{ servingGrams(item) || '' }}</span>
       </div>
 
       <div class="nutrition-grid">
         <div><span>Calories</span><strong>{{ calorieValue(item) ?? '—' }}</strong></div>
-        <div><span>Protéines</span><strong>{{ proteinValue(item) ?? '—' }} g</strong></div>
-        <div><span>Glucides</span><strong>{{ carbValue(item) ?? '—' }} g</strong></div>
-        <div><span>Lipides</span><strong>{{ fatValue(item) ?? '—' }} g</strong></div>
-        <div><span>Fibres</span><strong>{{ fiberValue(item) ?? '—' }} g</strong></div>
+        <div><span>Protein</span><strong>{{ proteinValue(item) ?? '—' }} g</strong></div>
+        <div><span>Carbs</span><strong>{{ carbValue(item) ?? '—' }} g</strong></div>
+        <div><span>Fat</span><strong>{{ fatValue(item) ?? '—' }} g</strong></div>
+        <div><span>Fiber</span><strong>{{ fiberValue(item) ?? '—' }} g</strong></div>
         <div><span>Sodium</span><strong>{{ sodiumValue(item) ?? '—' }} mg</strong></div>
       </div>
-      <p class="hint" *ngIf="nutritionBasis(item) === 'UNKNOWN'">Base nutritionnelle inconnue : valeurs conservées, non utilisables pour un calcul fiable.</p>
+      <p class="hint" *ngIf="nutritionBasis(item) === 'UNKNOWN'">Unknown nutritional basis: values retained, not usable for reliable calculation.</p>
 
       <p *ngIf="item.description">{{ item.description }}</p>
-      <a *ngIf="externalSourceUrl(item)" [href]="externalSourceUrl(item)" target="_blank" rel="noopener">Source externe</a>
+      <a *ngIf="externalSourceUrl(item)" [href]="externalSourceUrl(item)" target="_blank" rel="noopener">External source</a>
 
       <div class="actions">
         <button *ngIf="isExternal" type="button" class="btn btn-primary" (click)="importRequested.emit(asExternal(item))">
-          Confirmer l'import
+          Confirm import
         </button>
       </div>
     </article>
@@ -67,7 +67,7 @@ export class FoodDetailsComponent {
   }
 
   sourceLabel(item: FoodDto | ExternalFoodDto): string {
-    if (this.isExternal) return `Externe · ${item.externalProvider}`;
+    if (this.isExternal) return `External · ${item.externalProvider}`;
     return ('sourceType' in item ? item.sourceType : 'INTERNAL') ?? 'INTERNAL';
   }
 

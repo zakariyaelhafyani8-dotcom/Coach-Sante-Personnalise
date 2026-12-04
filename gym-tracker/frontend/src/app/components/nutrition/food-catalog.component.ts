@@ -18,10 +18,10 @@ import { CustomFoodFormComponent } from './custom-food-form.component';
     <div class="container">
       <div class="header-section">
         <div>
-          <h1 class="page-title">Catalogue alimentaire</h1>
-          <p class="page-subtitle">Catalogue interne, produits externes Open Food Facts et aliments personnalisés</p>
+          <h1 class="page-title">Food Catalog</h1>
+          <p class="page-subtitle">Internal catalog, external Open Food Facts products and custom foods</p>
         </div>
-        <button type="button" class="btn btn-primary" (click)="openCreateCustom()">+ Aliment perso</button>
+        <button type="button" class="btn btn-primary" (click)="openCreateCustom()">+ Custom food</button>
       </div>
 
       <section class="card search-card">
@@ -38,13 +38,13 @@ import { CustomFoodFormComponent } from './custom-food-form.component';
           (sourceChange)="setSource($event)"
           (externalSearchRequested)="externalSearch($event)">
         </app-food-search>
-        <label class="inline"><input type="checkbox" [(ngModel)]="includeCustom" (ngModelChange)="includeCustom = $event; load()" /> Inclure mes aliments</label>
+        <label class="inline"><input type="checkbox" [(ngModel)]="includeCustom" (ngModelChange)="includeCustom = $event; load()" /> Include my foods</label>
         <div class="toolbar">
-          <select class="form-control" [(ngModel)]="sort" (ngModelChange)="sort = $event; page.set(0); load()" aria-label="Trier les aliments">
-            <option value="name,asc">Nom A-Z</option><option value="name,desc">Nom Z-A</option>
-            <option value="createdAt,desc">Ajouts récents</option><option value="updatedAt,desc">Mis à jour</option>
+          <select class="form-control" [(ngModel)]="sort" (ngModelChange)="sort = $event; page.set(0); load()" aria-label="Sort foods">
+            <option value="name,asc">Name A-Z</option><option value="name,desc">Name Z-A</option>
+            <option value="createdAt,desc">Recently added</option><option value="updatedAt,desc">Updated</option>
           </select>
-          <button type="button" class="btn btn-secondary" (click)="clearFilters()">Réinitialiser</button>
+          <button type="button" class="btn btn-secondary" (click)="clearFilters()">Reset</button>
         </div>
       </section>
 
@@ -62,9 +62,9 @@ import { CustomFoodFormComponent } from './custom-food-form.component';
 
       <div class="results-grid">
         <section class="card">
-          <div class="section-header"><h2>Catalogue interne</h2><span>{{ total() }} aliment(s)</span></div>
-          <div *ngIf="loading()" class="state">Chargement…</div>
-          <div *ngIf="!loading() && foods().length === 0" class="state">Aucun aliment. Utilisez l’externe ou créez un aliment perso.</div>
+          <div class="section-header"><h2>Internal catalog</h2><span>{{ total() }} food item(s)</span></div>
+          <div *ngIf="loading()" class="state">Loading…</div>
+          <div *ngIf="!loading() && foods().length === 0" class="state">No foods. Use external search or create a custom food.</div>
           <button type="button" class="food-row" *ngFor="let food of foods(); trackBy: trackFood"
                   [class.selected]="selected() === food" (click)="select(food)">
             <strong>{{ food.name }}</strong>
@@ -72,38 +72,38 @@ import { CustomFoodFormComponent } from './custom-food-form.component';
             <small>{{ basisLabel(food.nutritionBasis) }} · {{ sourceLabel(food.sourceType) }}</small>
           </button>
           <div class="pagination">
-            <button class="btn btn-secondary btn-sm" [disabled]="page() === 0" (click)="previousPage()">Précédent</button>
+            <button class="btn btn-secondary btn-sm" [disabled]="page() === 0" (click)="previousPage()">Previous</button>
             <span>Page {{ page() + 1 }} / {{ totalPages() }}</span>
-            <button class="btn btn-secondary btn-sm" [disabled]="page() + 1 >= totalPages()" (click)="nextPage()">Suivant</button>
+            <button class="btn btn-secondary btn-sm" [disabled]="page() + 1 >= totalPages()" (click)="nextPage()">Next</button>
           </div>
         </section>
 
         <section class="card" *ngIf="selected() as food">
           <app-food-details [food]="food" [isExternal]="false"></app-food-details>
           <div class="actions" *ngIf="food.sourceType === 'CUSTOM'">
-            <button type="button" class="btn btn-secondary" (click)="editCustom(food)">Modifier</button>
-            <button type="button" class="btn btn-danger" (click)="deleteCustom(food)">Supprimer</button>
+            <button type="button" class="btn btn-secondary" (click)="editCustom(food)">Edit</button>
+            <button type="button" class="btn btn-danger" (click)="deleteCustom(food)">Delete</button>
           </div>
         </section>
       </div>
 
       <section class="card external-card">
-        <div class="section-header"><h2>Recherche externe Open Food Facts</h2><span *ngIf="externalLoading()">Chargement…</span></div>
+        <div class="section-header"><h2>External Open Food Facts search</h2><span *ngIf="externalLoading()">Loading…</span></div>
         <p *ngIf="externalError()" class="error-banner">{{ externalError() }}</p>
-        <div *ngIf="!externalLoading() && externalResults().length === 0" class="state">Aucun résultat externe. La recherche externe ne modifie pas le catalogue interne.</div>
+        <div *ngIf="!externalLoading() && externalResults().length === 0" class="state">No external results. External search does not modify the internal catalog.</div>
         <div class="external-grid">
           <article class="external-item" *ngFor="let food of externalResults(); trackBy: trackExternal" (click)="selectExternal(food)">
             <strong>{{ food.name }}</strong>
-            <span>{{ food.brand || 'Marque inconnue' }}</span>
-            <small>{{ food.barcode || 'Code-barres inconnu' }} · {{ basisLabel(food.nutritionBasis) }}</small>
-            <span class="badge" *ngIf="food.alreadyImported">Déjà importé</span>
+            <span>{{ food.brand || 'Unknown brand' }}</span>
+            <small>{{ food.barcode || 'Unknown barcode' }} · {{ basisLabel(food.nutritionBasis) }}</small>
+            <span class="badge" *ngIf="food.alreadyImported">Already imported</span>
           </article>
         </div>
         <section class="card" *ngIf="selectedExternal() as external">
           <app-food-details [food]="external" [isExternal]="true" (importRequested)="importExternal($event)"></app-food-details>
-          <p *ngIf="external.missingFields.length" class="hint">Champs manquants : {{ external.missingFields.join(', ') }}</p>
+          <p *ngIf="external.missingFields.length" class="hint">Missing fields : {{ external.missingFields.join(', ') }}</p>
           <button type="button" class="btn btn-primary" [disabled]="!canImport(external)" (click)="importExternal(external)">
-            {{ external.alreadyImported ? 'Déjà importé' : 'Confirmer l’import' }}
+            {{ external.alreadyImported ? 'Already imported' : 'Confirm import' }}
           </button>
         </section>
       </section>
@@ -171,7 +171,7 @@ export class FoodCatalogComponent implements OnInit {
         this.foods.set(result.content); this.total.set(result.totalElements);
         this.totalPages.set(Math.max(1, result.totalPages)); this.loading.set(false);
       },
-      error: err => { this.loading.set(false); this.error.set(err?.error?.message || 'Impossible de charger le catalogue.'); }
+      error: err => { this.loading.set(false); this.error.set(err?.error?.message || 'Unable to load the catalog.'); }
     });
   }
 
@@ -192,7 +192,7 @@ export class FoodCatalogComponent implements OnInit {
     this.externalLoading.set(true); this.externalError.set(null); this.externalResults.set([]); this.selectedExternal.set(null);
     this.externalFood.search(query.trim()).subscribe({
       next: results => { this.externalResults.set(results); this.externalLoading.set(false); },
-      error: err => { this.externalLoading.set(false); this.externalError.set(err?.error?.message || 'Fournisseur externe indisponible. Le catalogue interne reste disponible.'); }
+      error: err => { this.externalLoading.set(false); this.externalError.set(err?.error?.message || 'External provider unavailable. The internal catalog is still available.'); }
     });
   }
 
@@ -207,10 +207,10 @@ export class FoodCatalogComponent implements OnInit {
       barcode: food.barcode
     }).subscribe({
       next: result => {
-        this.success.set(result.duplicate ? 'Cet aliment était déjà importé.' : 'Aliment importé.');
+        this.success.set(result.duplicate ? 'This food was already imported.' : 'Food imported.');
         this.selectedExternal.set(null); this.page.set(0); this.load();
       },
-      error: err => this.error.set(err?.error?.message || 'Import externe impossible.')
+      error: err => this.error.set(err?.error?.message || 'External import failed.')
     });
   }
 
@@ -223,19 +223,19 @@ export class FoodCatalogComponent implements OnInit {
     const id = this.editingCustom()?.id;
     const obs = id ? this.customFood.update(id, request) : this.customFood.create(request);
     obs.subscribe({
-      next: () => { this.savingCustom.set(false); this.closeCustom(); this.success.set('Aliment personnalisé sauvegardé.'); this.page.set(0); this.load(); },
-      error: err => { this.savingCustom.set(false); this.error.set(err?.error?.message || 'Sauvegarde impossible.'); }
+      next: () => { this.savingCustom.set(false); this.closeCustom(); this.success.set('Custom food saved.'); this.page.set(0); this.load(); },
+      error: err => { this.savingCustom.set(false); this.error.set(err?.error?.message || 'Unable to save.'); }
     });
   }
 
   deleteCustom(food: FoodDto): void {
-    if (!confirm('Supprimer cet aliment personnalisé ?')) return;
+    if (!confirm('Delete this custom food?')) return;
     this.customFood.delete(food.id).subscribe({
-      next: () => { this.selected.set(null); this.success.set('Aliment supprimé.'); this.load(); },
-      error: err => this.error.set(err?.error?.message || 'Suppression impossible.')
+      next: () => { this.selected.set(null); this.success.set('Food deleted.'); this.load(); },
+      error: err => this.error.set(err?.error?.message || 'Unable to delete.')
     });
   }
 
-  sourceLabel(source: FoodSourceType | undefined): string { return source === 'CUSTOM' ? 'Personnalisé' : source === 'EXTERNAL_IMPORTED' ? 'Importé' : 'Interne'; }
-  basisLabel(basis: string | undefined): string { return basis === 'PER_100_G' ? 'pour 100 g' : basis === 'PER_100_ML' ? 'pour 100 ml' : basis === 'PER_SERVING' ? 'par portion' : 'base inconnue'; }
+  sourceLabel(source: FoodSourceType | undefined): string { return source === 'CUSTOM' ? 'Custom' : source === 'EXTERNAL_IMPORTED' ? 'Imported' : 'Internal'; }
+  basisLabel(basis: string | undefined): string { return basis === 'PER_100_G' ? 'per 100 g' : basis === 'PER_100_ML' ? 'per 100 ml' : basis === 'PER_SERVING' ? 'per serving' : 'unknown basis'; }
 }

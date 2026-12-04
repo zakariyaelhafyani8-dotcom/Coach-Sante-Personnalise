@@ -9,8 +9,8 @@ import { MealEntryFormComponent } from './meal-entry-form.component';
   standalone: true,
   imports: [CommonModule, MealEntryFormComponent],
   template: `
-    <section class="entry-list" aria-label="Aliments du repas">
-      <div *ngIf="!entries.length" class="empty">Aucun aliment. Ajoutez-en un.</div>
+    <section class="entry-list" aria-label="Meal foods">
+      <div *ngIf="!entries.length" class="empty">No foods. Add one.</div>
       <article *ngFor="let entry of entries; trackBy: trackEntry" class="entry">
         <div class="entry-main">
           <strong>{{ entry.foodName }}</strong>
@@ -20,10 +20,10 @@ import { MealEntryFormComponent } from './meal-entry-form.component';
           <span>{{ format(entry.calories) }} kcal</span>
           <span>P {{ format(entry.proteinG) }}g</span><span>C {{ format(entry.carbohydratesG) }}g</span><span>L {{ format(entry.fatG) }}g</span><span>F {{ format(entry.fiberG) }}g</span>
         </div>
-        <div class="entry-extra">Sucres {{ format(entry.sugarG) }}g · gras saturées {{ format(entry.saturatedFatG) }}g · sodium {{ format(entry.sodiumMg) }}mg</div>
+        <div class="entry-extra">Sugars {{ format(entry.sugarG) }}g · saturated fat {{ format(entry.saturatedFatG) }}g · sodium {{ format(entry.sodiumMg) }}mg</div>
         <div class="actions">
-          <button type="button" class="btn btn-secondary btn-sm" (click)="editing.set(entry.id)">Modifier</button>
-          <button type="button" class="btn btn-danger btn-sm" (click)="remove(entry)">Supprimer</button>
+          <button type="button" class="btn btn-secondary btn-sm" (click)="editing.set(entry.id)">Edit</button>
+          <button type="button" class="btn btn-danger btn-sm" (click)="remove(entry)">Delete</button>
         </div>
         <app-meal-entry-form *ngIf="editing() === entry.id" [mealId]="mealId" [entry]="entry" (saved)="changed.emit(); editing.set(null)" (cancelled)="editing.set(null)"></app-meal-entry-form>
       </article>
@@ -47,10 +47,10 @@ export class MealEntryListComponent {
   error = signal<string | null>(null);
 
   remove(entry: FoodEntryDto): void {
-    if (!confirm(`Supprimer ${entry.foodName} du repas ?`)) return;
+    if (!confirm(`Delete ${entry.foodName} from the meal?`)) return;
     this.foodEntryService.deleteEntry(this.mealId, entry.id).subscribe({
       next: () => this.changed.emit(),
-      error: () => this.error.set('Suppression de l’aliment impossible. Réessayez.')
+      error: () => this.error.set('Unable to delete the food. Try again.')
     });
   }
 

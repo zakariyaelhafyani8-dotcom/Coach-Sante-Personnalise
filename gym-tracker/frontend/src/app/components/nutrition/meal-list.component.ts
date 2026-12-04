@@ -9,7 +9,7 @@ import { MealCardComponent } from './meal-card.component';
   imports: [CommonModule, MealCardComponent],
   template: `
     <div class="meal-list">
-      <p *ngIf="!meals.length" class="empty">Aucun repas. Ajoutez votre premier repas.</p>
+      <p *ngIf="!meals.length" class="empty">No meals. Add your first meal.</p>
       <app-meal-card *ngFor="let meal of meals; trackBy: trackMeal" [meal]="meal" (opened)="opened.emit($event)" (edit)="edit.emit($event)" (remove)="remove.emit($event)"></app-meal-card>
     </div>
   `,

@@ -7,18 +7,18 @@ import { MealLogDto } from '../../models/gym.models';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <article class="meal-card" [attr.aria-label]="'Repas ' + meal.mealType">
+    <article class="meal-card" [attr.aria-label]="'Meal ' + meal.mealType">
       <header>
         <button type="button" class="title-btn" (click)="opened.emit(meal)">{{ typeLabel(meal.mealType) }}</button>
         <span *ngIf="meal.mealTime">{{ meal.mealTime }}</span>
       </header>
       <p *ngIf="meal.notes" class="notes">{{ meal.notes }}</p>
       <div class="stats">
-        <span>{{ meal.entries.length }} aliment(s)</span><span>{{ value(meal.totals.calories) }} kcal</span><span *ngIf="hasPartial(meal)">données partielles</span>
+        <span>{{ meal.entries.length }} food item(s)</span><span>{{ value(meal.totals.calories) }} kcal</span><span *ngIf="hasPartial(meal)">partial data</span>
       </div>
       <footer>
-        <button type="button" class="btn btn-secondary btn-sm" (click)="edit.emit(meal)">Modifier</button>
-        <button type="button" class="btn btn-danger btn-sm" (click)="remove.emit(meal)">Supprimer</button>
+        <button type="button" class="btn btn-secondary btn-sm" (click)="edit.emit(meal)">Edit</button>
+        <button type="button" class="btn btn-danger btn-sm" (click)="remove.emit(meal)">Delete</button>
       </footer>
     </article>
   `,
@@ -30,7 +30,7 @@ export class MealCardComponent {
   @Output() edit = new EventEmitter<MealLogDto>();
   @Output() remove = new EventEmitter<MealLogDto>();
 
-  typeLabel(type: string): string { return ({ BREAKFAST: 'Petit-déjeuner', LUNCH: 'Déjeuner', DINNER: 'Dîner', SNACK: 'Collation' })[type] ?? type; }
+  typeLabel(type: string): string { return ({ BREAKFAST: 'Breakfast', LUNCH: 'Lunch', DINNER: 'Dinner', SNACK: 'Snack' })[type] ?? type; }
   value(value: number | null | undefined): string { return value === null || value === undefined ? '—' : `${Math.round(value * 100) / 100}`; }
   hasPartial(meal: MealLogDto): boolean { return meal.entries.some(e => e.calories === null || e.proteinG === null || e.carbohydratesG === null || e.fatG === null || e.fiberG === null); }
 }

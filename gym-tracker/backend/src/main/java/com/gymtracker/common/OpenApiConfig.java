@@ -16,9 +16,9 @@ public class OpenApiConfig {
         String securitySchemeName = "bearerAuth";
         return new OpenAPI()
                 .info(new Info()
-                        .title("Coach Santé Personnalisé API")
+                        .title("Coach Health Personalized API")
                         .version("2.0.0")
-                        .description("API Gateway & Backend central Spring Boot pour entraînement, nutrition, mode de vie et services IA."))
+                        .description("Central Spring Boot API Gateway & Backend for training, nutrition, lifestyle and AI services."))
                 .addSecurityItem(new SecurityRequirement().addList(securitySchemeName))
                 .components(new Components().addSecuritySchemes(
                         securitySchemeName,

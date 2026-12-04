@@ -11,23 +11,23 @@ import { FoodCatalogService } from '../../services/food-catalog.service';
   standalone: true,
   imports: [CommonModule, FormsModule],
   template: `
-    <section class="conversion" aria-label="Convertir une recommandation en repas réel">
-      <label>Plan<select [(ngModel)]="planId" (ngModelChange)="planId = $event; selectedMealId = null"><option [ngValue]="null">Choisir un plan</option><option *ngFor="let plan of plans()" [ngValue]="plan.id">{{ plan.title }}</option></select></label>
-      <label>Repas recommandé<select [(ngModel)]="selectedMealId" (ngModelChange)="selectedMealId = $event; matchFood()" [disabled]="!selectedPlan"><option [ngValue]="null">Choisir un élément</option><option *ngFor="let meal of recommendationMeals(); trackBy: trackMeal" [ngValue]="meal.id">{{ meal.mealType || 'Repas' }} · {{ meal.foodName }} · jour {{ meal.dayIndex || 1 }}</option></select></label>
+    <section class="conversion" aria-label="Convert a recommendation into a real meal">
+      <label>Plan<select [(ngModel)]="planId" (ngModelChange)="planId = $event; selectedMealId = null"><option [ngValue]="null">Choose a plan</option><option *ngFor="let plan of plans()" [ngValue]="plan.id">{{ plan.title }}</option></select></label>
+      <label>Recommended meal<select [(ngModel)]="selectedMealId" (ngModelChange)="selectedMealId = $event; matchFood()" [disabled]="!selectedPlan"><option [ngValue]="null">Choose an item</option><option *ngFor="let meal of recommendationMeals(); trackBy: trackMeal" [ngValue]="meal.id">{{ meal.mealType || 'Meal' }} · {{ meal.foodName }} · day {{ meal.dayIndex || 1 }}</option></select></label>
 
       <ng-container *ngIf="selectedMeal as meal">
-        <p>{{ meal.foodName }} <span *ngIf="meal.servings">· {{ meal.servings }} portion(s) recommandée(s)</span></p>
-        <label>Aliment catalogue<select [(ngModel)]="foodId" (ngModelChange)="foodId = $event"><option [ngValue]="null">Choisir explicitement l’aliment</option><option *ngFor="let food of candidateFoods()" [ngValue]="food.id">{{ food.name }} · {{ food.sourceType }}</option></select></label>
-        <label>Type<select [(ngModel)]="mealType"><option [ngValue]="MealType.BREAKFAST">Petit-déjeuner</option><option [ngValue]="MealType.LUNCH">Déjeuner</option><option [ngValue]="MealType.DINNER">Dîner</option><option [ngValue]="MealType.SNACK">Collation</option></select></label>
-        <label>Date<input type="date" [(ngModel)]="mealDate" /></label><label>Heure<input type="time" [(ngModel)]="mealTime" /></label>
-        <label>Quantité réelle<input type="number" min="0.000001" step="0.001" [(ngModel)]="quantity" /></label><label>Unité<select [(ngModel)]="unit"><option value="g">g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="cl">cl</option><option value="serving">portion</option></select></label>
-        <p class="hint">Aucune quantité n’est inventée. Les informations du plan recommandé ne remplacent pas les données nutritionnelles du catalogue.</p>
+        <p>{{ meal.foodName }} <span *ngIf="meal.servings">· {{ meal.servings }} recommended serving(s)</span></p>
+        <label>Catalog food<select [(ngModel)]="foodId" (ngModelChange)="foodId = $event"><option [ngValue]="null">Explicitly choose the food</option><option *ngFor="let food of candidateFoods()" [ngValue]="food.id">{{ food.name }} · {{ food.sourceType }}</option></select></label>
+        <label>Type<select [(ngModel)]="mealType"><option [ngValue]="MealType.BREAKFAST">Breakfast</option><option [ngValue]="MealType.LUNCH">Lunch</option><option [ngValue]="MealType.DINNER">Dinner</option><option [ngValue]="MealType.SNACK">Snack</option></select></label>
+        <label>Date<input type="date" [(ngModel)]="mealDate" /></label><label>Time<input type="time" [(ngModel)]="mealTime" /></label>
+        <label>Actual quantity<input type="number" min="0.000001" step="0.001" [(ngModel)]="quantity" /></label><label>Unit<select [(ngModel)]="unit"><option value="g">g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="cl">cl</option><option value="serving">serving</option></select></label>
+        <p class="hint">No quantity is invented. Information from the recommended plan does not replace the catalog's nutrition data.</p>
       </ng-container>
 
       <p *ngIf="error()" class="error" role="alert">{{ error() }}</p>
       <div class="confirm" *ngIf="selectedMeal">
-        <label><input type="checkbox" [(ngModel)]="confirmed" /> Je confirme avoir réellement consommé ce repas.</label>
-        <button type="button" class="btn btn-primary" [disabled]="!canConvert() || saving()" (click)="convert()">{{ saving() ? 'Conversion…' : 'Confirmer et enregistrer comme repas réel' }}</button>
+        <label><input type="checkbox" [(ngModel)]="confirmed" /> I confirm I actually consumed this meal.</label>
+        <button type="button" class="btn btn-primary" [disabled]="!canConvert() || saving()" (click)="convert()">{{ saving() ? 'Converting…' : 'Confirm and save as a real meal' }}</button>
       </div>
     </section>
   `,
@@ -95,7 +95,7 @@ export class RecommendationConversionComponent {
     };
     this.conversionService.convertFromRecommendation(request).subscribe({
       next: result => { this.saving.set(false); this.confirmed = false; this.converted.emit(result); },
-      error: err => { this.saving.set(false); this.error.set((err as { error?: { message?: string } })?.error?.message || 'Conversion impossible. Rien n’a été enregistré.'); }
+      error: err => { this.saving.set(false); this.error.set((err as { error?: { message?: string } })?.error?.message || 'Conversion failed. Nothing was saved.'); }
     });
   }
 }

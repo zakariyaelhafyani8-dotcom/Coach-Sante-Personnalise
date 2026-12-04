@@ -42,6 +42,12 @@ IronPulse enables gym athletes to record their workouts, monitor progressive ove
 6. **Unified Health Dashboard Phase 6**: `/dashboard`, `/workout-dashboard`, `features/health-dashboard`, `HealthDashboardService`, `/api/health-dashboard`, `TODAY/LAST_7_DAYS/LAST_30_DAYS/LAST_90_DAYS/CUSTOM`, timezone, null/partial, Chart.js.
 7. **Preloaded Demo Data**:
    - Includes demo user **`alex@fitness.com`** with password **`password123`**, pre-seeded with **4+ weeks of realistic progressive overload workout history** across Chest, Back, Legs, Shoulders, and Arms, enabling immediate preview of weekly and monthly charts.
+   - `DataInitializer` seeds the exercise library, demo user and workout history. `DemoDataSeeder` fills every other feature so the whole app can be explored immediately:
+     - 24 food-catalog items and a 3-day nutrition plan with generated meals
+     - 10 days of meal logs/food entries, plus nutrition and body/sport goals
+     - 8 weeks of body progress, 14 days of sleep and daily activity, and a lifestyle analysis
+     - Notifications, a saved PPL workout plan, a structured program with feedback, recommendation history and an AI coach conversation
+   - All seeding is idempotent and controlled by `SEED_DEMO_ENABLED` (default `true`; disabled in tests).
 
 ---
 

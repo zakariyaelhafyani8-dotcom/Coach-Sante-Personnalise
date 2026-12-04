@@ -16,7 +16,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/nutrition")
-@Tag(name = "Nutrition", description = "Catalogue alimentaire et plans nutritionnels enregistrés")
+@Tag(name = "Nutrition", description = "Food catalog and saved nutrition plans")
 public class NutritionController {
 
     private final NutritionService nutritionService;
@@ -32,7 +32,7 @@ public class NutritionController {
     }
 
     @GetMapping("/foods")
-    @Operation(summary = "Lister les aliments disponibles")
+    @Operation(summary = "List available foods")
     public ResponseEntity<List<FoodItem>> getFoods(@AuthenticationPrincipal UserDetails userDetails,
                                                    @RequestParam(required = false) String category,
                                                    @RequestParam(required = false) String search) {
@@ -41,14 +41,14 @@ public class NutritionController {
     }
 
     @GetMapping("/plans")
-    @Operation(summary = "Lister les plans nutritionnels de l'utilisateur")
+    @Operation(summary = "List the user's nutrition plans")
     public ResponseEntity<List<NutritionService.NutritionPlanDto>> getPlans(@AuthenticationPrincipal UserDetails userDetails) {
         User user = userService.getUserByEmail(userDetails.getUsername());
         return ResponseEntity.ok(nutritionService.getUserPlans(user));
     }
 
     @PostMapping("/plans/generate")
-    @Operation(summary = "Générer une recommandation nutritionnelle sur 1 jour ou 1 semaine")
+    @Operation(summary = "Generate a nutrition recommendation for 1 day or 1 week")
     public ResponseEntity<AiDtos.NutritionPlanRecResponseDto> generatePlan(
             @AuthenticationPrincipal UserDetails userDetails,
             @Valid @RequestBody AiDtos.NutritionPlanGenerateRequest request) {
@@ -57,7 +57,7 @@ public class NutritionController {
     }
 
     @PostMapping("/plans")
-    @Operation(summary = "Sauvegarder un plan nutritionnel")
+    @Operation(summary = "Save a nutrition plan")
     public ResponseEntity<NutritionService.NutritionPlanDto> createPlan(@AuthenticationPrincipal UserDetails userDetails,
                                                                         @Valid @RequestBody NutritionService.NutritionPlanDto dto) {
         User user = userService.getUserByEmail(userDetails.getUsername());
@@ -65,7 +65,7 @@ public class NutritionController {
     }
 
     @DeleteMapping("/plans/{id}")
-    @Operation(summary = "Supprimer un plan nutritionnel")
+    @Operation(summary = "Delete a nutrition plan")
     public ResponseEntity<Void> deletePlan(@AuthenticationPrincipal UserDetails userDetails,
                                            @PathVariable Long id) {
         User user = userService.getUserByEmail(userDetails.getUsername());

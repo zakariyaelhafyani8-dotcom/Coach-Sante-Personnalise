@@ -15,7 +15,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/ai")
-@Tag(name = "AI Coach & Recommendations", description = "Passerelle vers les 4 services IA FastAPI (NLP, Exercices, Nutrition, Lifestyle)")
+@Tag(name = "AI Coach & Recommendations", description = "Gateway to the 4 FastAPI AI services (NLP, Exercises, Nutrition, Lifestyle)")
 public class AiController {
 
     private final AiOrchestrationService aiService;
@@ -27,7 +27,7 @@ public class AiController {
     }
 
     @PostMapping("/coach")
-    @Operation(summary = "Envoyer une requête en langage naturel (anglais) au Coach IA (NLP -> Exercise Recommendation)")
+    @Operation(summary = "Send a natural-language request (English) to the AI Coach (NLP -> Exercise Recommendation)")
     public ResponseEntity<AiDtos.CoachResponseDto> coach(@AuthenticationPrincipal UserDetails userDetails,
                                                          @Valid @RequestBody AiDtos.CoachRequest request) {
         User user = userService.getUserByEmail(userDetails.getUsername());
@@ -35,14 +35,14 @@ public class AiController {
     }
 
     @GetMapping("/chat")
-    @Operation(summary = "Récupérer l'historique conversationnel avec le Coach IA")
+    @Operation(summary = "Get the conversation history with the AI Coach")
     public ResponseEntity<List<AiDtos.ChatMessageDto>> getChat(@AuthenticationPrincipal UserDetails userDetails) {
         User user = userService.getUserByEmail(userDetails.getUsername());
         return ResponseEntity.ok(aiService.getChatHistory(user));
     }
 
     @PostMapping("/exercises/recommend")
-    @Operation(summary = "Recommander des exercices personnalisés via l'IA")
+    @Operation(summary = "Recommend personalized exercises via AI")
     public ResponseEntity<AiDtos.ExerciseRecResponseDto> recommendExercises(@AuthenticationPrincipal UserDetails userDetails,
                                                                             @Valid @RequestBody AiDtos.ExerciseRecommendRequest request) {
         User user = userService.getUserByEmail(userDetails.getUsername());
@@ -50,7 +50,7 @@ public class AiController {
     }
 
     @PostMapping("/nutrition/recommend")
-    @Operation(summary = "Recommander des aliments adaptés au profil et aux objectifs")
+    @Operation(summary = "Recommend foods suited to the profile and goals")
     public ResponseEntity<AiDtos.NutritionRecResponseDto> recommendNutrition(@AuthenticationPrincipal UserDetails userDetails,
                                                                              @Valid @RequestBody AiDtos.NutritionRecommendRequest request) {
         User user = userService.getUserByEmail(userDetails.getUsername());
@@ -58,7 +58,7 @@ public class AiController {
     }
 
     @PostMapping("/lifestyle/analyze")
-    @Operation(summary = "Analyser le mode de vie (sommeil, stress, activité, pas) via K-Means")
+    @Operation(summary = "Analyze lifestyle (sleep, stress, activity, steps) via K-Means")
     public ResponseEntity<AiDtos.LifestyleAnalyzeResponseDto> analyzeLifestyle(@AuthenticationPrincipal UserDetails userDetails,
                                                                                @Valid @RequestBody AiDtos.LifestyleAnalyzeRequest request) {
         User user = userService.getUserByEmail(userDetails.getUsername());
@@ -66,7 +66,7 @@ public class AiController {
     }
 
     @GetMapping("/health")
-    @Operation(summary = "Vérifier l'état de santé des 4 microservices IA internes")
+    @Operation(summary = "Check the health of the 4 internal AI microservices")
     public ResponseEntity<Map<String, Object>> health() {
         return ResponseEntity.ok(aiService.checkHealth());
     }

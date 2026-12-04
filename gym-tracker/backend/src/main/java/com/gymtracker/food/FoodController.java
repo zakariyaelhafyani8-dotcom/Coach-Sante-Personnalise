@@ -20,7 +20,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/foods")
-@Tag(name = "Food Catalog", description = "Catalogue alimentaire interne, externe et personnalisé")
+@Tag(name = "Food Catalog", description = "Internal, external and custom food catalog")
 public class FoodController {
 
     private static final int DEFAULT_PAGE_SIZE = 20;
@@ -44,7 +44,7 @@ public class FoodController {
     }
 
     @GetMapping
-    @Operation(summary = "Lister le catalogue interne avec filtres, pagination et tri")
+    @Operation(summary = "List the internal catalog with filters, pagination and sorting")
     public Page<FoodDto> list(@AuthenticationPrincipal UserDetails userDetails,
                               @RequestParam(defaultValue = "0") int page,
                               @RequestParam(defaultValue = "20") int size,
@@ -62,7 +62,7 @@ public class FoodController {
     }
 
     @GetMapping("/search")
-    @Operation(summary = "Rechercher dans le catalogue interne")
+    @Operation(summary = "Search the internal catalog")
     public Page<FoodDto> search(@AuthenticationPrincipal UserDetails userDetails,
                                 @RequestParam(defaultValue = "0") int page,
                                 @RequestParam(defaultValue = "20") int size,
@@ -82,32 +82,32 @@ public class FoodController {
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Détail d'un aliment")
+    @Operation(summary = "Food details")
     public FoodDto get(@AuthenticationPrincipal UserDetails userDetails, @PathVariable Long id) {
         return foodCatalogService.getById(currentUser(userDetails), id);
     }
 
     @GetMapping("/barcode/{barcode}")
-    @Operation(summary = "Rechercher un aliment par code-barres")
+    @Operation(summary = "Search for a food by barcode")
     public FoodDto barcode(@AuthenticationPrincipal UserDetails userDetails, @PathVariable String barcode) {
         return foodCatalogService.findByBarcode(currentUser(userDetails), barcode);
     }
 
     @PostMapping("/custom")
-    @Operation(summary = "Créer un aliment personnalisé privé")
+    @Operation(summary = "Create a private custom food")
     public ResponseEntity<FoodDto> createCustom(@AuthenticationPrincipal UserDetails userDetails,
                                                 @Valid @RequestBody CustomFoodRequest request) {
         return ResponseEntity.status(201).body(customFoodService.create(currentUser(userDetails), request));
     }
 
     @GetMapping("/custom")
-    @Operation(summary = "Lister mes aliments personnalisés")
+    @Operation(summary = "List my custom foods")
     public List<FoodDto> custom(@AuthenticationPrincipal UserDetails userDetails) {
         return customFoodService.list(currentUser(userDetails));
     }
 
     @PutMapping("/custom/{id}")
-    @Operation(summary = "Modifier uniquement mon aliment personnalisé")
+    @Operation(summary = "Update only my custom food")
     public FoodDto updateCustom(@AuthenticationPrincipal UserDetails userDetails,
                                 @PathVariable Long id,
                                 @Valid @RequestBody CustomFoodRequest request) {
@@ -115,14 +115,14 @@ public class FoodController {
     }
 
     @DeleteMapping("/custom/{id}")
-    @Operation(summary = "Supprimer uniquement mon aliment personnalisé")
+    @Operation(summary = "Delete only my custom food")
     public ResponseEntity<Void> deleteCustom(@AuthenticationPrincipal UserDetails userDetails, @PathVariable Long id) {
         customFoodService.delete(currentUser(userDetails), id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/external/search")
-    @Operation(summary = "Rechercher en lecture seule chez un fournisseur externe")
+    @Operation(summary = "Read-only search on an external provider")
     public List<ExternalFoodDto> externalSearch(@RequestParam(defaultValue = "OPEN_FOOD_FACTS") String provider,
                                                 @RequestParam String query,
                                                 @RequestParam(defaultValue = "0") int page,
@@ -132,7 +132,7 @@ public class FoodController {
     }
 
     @GetMapping("/external/barcode/{barcode}")
-    @Operation(summary = "Rechercher un aliment externe par code-barres sans l'importer")
+    @Operation(summary = "Search for an external food by barcode without importing it")
     public ExternalFoodDto externalBarcode(@RequestParam(defaultValue = "OPEN_FOOD_FACTS") String provider,
                                            @PathVariable String barcode) {
         return externalFoodSearchService.findByBarcode(provider, barcode)
@@ -140,7 +140,7 @@ public class FoodController {
     }
 
     @PostMapping("/import")
-    @Operation(summary = "Importer explicitement un aliment externe dans le catalogue interne")
+    @Operation(summary = "Explicitly import an external food into the internal catalog")
     public FoodImportResult importExternal(@AuthenticationPrincipal UserDetails userDetails,
                                            @Valid @RequestBody FoodImportRequest request) {
         return foodImportService.importExternal(currentUser(userDetails), request);
@@ -148,7 +148,7 @@ public class FoodController {
 
     @PostMapping("/admin/import-ml")
     @PreAuthorize("hasRole('ADMIN')")
-    @Operation(summary = "Administrateur : import contrôlé du catalogue FastAPI, preview dry-run par défaut")
+    @Operation(summary = "Administrator: controlled FastAPI catalog import, dry-run preview by default")
     public MlFoodImportReport importMl(@AuthenticationPrincipal UserDetails userDetails,
                                        @Valid @RequestBody MlFoodImportRequest request) {
         return foodImportService.importMlCatalog(currentUser(userDetails), request);

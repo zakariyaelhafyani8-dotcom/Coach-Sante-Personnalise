@@ -11,9 +11,9 @@ import { AuthService } from '../../services/auth.service';
     <div class="container settings-page">
       <header class="header-section">
         <div>
-          <span class="eyebrow">Compte</span>
-          <h1 class="page-title">Paramètres</h1>
-          <p class="page-subtitle">Gérez votre compte et consultez les informations de sécurité.</p>
+          <span class="eyebrow">Account</span>
+          <h1 class="page-title">Settings</h1>
+          <p class="page-subtitle">Manage your account and view security information.</p>
         </div>
       </header>
 
@@ -22,38 +22,38 @@ import { AuthService } from '../../services/auth.service';
           <div class="card-head">
             <span class="card-icon"><i class="fa-solid fa-user"></i></span>
             <div>
-              <h2>Compte</h2>
-              <p>Informations de votre profil athlète.</p>
+              <h2>Account</h2>
+              <p>Your athlete profile information.</p>
             </div>
           </div>
           <div class="info-rows">
-            <div class="info-row"><span>Nom complet</span><strong>{{ authService.currentUser()?.fullName || 'Athlète' }}</strong></div>
-            <div class="info-row"><span>Adresse e-mail</span><strong>{{ authService.currentUser()?.email || '—' }}</strong></div>
+            <div class="info-row"><span>Full name</span><strong>{{ authService.currentUser()?.fullName || 'Athlete' }}</strong></div>
+            <div class="info-row"><span>Email address</span><strong>{{ authService.currentUser()?.email || '—' }}</strong></div>
           </div>
-          <a routerLink="/profile" class="btn btn-primary"><i class="fa-solid fa-user-pen"></i> Modifier le profil</a>
+          <a routerLink="/profile" class="btn btn-primary"><i class="fa-solid fa-user-pen"></i> Edit profile</a>
         </section>
 
         <section class="card security-card">
           <div class="card-head">
             <span class="card-icon violet"><i class="fa-solid fa-shield-halved"></i></span>
             <div>
-              <h2>Sécurité</h2>
-              <p>Authentification et session.</p>
+              <h2>Security</h2>
+              <p>Authentication and session.</p>
             </div>
           </div>
           <div class="security-status">
             <span class="status-dot"></span>
             <div>
-              <strong>Session active</strong>
-              <p>Votre session est authentifiée par un jeton JWT.</p>
+              <strong>Active session</strong>
+              <p>Your session is authenticated with a JWT token.</p>
             </div>
           </div>
           <div class="info-rows">
-            <div class="info-row"><span>Méthode</span><strong>JWT stateless</strong></div>
-            <div class="info-row"><span>Stockage</span><strong>Navigateur local</strong></div>
+            <div class="info-row"><span>Method</span><strong>JWT stateless</strong></div>
+            <div class="info-row"><span>Storage</span><strong>Local browser</strong></div>
           </div>
           <button type="button" class="btn btn-danger" (click)="authService.logout()">
-            <i class="fa-solid fa-arrow-right-from-bracket"></i> Se déconnecter
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign out
           </button>
         </section>
       </div>

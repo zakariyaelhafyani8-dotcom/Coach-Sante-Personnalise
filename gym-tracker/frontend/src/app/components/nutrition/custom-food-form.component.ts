@@ -9,23 +9,23 @@ import { CustomFoodRequest, FoodDto, NutritionBasis, ReferenceUnit } from '../..
   imports: [CommonModule, FormsModule],
   template: `
     <form class="custom-form" (ngSubmit)="submit()">
-      <h3>{{ editingId ? 'Modifier mon aliment' : 'Créer mon aliment' }}</h3>
+      <h3>{{ editingId ? 'Edit my food' : 'Create my food' }}</h3>
       <div class="grid">
-        <label>Nom<input required [(ngModel)]="model.name" name="name" maxlength="255" /></label>
-        <label>Marque<input [(ngModel)]="model.brand" name="brand" maxlength="255" /></label>
-        <label>Catégorie<input [(ngModel)]="model.category" name="category" maxlength="50" /></label>
-        <label>Code-barres<input [(ngModel)]="model.barcode" name="barcode" pattern="[0-9]{8,14}" /></label>
-        <label>Unité de référence
+        <label>Name<input required [(ngModel)]="model.name" name="name" maxlength="255" /></label>
+        <label>Brand<input [(ngModel)]="model.brand" name="brand" maxlength="255" /></label>
+        <label>Category<input [(ngModel)]="model.category" name="category" maxlength="50" /></label>
+        <label>Barcode<input [(ngModel)]="model.barcode" name="barcode" pattern="[0-9]{8,14}" /></label>
+        <label>Reference unit
           <select [(ngModel)]="model.referenceUnit" name="referenceUnit">
             <option value="g">g</option><option value="ml">ml</option>
           </select>
         </label>
-        <label>Base nutritionnelle
+        <label>Nutritional basis
           <select [(ngModel)]="model.nutritionBasis" name="nutritionBasis">
-            <option value="PER_100_G">Pour 100 g</option>
-            <option value="PER_100_ML">Pour 100 ml</option>
-            <option value="PER_SERVING">Par portion</option>
-            <option value="UNKNOWN">Inconnue</option>
+            <option value="PER_100_G">Per 100 g</option>
+            <option value="PER_100_ML">Per 100 ml</option>
+            <option value="PER_SERVING">Per serving</option>
+            <option value="UNKNOWN">Unknown</option>
           </select>
         </label>
       </div>
@@ -33,25 +33,25 @@ import { CustomFoodRequest, FoodDto, NutritionBasis, ReferenceUnit } from '../..
 
       <div class="nutrients">
         <label>Calories<input type="number" min="0" max="10000" [(ngModel)]="model.calories" name="calories" /></label>
-        <label>Protéines g<input type="number" min="0" max="1000" [(ngModel)]="model.proteinG" name="proteinG" /></label>
-        <label>Glucides g<input type="number" min="0" max="1000" [(ngModel)]="model.carbohydratesG" name="carbohydratesG" /></label>
-        <label>Lipides g<input type="number" min="0" max="1000" [(ngModel)]="model.fatG" name="fatG" /></label>
-        <label>Fibres g<input type="number" min="0" max="1000" [(ngModel)]="model.fiberG" name="fiberG" /></label>
-        <label>Sucres g<input type="number" min="0" max="1000" [(ngModel)]="model.sugarG" name="sugarG" /></label>
-        <label>Graisses saturées g<input type="number" min="0" max="1000" [(ngModel)]="model.saturatedFatG" name="saturatedFatG" /></label>
+        <label>Protein g<input type="number" min="0" max="1000" [(ngModel)]="model.proteinG" name="proteinG" /></label>
+        <label>Carbs g<input type="number" min="0" max="1000" [(ngModel)]="model.carbohydratesG" name="carbohydratesG" /></label>
+        <label>Fat g<input type="number" min="0" max="1000" [(ngModel)]="model.fatG" name="fatG" /></label>
+        <label>Fiber g<input type="number" min="0" max="1000" [(ngModel)]="model.fiberG" name="fiberG" /></label>
+        <label>Sugars g<input type="number" min="0" max="1000" [(ngModel)]="model.sugarG" name="sugarG" /></label>
+        <label>Saturated fat g<input type="number" min="0" max="1000" [(ngModel)]="model.saturatedFatG" name="saturatedFatG" /></label>
         <label>Sodium mg<input type="number" min="0" max="1000000" [(ngModel)]="model.sodiumMg" name="sodiumMg" /></label>
-        <label>Magnésium mg<input type="number" min="0" max="1000000" [(ngModel)]="model.magnesiumMg" name="magnesiumMg" /></label>
+        <label>Magnesium mg<input type="number" min="0" max="1000000" [(ngModel)]="model.magnesiumMg" name="magnesiumMg" /></label>
         <label>Potassium mg<input type="number" min="0" max="1000000" [(ngModel)]="model.potassiumMg" name="potassiumMg" /></label>
       </div>
 
       <div class="grid">
-        <label>Libellé portion<input [(ngModel)]="model.servingLabel" name="servingLabel" maxlength="255" /></label>
-        <label>Quantité portion<input type="number" min="0" [(ngModel)]="model.servingAmount" name="servingAmount" /></label>
+        <label>Serving label<input [(ngModel)]="model.servingLabel" name="servingLabel" maxlength="255" /></label>
+        <label>Serving amount<input type="number" min="0" [(ngModel)]="model.servingAmount" name="servingAmount" /></label>
       </div>
 
       <div class="actions">
-        <button type="button" class="btn btn-secondary" (click)="cancelled.emit()">Annuler</button>
-        <button type="submit" class="btn btn-primary" [disabled]="saving || !model.name">{{ saving ? 'Sauvegarde…' : 'Sauvegarder' }}</button>
+        <button type="button" class="btn btn-secondary" (click)="cancelled.emit()">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="saving || !model.name">{{ saving ? 'Saving…' : 'Save' }}</button>
       </div>
     </form>
   `,

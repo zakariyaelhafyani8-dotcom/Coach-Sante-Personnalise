@@ -16,25 +16,25 @@ import { RecommendationConversionComponent } from './recommendation-conversion.c
   template: `
     <div class="container">
       <header class="header-section">
-        <div><h1 class="page-title">Suivi alimentaire</h1><p class="page-subtitle">Ce que vous avez réellement consommé, séparé des recommandations.</p></div>
-        <div class="header-actions"><a routerLink="/nutrition" class="btn btn-secondary">Recommandations</a><a routerLink="/nutrition/foods" class="btn btn-secondary">Catalogue</a></div>
+        <div><h1 class="page-title">Food Tracking</h1><p class="page-subtitle">What you actually consumed, separate from recommendations.</p></div>
+        <div class="header-actions"><a routerLink="/nutrition" class="btn btn-secondary">Recommendations</a><a routerLink="/nutrition/foods" class="btn btn-secondary">Catalog</a></div>
       </header>
 
       <nav class="section-nav" aria-label="Food Tracking">
-        <a routerLink="/nutrition/tracking" class="btn btn-secondary btn-sm">Aujourd’hui</a>
+        <a routerLink="/nutrition/tracking" class="btn btn-secondary btn-sm">Today</a>
         <a routerLink="/nutrition/tracking/journal" class="btn btn-secondary btn-sm">Journal</a>
-        <a routerLink="/nutrition/tracking/history" class="btn btn-secondary btn-sm">Historique</a>
-        <a routerLink="/nutrition/tracking/goals" class="btn btn-secondary btn-sm">Objectifs</a>
+        <a routerLink="/nutrition/tracking/history" class="btn btn-secondary btn-sm">History</a>
+        <a routerLink="/nutrition/tracking/goals" class="btn btn-secondary btn-sm">Goals</a>
       </nav>
 
       <section class="card date-card">
         <div class="date-nav">
-          <button type="button" class="btn btn-secondary" (click)="moveDay(-1)" aria-label="Journée précédente">←</button>
-          <label>Date<input type="date" [(ngModel)]="date" (ngModelChange)="date = $event; load()" aria-label="Date sélectionnée" /></label>
-          <button type="button" class="btn btn-secondary" (click)="moveDay(1)" aria-label="Journée suivante">→</button>
-          <button type="button" class="btn btn-secondary" (click)="today()">Aujourd’hui</button>
+          <button type="button" class="btn btn-secondary" (click)="moveDay(-1)" aria-label="Previous day">←</button>
+          <label>Date<input type="date" [(ngModel)]="date" (ngModelChange)="date = $event; load()" aria-label="Selected date" /></label>
+          <button type="button" class="btn btn-secondary" (click)="moveDay(1)" aria-label="Next day">→</button>
+          <button type="button" class="btn btn-secondary" (click)="today()">Today</button>
         </div>
-        <small>Fuseau horaire : {{ timezone }}</small>
+        <small>Timezone : {{ timezone }}</small>
       </section>
 
       <p *ngIf="error()" class="error" role="alert">{{ error() }}</p>
@@ -42,11 +42,11 @@ import { RecommendationConversionComponent } from './recommendation-conversion.c
       <app-food-journal [mealDate]="date" (changed)="loadSummary()"></app-food-journal>
 
       <section class="card goals-strip" *ngIf="goals() as goal">
-        <span>Objectifs actifs</span><strong>{{ goal.dailyCalories ?? '—' }} kcal</strong><a routerLink="/nutrition/tracking/goals">Modifier</a>
+        <span>Active goals</span><strong>{{ goal.dailyCalories ?? '—' }} kcal</strong><a routerLink="/nutrition/tracking/goals">Edit</a>
       </section>
 
       <section class="card recommendation-section">
-        <h2>Transformer une recommandation</h2><p>Rien n’est ajouté sans confirmation.</p><app-recommendation-conversion (converted)="onConverted()"></app-recommendation-conversion>
+        <h2>Convert a recommendation</h2><p>Nothing is added without confirmation.</p><app-recommendation-conversion (converted)="onConverted()"></app-recommendation-conversion>
       </section>
     </div>
   `,
@@ -104,7 +104,7 @@ export class FoodTrackingComponent implements OnInit {
     this.error.set(null);
     this.foodTracking.getDailySummary(this.date, this.timezone).subscribe({
       next: summary => this.summary.set(summary),
-      error: () => this.error.set('Impossible de charger le résumé quotidien.')
+      error: () => this.error.set('Unable to load the daily summary.')
     });
   }
 

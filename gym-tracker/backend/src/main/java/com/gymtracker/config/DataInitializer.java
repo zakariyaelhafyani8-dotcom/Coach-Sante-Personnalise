@@ -9,6 +9,7 @@ import com.gymtracker.repository.UserRepository;
 import com.gymtracker.repository.WorkoutSessionRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,6 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Component
+@Order(1)
 public class DataInitializer implements CommandLineRunner {
 
     private final UserRepository userRepository;

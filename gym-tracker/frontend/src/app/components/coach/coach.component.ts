@@ -29,7 +29,7 @@ import { AiExercise, AiHealth, CoachMessage } from '../../models/gym.models';
             <span class="badge badge-LEGS">{{ messages().length }} messages</span>
           </div>
 
-          <div class="chat-stream">
+          <div class="chat-stream" tabindex="0" role="region" aria-label="Conversation">
             <div *ngFor="let msg of messages()" class="chat-row" [class.mine]="msg.sender === 'USER'">
               <div class="avatar">{{ msg.sender === 'USER' ? 'YO' : 'AI' }}</div>
               <div class="bubble">

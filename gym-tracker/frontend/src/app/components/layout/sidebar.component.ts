@@ -25,13 +25,13 @@ interface NavGroup {
       class="sidebar"
       [class.collapsed]="layout.collapsed()"
       [class.mobile-open]="layout.mobileOpen()"
-      aria-label="Navigation principale"
+      aria-label="Main navigation"
     >
       <div class="sidebar-brand">
-        <a routerLink="/dashboard" class="brand" (click)="layout.closeMobile()" aria-label="Accueil CoachSanté">
+        <a routerLink="/dashboard" class="brand" (click)="layout.closeMobile()" aria-label="Coach Health home">
           <span class="brand-mark"><i class="fa-solid fa-heart-pulse"></i></span>
           <span class="brand-copy">
-            <span class="brand-title">Coach<span>Santé</span></span>
+            <span class="brand-title">Coach <span>Health</span></span>
             <span class="brand-sub">HEALTH PLATFORM</span>
           </span>
         </a>
@@ -39,7 +39,7 @@ interface NavGroup {
           type="button"
           class="collapse-btn"
           (click)="layout.toggleCollapsed()"
-          [attr.aria-label]="layout.collapsed() ? 'Déployer le menu' : 'Réduire le menu'"
+          [attr.aria-label]="layout.collapsed() ? 'Expand menu' : 'Collapse menu'"
           [attr.aria-expanded]="!layout.collapsed()"
         >
           <i class="fa-solid" [class.fa-angles-left]="!layout.collapsed()" [class.fa-angles-right]="layout.collapsed()"></i>
@@ -70,14 +70,14 @@ interface NavGroup {
           <span class="user-avatar">{{ initials() }}</span>
           <span class="user-copy">
             <strong>{{ userName() }}</strong>
-            <small>Membre</small>
+            <small>Member</small>
           </span>
         </a>
         <div class="footer-actions">
-          <a routerLink="/settings" class="footer-icon" aria-label="Paramètres" title="Paramètres" (click)="layout.closeMobile()">
+          <a routerLink="/settings" class="footer-icon" aria-label="Settings" title="Settings" (click)="layout.closeMobile()">
             <i class="fa-solid fa-gear" aria-hidden="true"></i>
           </a>
-          <button type="button" class="footer-icon danger" aria-label="Se déconnecter" title="Se déconnecter" (click)="logout()">
+          <button type="button" class="footer-icon danger" aria-label="Sign out" title="Sign out" (click)="logout()">
             <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
           </button>
         </div>
@@ -359,7 +359,7 @@ export class SidebarComponent {
 
   readonly groups: NavGroup[] = [
     {
-      label: 'Pilotage',
+      label: 'Overview',
       items: [
         { label: 'Health Dashboard', icon: 'fa-solid fa-chart-pie', route: '/dashboard', exact: true },
         { label: 'Workout Dashboard', icon: 'fa-solid fa-dumbbell', route: '/workout-dashboard' },
@@ -367,36 +367,36 @@ export class SidebarComponent {
       ],
     },
     {
-      label: 'Entraînement',
+      label: 'Training',
       items: [
-        { label: 'Programmes', icon: 'fa-solid fa-diagram-project', route: '/programs' },
-        { label: 'Entraînements', icon: 'fa-solid fa-calendar-check', route: '/workouts' },
-        { label: 'Exercices', icon: 'fa-solid fa-book-bookmark', route: '/exercises' },
-        { label: 'Plans rapides', icon: 'fa-solid fa-list-check', route: '/workout-plans' },
+        { label: 'Programs', icon: 'fa-solid fa-diagram-project', route: '/programs' },
+        { label: 'Workouts', icon: 'fa-solid fa-calendar-check', route: '/workouts' },
+        { label: 'Exercises', icon: 'fa-solid fa-book-bookmark', route: '/exercises' },
+        { label: 'Quick Plans', icon: 'fa-solid fa-list-check', route: '/workout-plans' },
       ],
     },
     {
       label: 'Nutrition',
       items: [
         { label: 'Nutrition', icon: 'fa-solid fa-utensils', route: '/nutrition', exact: true },
-        { label: 'Suivi alimentaire', icon: 'fa-solid fa-clipboard-list', route: '/nutrition/tracking' },
-        { label: 'Catalogue alimentaire', icon: 'fa-solid fa-basket-shopping', route: '/nutrition/foods' },
-        { label: 'Objectifs nutritionnels', icon: 'fa-solid fa-bullseye', route: '/nutrition/tracking/goals' },
+        { label: 'Food Tracking', icon: 'fa-solid fa-clipboard-list', route: '/nutrition/tracking' },
+        { label: 'Food Catalog', icon: 'fa-solid fa-basket-shopping', route: '/nutrition/foods' },
+        { label: 'Nutrition Goals', icon: 'fa-solid fa-bullseye', route: '/nutrition/tracking/goals' },
       ],
     },
     {
-      label: 'Santé & suivi',
+      label: 'Health & Tracking',
       items: [
-        { label: 'Progression', icon: 'fa-solid fa-weight-scale', route: '/progress' },
+        { label: 'Progress', icon: 'fa-solid fa-weight-scale', route: '/progress' },
         { label: 'Lifestyle', icon: 'fa-solid fa-moon', route: '/lifestyle' },
         { label: 'Analytics', icon: 'fa-solid fa-chart-line', route: '/analytics' },
-        { label: 'Historique', icon: 'fa-solid fa-clock-rotate-left', route: '/history' },
+        { label: 'History', icon: 'fa-solid fa-clock-rotate-left', route: '/history' },
       ],
     },
   ];
 
   userName(): string {
-    return this.authService.currentUser()?.fullName || 'Athlète';
+    return this.authService.currentUser()?.fullName || 'Athlete';
   }
 
   initials(): string {

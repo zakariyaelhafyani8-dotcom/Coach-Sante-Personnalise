@@ -9,8 +9,8 @@ import { NutritionHistoryDto } from '../../models/gym.models';
   template: `
     <section *ngIf="day" class="day-details">
       <h3>{{ day.date }}</h3>
-      <div class="totals"><span>{{ day.mealCount }} repas</span><span>{{ day.entryCount }} aliment(s)</span><span>{{ format(day.calories) }} kcal</span><span>P {{ format(day.proteinG) }}g</span><span>C {{ format(day.carbohydratesG) }}g</span><span>L {{ format(day.fatG) }}g</span><span>F {{ format(day.fiberG) }}g</span></div>
-      <p *ngIf="day.hasPartialNutritionData">Données nutritionnelles partielles ou inconnues.</p>
+      <div class="totals"><span>{{ day.mealCount }} meals</span><span>{{ day.entryCount }} food item(s)</span><span>{{ format(day.calories) }} kcal</span><span>P {{ format(day.proteinG) }}g</span><span>C {{ format(day.carbohydratesG) }}g</span><span>L {{ format(day.fatG) }}g</span><span>F {{ format(day.fiberG) }}g</span></div>
+      <p *ngIf="day.hasPartialNutritionData">Partial or unknown nutrition data.</p>
     </section>
   `,
   styles: [`.day-details { padding:.75rem; border:1px solid var(--border-color); border-radius:8px; } .totals { display:flex; flex-wrap:wrap; gap:.6rem; font-size:.85rem; }`]

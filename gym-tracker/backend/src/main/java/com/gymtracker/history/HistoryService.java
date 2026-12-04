@@ -51,7 +51,7 @@ public class HistoryService {
         for (WorkoutSession ws : workoutRepository.findByUserIdOrderBySessionDateDesc(user.getId())) {
             LocalDateTime ts = ws.getSessionDate().atStartOfDay();
             events.add(new TimelineEventDto("WORKOUT", ws.getId(), ws.getTitle(),
-                    ws.getDurationMinutes() != null ? ws.getDurationMinutes() + " min" : "Séance enregistrée", ts));
+                    ws.getDurationMinutes() != null ? ws.getDurationMinutes() + " min" : "Workout logged", ts));
         }
 
         for (RecommendationHistory rec : recRepository.findByUserIdOrderByCreatedAtDesc(user.getId())) {
@@ -61,14 +61,14 @@ public class HistoryService {
 
         for (LifestyleRecord lr : lifestyleRepository.findByUserIdOrderByRecordedDateDescCreatedAtDesc(user.getId())) {
             events.add(new TimelineEventDto("LIFESTYLE", lr.getId(),
-                    lr.getClusterLabel() != null ? lr.getClusterLabel() : "Analyse mode de vie",
-                    lr.getFitScore() != null ? "Fit score: " + lr.getFitScore() : "Enregistrement lifestyle",
+                    lr.getClusterLabel() != null ? lr.getClusterLabel() : "Lifestyle analysis",
+                    lr.getFitScore() != null ? "Fit score: " + lr.getFitScore() : "Lifestyle record",
                     lr.getCreatedAt()));
         }
 
         for (ProgressRecord pr : progressRepository.findByUserIdOrderByRecordDateDescCreatedAtDesc(user.getId())) {
             events.add(new TimelineEventDto("PROGRESS", pr.getId(),
-                    "Poids: " + pr.getWeightKg() + " kg",
+                    "Weight: " + pr.getWeightKg() + " kg",
                     pr.getNotes(),
                     pr.getCreatedAt()));
         }

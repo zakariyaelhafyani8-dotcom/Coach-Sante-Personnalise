@@ -13,7 +13,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/notifications")
-@Tag(name = "Notifications", description = "Alertes santé, rappels et conseils générés")
+@Tag(name = "Notifications", description = "Health alerts, reminders and generated tips")
 public class NotificationController {
 
     private final NotificationService notificationService;
@@ -25,14 +25,14 @@ public class NotificationController {
     }
 
     @GetMapping
-    @Operation(summary = "Lister les notifications de l'utilisateur")
+    @Operation(summary = "List the user's notifications")
     public ResponseEntity<List<NotificationService.NotificationDto>> getNotifications(@AuthenticationPrincipal UserDetails userDetails) {
         User user = userService.getUserByEmail(userDetails.getUsername());
         return ResponseEntity.ok(notificationService.getUserNotifications(user));
     }
 
     @PatchMapping("/{id}/read")
-    @Operation(summary = "Marquer une notification comme lue")
+    @Operation(summary = "Mark a notification as read")
     public ResponseEntity<NotificationService.NotificationDto> markRead(@AuthenticationPrincipal UserDetails userDetails,
                                                                         @PathVariable Long id) {
         User user = userService.getUserByEmail(userDetails.getUsername());

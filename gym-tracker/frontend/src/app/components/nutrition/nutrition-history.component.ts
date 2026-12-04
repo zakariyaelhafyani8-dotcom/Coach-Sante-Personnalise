@@ -18,32 +18,32 @@ import { Router, RouterLink } from '@angular/router';
       <header class="header-section">
         <div>
           <span class="eyebrow">Nutrition</span>
-          <h1 class="page-title">Historique alimentaire</h1>
-          <p class="page-subtitle">Consommation réelle jour par jour sur la période sélectionnée.</p>
+          <h1 class="page-title">History alimentaire</h1>
+          <p class="page-subtitle">Actual consumption day by day over the selected period.</p>
         </div>
         <div class="header-actions">
-          <a routerLink="/nutrition/tracking" class="btn btn-secondary">Suivi du jour</a>
-          <a routerLink="/nutrition/tracking/goals" class="btn btn-secondary">Objectifs</a>
+          <a routerLink="/nutrition/tracking" class="btn btn-secondary">Today's tracking</a>
+          <a routerLink="/nutrition/tracking/goals" class="btn btn-secondary">Goals</a>
         </div>
       </header>
 
       <section class="card filters">
         <label class="filter-field">
-          <span>Période</span>
+          <span>Period</span>
           <select class="form-control" [(ngModel)]="period" (ngModelChange)="period = $event; page = 0; load()">
-            <option value="TODAY">Aujourd'hui</option>
-            <option value="LAST_7_DAYS">7 jours</option>
-            <option value="LAST_30_DAYS">30 jours</option>
-            <option value="LAST_90_DAYS">90 jours</option>
-            <option value="CUSTOM">Personnalisée</option>
+            <option value="TODAY">Today</option>
+            <option value="LAST_7_DAYS">7 days</option>
+            <option value="LAST_30_DAYS">30 days</option>
+            <option value="LAST_90_DAYS">90 days</option>
+            <option value="CUSTOM">Custom</option>
           </select>
         </label>
         <label class="filter-field" *ngIf="period === 'CUSTOM'">
-          <span>Du</span>
+          <span>From</span>
           <input class="form-control" type="date" [(ngModel)]="from" (ngModelChange)="from = $event; page = 0; load()" />
         </label>
         <label class="filter-field" *ngIf="period === 'CUSTOM'">
-          <span>Au</span>
+          <span>To</span>
           <input class="form-control" type="date" [(ngModel)]="to" (ngModelChange)="to = $event; page = 0; load()" />
         </label>
         <span class="timezone-pill"><i class="fa-regular fa-clock"></i> {{ timezone }}</span>
@@ -59,21 +59,21 @@ import { Router, RouterLink } from '@angular/router';
       <ng-container *ngIf="!loading()">
         <div class="charts-grid">
           <section class="card chart-card"><div class="chart-head"><h3>Calories</h3><span class="badge badge-primary">kcal</span></div><app-nutrition-history-chart [data]="days()" type="calories"></app-nutrition-history-chart></section>
-          <section class="card chart-card"><div class="chart-head"><h3>Protéines</h3><span class="badge badge-primary">g</span></div><app-nutrition-history-chart [data]="days()" type="proteinG"></app-nutrition-history-chart></section>
-          <section class="card chart-card"><div class="chart-head"><h3>Glucides</h3><span class="badge badge-primary">g</span></div><app-nutrition-history-chart [data]="days()" type="carbohydratesG"></app-nutrition-history-chart></section>
-          <section class="card chart-card"><div class="chart-head"><h3>Lipides</h3><span class="badge badge-primary">g</span></div><app-nutrition-history-chart [data]="days()" type="fatG"></app-nutrition-history-chart></section>
-          <section class="card chart-card"><div class="chart-head"><h3>Fibres</h3><span class="badge badge-primary">g</span></div><app-nutrition-history-chart [data]="days()" type="fiberG"></app-nutrition-history-chart></section>
+          <section class="card chart-card"><div class="chart-head"><h3>Protein</h3><span class="badge badge-primary">g</span></div><app-nutrition-history-chart [data]="days()" type="proteinG"></app-nutrition-history-chart></section>
+          <section class="card chart-card"><div class="chart-head"><h3>Carbs</h3><span class="badge badge-primary">g</span></div><app-nutrition-history-chart [data]="days()" type="carbohydratesG"></app-nutrition-history-chart></section>
+          <section class="card chart-card"><div class="chart-head"><h3>Fat</h3><span class="badge badge-primary">g</span></div><app-nutrition-history-chart [data]="days()" type="fatG"></app-nutrition-history-chart></section>
+          <section class="card chart-card"><div class="chart-head"><h3>Fiber</h3><span class="badge badge-primary">g</span></div><app-nutrition-history-chart [data]="days()" type="fiberG"></app-nutrition-history-chart></section>
         </div>
 
         <section class="card days-card">
-          <div class="section-header"><h2>Journées</h2><span class="badge badge-neutral">{{ days().length }}</span></div>
-          <p *ngIf="!days().length" class="hint">Aucune consommation sur cette période.</p>
+          <div class="section-header"><h2>Days</h2><span class="badge badge-neutral">{{ days().length }}</span></div>
+          <p *ngIf="!days().length" class="hint">No consumption in this period.</p>
           <div class="day-list">
             <button type="button" class="day-row" *ngFor="let day of days(); trackBy: trackDay" (click)="selectDay(day)">
               <span class="day-date">{{ day.date }}</span>
-              <span class="day-meta">{{ day.mealCount }} repas</span>
+              <span class="day-meta">{{ day.mealCount }} meals</span>
               <span class="day-cal">{{ format(day.calories) }} kcal</span>
-              <span class="badge badge-warning" *ngIf="day.hasPartialNutritionData">partiel</span>
+              <span class="badge badge-warning" *ngIf="day.hasPartialNutritionData">partial</span>
             </button>
           </div>
         </section>
@@ -82,9 +82,9 @@ import { Router, RouterLink } from '@angular/router';
         <app-meal-list [meals]="selectedMeals()" (opened)="open($event)" (edit)="open($event)"></app-meal-list>
 
         <div class="pagination">
-          <button class="btn btn-secondary btn-sm" [disabled]="page === 0" (click)="previousPage()">Précédent</button>
+          <button class="btn btn-secondary btn-sm" [disabled]="page === 0" (click)="previousPage()">Previous</button>
           <span>Page {{ page + 1 }} / {{ totalPages() }}</span>
-          <button class="btn btn-secondary btn-sm" [disabled]="page + 1 >= totalPages()" (click)="nextPage()">Suivant</button>
+          <button class="btn btn-secondary btn-sm" [disabled]="page + 1 >= totalPages()" (click)="nextPage()">Next</button>
         </div>
       </ng-container>
     </div>
@@ -146,7 +146,7 @@ export class NutritionHistoryComponent implements OnInit {
     this.loading.set(true); this.error.set(null);
     this.historyService.getHistory({ period: this.period, from: this.period === 'CUSTOM' ? this.from : undefined, to: this.period === 'CUSTOM' ? this.to : undefined, timezone: this.timezone, page: this.page, size: this.pageSize }).subscribe({
       next: result => { this.days.set(result.content); this.totalPages.set(Math.max(1, result.totalPages)); this.loading.set(false); },
-      error: () => { this.loading.set(false); this.error.set('Impossible de charger l’historique.'); }
+      error: () => { this.loading.set(false); this.error.set('Unable to load history.'); }
     });
   }
 

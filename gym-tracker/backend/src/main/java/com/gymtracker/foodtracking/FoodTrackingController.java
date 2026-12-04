@@ -23,7 +23,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/nutrition")
-@Tag(name = "Food Tracking", description = "Repas et aliments réellement consommés")
+@Tag(name = "Food Tracking", description = "Meals and foods actually consumed")
 @Validated
 public class FoodTrackingController {
 
@@ -50,7 +50,7 @@ public class FoodTrackingController {
 
     @PostMapping("/meals")
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Créer un repas réel et, éventuellement, ses aliments")
+    @Operation(summary = "Create a real meal and, optionally, its foods")
     public MealLogDto createMeal(@AuthenticationPrincipal UserDetails userDetails,
                                  @Valid @RequestBody CreateMealRequest request) {
         return mealLogService.createMeal(currentUser(userDetails), request);
@@ -136,7 +136,7 @@ public class FoodTrackingController {
 
     @PostMapping("/meals/from-recommendation")
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Convertir un plan recommandé en repas réel avec confirmation explicite")
+    @Operation(summary = "Convert a recommended plan into a real meal with explicit confirmation")
     public MealLogDto fromRecommendation(@AuthenticationPrincipal UserDetails userDetails,
                                          @Valid @RequestBody MealFromRecommendationRequest request) {
         return mealLogService.fromRecommendation(currentUser(userDetails), request);

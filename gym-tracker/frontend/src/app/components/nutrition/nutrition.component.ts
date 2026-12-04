@@ -128,53 +128,53 @@ import {
 
       <div class="card plan-generator-card">
         <div class="section-header">
-          <h3><i class="fa-solid fa-calendar-days text-primary"></i> Recommandation personnalisée</h3>
-          <span class="badge badge-equipment">1 jour / 1 semaine</span>
+          <h3><i class="fa-solid fa-calendar-days text-primary"></i> Personalized recommendation</h3>
+          <span class="badge badge-equipment">1 day / 1 week</span>
         </div>
-        <p class="card-desc">Génère un plan équilibré à partir de votre profil, de votre objectif et de votre régime, sans recommandation de produits ou de compléments.</p>
+        <p class="card-desc">Generate a balanced plan from your profile, goal and diet, without product or supplement recommendations.</p>
 
         <div class="grid grid-cols-3 gap-3">
           <div class="form-group">
-            <label class="form-label">Période</label>
+            <label class="form-label">Period</label>
             <select class="form-control" name="planType" [(ngModel)]="planType" aria-label="Plan type">
               <option value="daily">1 jour</option>
-              <option value="weekly">1 semaine (7 jours)</option>
+              <option value="weekly">1 week (7 days)</option>
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label">Repas / jour</label>
+            <label class="form-label">Meals / day</label>
             <select class="form-control" name="mealsPerDay" [(ngModel)]="mealsPerDay" aria-label="Meals per day">
               <option [ngValue]="3">3</option>
               <option [ngValue]="4">4</option>
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label">Objectif kcal / jour</label>
+            <label class="form-label">Calorie goal / day</label>
             <input class="form-control" type="number" min="1100" max="5000" step="50" name="dailyCalories"
-                   [(ngModel)]="dailyCalories" placeholder="Calcul automatique" />
+                   [(ngModel)]="dailyCalories" placeholder="Automatic calculation" />
           </div>
         </div>
 
         <button class="btn btn-primary" (click)="generatePlan()" [disabled]="generatingPlan()">
           <i class="fa-solid fa-wand-magic-sparkles"></i>
-          {{ generatingPlan() ? 'Génération…' : (planType === 'weekly' ? 'Générer 1 semaine' : 'Générer 1 jour') }}
+          {{ generatingPlan() ? 'Generating…' : (planType === 'weekly' ? 'Generate 1 week' : 'Generate 1 day') }}
         </button>
 
         <div *ngIf="generatedPlan() as plan" class="recommendation-result generated-plan">
           <div class="result-header">
             <strong>{{ plan.title }}</strong>
-            <span class="badge badge-LEGS">{{ plan.daysCount }} jour(s)</span>
-            <span class="kcal">Objectif {{ num(plan.targetDailyCalories) }} kcal/j</span>
-            <span class="badge badge-equipment">Moyenne {{ round(plan.averageDailyCalories) }} kcal/j</span>
+            <span class="badge badge-LEGS">{{ plan.daysCount }} day(s)</span>
+            <span class="kcal">Target {{ num(plan.targetDailyCalories) }} kcal/j</span>
+            <span class="badge badge-equipment">Average {{ round(plan.averageDailyCalories) }} kcal/j</span>
             <button class="btn btn-secondary btn-sm" (click)="saveGeneratedPlan()" [disabled]="savingGenerated()">
-              <i class="fa-solid fa-bookmark"></i> {{ savingGenerated() ? 'Sauvegarde…' : 'Sauvegarder' }}
+              <i class="fa-solid fa-bookmark"></i> {{ savingGenerated() ? 'Saving…' : 'Save' }}
             </button>
           </div>
 
           <div class="macro-row generated-summary">
-            <span>Protéines {{ round(plan.averageMacros?.proteinG) }} g/j</span>
-            <span>Glucides {{ round(plan.averageMacros?.carbsG) }} g/j</span>
-            <span>Lipides {{ round(plan.averageMacros?.fatG) }} g/j</span>
+            <span>Protein {{ round(plan.averageMacros?.proteinG) }} g/j</span>
+            <span>Carbs {{ round(plan.averageMacros?.carbsG) }} g/j</span>
+            <span>Fat {{ round(plan.averageMacros?.fatG) }} g/j</span>
           </div>
 
           <div class="plan-days-grid">
@@ -194,7 +194,7 @@ import {
                   <span class="kcal">{{ round(meal.kcal) }} kcal</span>
                 </div>
                 <div class="macro-row">
-                  <span>{{ meal.servingLabel || 'Portion' }} × {{ meal.servings || 1 }}</span>
+                  <span>{{ meal.servingLabel || 'Serving' }} × {{ meal.servings || 1 }}</span>
                   <span>P {{ round(meal.proteinG) }}g</span>
                   <span>C {{ round(meal.carbsG) }}g</span>
                   <span>F {{ round(meal.fatG) }}g</span>
@@ -221,7 +221,7 @@ import {
               <span class="badge badge-LEGS">{{ plan.goal }}</span>
               <span class="badge badge-equipment" *ngIf="plan.diet">{{ plan.diet }}</span>
               <span class="badge badge-BACK" *ngIf="plan.planType">{{ plan.planType }}</span>
-              <span class="badge badge-LEGS" *ngIf="plan.daysCount">{{ plan.daysCount }} jour(s)</span>
+              <span class="badge badge-LEGS" *ngIf="plan.daysCount">{{ plan.daysCount }} day(s)</span>
               <small *ngIf="plan.dailyCalories">≈ {{ plan.dailyCalories }} kcal/day</small>
             </div>
             <div class="flex items-center gap-2">
@@ -414,7 +414,7 @@ export class NutritionComponent implements OnInit {
         this.generatingPlan.set(false);
       },
       error: err => {
-        this.error.set(err?.error?.message || 'Génération du plan nutritionnel impossible.');
+        this.error.set(err?.error?.message || 'Unable to generate the nutrition plan.');
         this.generatingPlan.set(false);
       }
     });
@@ -445,7 +445,7 @@ export class NutritionComponent implements OnInit {
       goal: generated.goal,
       diet: generated.diet,
       dailyCalories: generated.targetDailyCalories,
-      notes: `Généré par le moteur nutritionnel (${generated.planType}, ${generated.daysCount} jour(s)).`,
+      notes: `Generated by the nutrition engine (${generated.planType}, ${generated.daysCount} day(s)).`,
       planType: generated.daysCount > 1 ? 'WEEKLY' : 'DAILY',
       daysCount: generated.daysCount,
       meals
@@ -457,7 +457,7 @@ export class NutritionComponent implements OnInit {
         this.savingGenerated.set(false);
       },
       error: err => {
-        this.error.set(err?.error?.message || 'Sauvegarde du plan impossible.');
+        this.error.set(err?.error?.message || 'Unable to save the plan.');
         this.savingGenerated.set(false);
       }
     });

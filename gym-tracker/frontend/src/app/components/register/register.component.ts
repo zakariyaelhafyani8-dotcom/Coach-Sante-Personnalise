@@ -14,22 +14,22 @@ import { AuthService } from '../../services/auth.service';
         <a routerLink="/login" class="brand">
           <span class="brand-mark"><i class="fa-solid fa-heart-pulse"></i></span>
           <span class="brand-copy">
-            <span class="brand-title">Coach<span>Santé</span></span>
+            <span class="brand-title">Coach <span>Health</span></span>
             <span class="brand-sub">HEALTH PLATFORM</span>
           </span>
         </a>
 
         <div class="visual-content">
-          <p class="eyebrow">Rejoindre la plateforme</p>
-          <h1>Construisez votre<br />progression.</h1>
+          <p class="eyebrow">Join the platform</p>
+          <h1>Build your<br />progress.</h1>
           <p class="visual-text">
-            Créez votre profil athlète pour recevoir un suivi personnalisé de vos entraînements,
-            de votre nutrition et de votre santé.
+            Create your athlete profile to receive personalized tracking of your workouts,
+            nutrition and health.
           </p>
           <ul class="feature-list">
-            <li><i class="fa-solid fa-user-check"></i> Profil athlète et objectifs personnalisés</li>
-            <li><i class="fa-solid fa-wand-magic-sparkles"></i> Recommandations adaptées à votre niveau</li>
-            <li><i class="fa-solid fa-chart-simple"></i> Suivi clair de votre évolution</li>
+            <li><i class="fa-solid fa-user-check"></i> Athlete profile and personalized goals</li>
+            <li><i class="fa-solid fa-wand-magic-sparkles"></i> Recommendations tailored to your level</li>
+            <li><i class="fa-solid fa-chart-simple"></i> Clear tracking of your progress</li>
           </ul>
         </div>
 
@@ -44,9 +44,9 @@ import { AuthService } from '../../services/auth.service';
         <div class="auth-card">
           <div class="auth-header">
             <span class="auth-icon"><i class="fa-solid fa-user-plus"></i></span>
-            <p class="eyebrow">Inscription</p>
-            <h2>Créer mon profil</h2>
-            <p class="auth-subtitle">Renseignez vos informations de départ.</p>
+            <p class="eyebrow">Registration</p>
+            <h2>Create my profile</h2>
+            <p class="auth-subtitle">Enter your starting information.</p>
           </div>
 
           <div *ngIf="errorMessage()" class="alert-error" role="alert">
@@ -55,86 +55,86 @@ import { AuthService } from '../../services/auth.service';
           </div>
 
           <form (ngSubmit)="onSubmit()" class="auth-form">
-            <div class="section-title"><i class="fa-solid fa-id-card"></i><span>Compte</span></div>
+            <div class="section-title"><i class="fa-solid fa-id-card"></i><span>Account</span></div>
 
             <div class="grid grid-cols-2 gap-3">
               <div class="form-group">
-                <label class="form-label">Nom complet</label>
+                <label class="form-label">Full name</label>
                 <input type="text" class="form-control" [(ngModel)]="form.fullName" name="fullName" autocomplete="name" placeholder="Ex. John Doe" required />
               </div>
               <div class="form-group">
-                <label class="form-label">E-mail</label>
-                <input type="email" class="form-control" [(ngModel)]="form.email" name="email" autocomplete="email" placeholder="john@exemple.com" required />
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" [(ngModel)]="form.email" name="email" autocomplete="email" placeholder="john@example.com" required />
               </div>
             </div>
 
             <div class="form-group">
-              <label class="form-label">Mot de passe</label>
-              <input type="password" class="form-control" [(ngModel)]="form.password" name="password" autocomplete="new-password" placeholder="6 caractères minimum" required />
+              <label class="form-label">Password</label>
+              <input type="password" class="form-control" [(ngModel)]="form.password" name="password" autocomplete="new-password" placeholder="At least 6 characters" required />
             </div>
 
-            <div class="section-title"><i class="fa-solid fa-weight-scale"></i><span>Mensurations</span></div>
+            <div class="section-title"><i class="fa-solid fa-weight-scale"></i><span>Measurements</span></div>
 
             <div class="grid grid-cols-3 gap-3">
               <div class="form-group">
-                <label class="form-label">Âge</label>
+                <label class="form-label">Age</label>
                 <input type="number" class="form-control" [(ngModel)]="form.age" name="age" placeholder="25" />
               </div>
               <div class="form-group">
-                <label class="form-label">Genre</label>
-                <select class="form-control" [(ngModel)]="form.gender" name="gender" aria-label="Genre">
-                  <option value="MALE">Homme</option>
-                  <option value="FEMALE">Femme</option>
-                  <option value="OTHER">Autre</option>
+                <label class="form-label">Gender</label>
+                <select class="form-control" [(ngModel)]="form.gender" name="gender" aria-label="Gender">
+                  <option value="MALE">Male</option>
+                  <option value="FEMALE">Female</option>
+                  <option value="OTHER">Other</option>
                 </select>
               </div>
               <div class="form-group">
-                <label class="form-label">Taille (cm)</label>
+                <label class="form-label">Height (cm)</label>
                 <input type="number" class="form-control" [(ngModel)]="form.heightCm" name="heightCm" placeholder="180" />
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div class="form-group">
-                <label class="form-label">Poids actuel (kg)</label>
+                <label class="form-label">Current weight (kg)</label>
                 <input type="number" step="0.5" class="form-control" [(ngModel)]="form.weightKg" name="weightKg" placeholder="78.5" />
               </div>
               <div class="form-group">
-                <label class="form-label">Poids cible (kg)</label>
+                <label class="form-label">Target weight (kg)</label>
                 <input type="number" step="0.5" class="form-control" [(ngModel)]="form.targetWeightKg" name="targetWeightKg" placeholder="85.0" />
               </div>
             </div>
 
-            <div class="section-title"><i class="fa-solid fa-bullseye"></i><span>Objectif</span></div>
+            <div class="section-title"><i class="fa-solid fa-bullseye"></i><span>Goal</span></div>
 
             <div class="grid grid-cols-2 gap-3">
               <div class="form-group">
-                <label class="form-label">Objectif principal</label>
-                <select class="form-control" [(ngModel)]="form.fitnessGoal" name="fitnessGoal" aria-label="Objectif principal">
-                  <option value="MUSCLE_GAIN">Hypertrophie musculaire</option>
+                <label class="form-label">Primary goal</label>
+                <select class="form-control" [(ngModel)]="form.fitnessGoal" name="fitnessGoal" aria-label="Primary goal">
+                  <option value="MUSCLE_GAIN">Muscle hypertrophy</option>
                   <option value="STRENGTH">Force & powerlifting</option>
-                  <option value="FAT_LOSS">Perte de gras & conditionnement</option>
-                  <option value="GENERAL_FITNESS">Santé générale & tonus</option>
+                  <option value="FAT_LOSS">Fat loss & conditioning</option>
+                  <option value="GENERAL_FITNESS">General health & energy</option>
                 </select>
               </div>
               <div class="form-group">
-                <label class="form-label">Niveau</label>
-                <select class="form-control" [(ngModel)]="form.experienceLevel" name="experienceLevel" aria-label="Niveau">
-                  <option value="BEGINNER">Débutant (&lt; 1 an)</option>
-                  <option value="INTERMEDIATE">Intermédiaire (1-3 ans)</option>
-                  <option value="ADVANCED">Avancé (3+ ans)</option>
+                <label class="form-label">Level</label>
+                <select class="form-control" [(ngModel)]="form.experienceLevel" name="experienceLevel" aria-label="Level">
+                  <option value="BEGINNER">Beginner (&lt; 1 year)</option>
+                  <option value="INTERMEDIATE">Intermediate (1-3 years)</option>
+                  <option value="ADVANCED">Advanced (3+ years)</option>
                 </select>
               </div>
             </div>
 
             <button type="submit" class="btn btn-primary btn-block" [disabled]="loading()">
-              <span *ngIf="!loading()">Créer mon compte</span>
-              <span *ngIf="loading()"><i class="fa-solid fa-spinner fa-spin"></i> Création du profil…</span>
+              <span *ngIf="!loading()">Create my account</span>
+              <span *ngIf="loading()"><i class="fa-solid fa-spinner fa-spin"></i> Creating profile…</span>
             </button>
           </form>
 
           <div class="auth-footer">
-            <p>Déjà un compte ? <a routerLink="/login">Se connecter</a></p>
+            <p>Already have an account? <a routerLink="/login">Sign in</a></p>
           </div>
         </div>
       </section>
@@ -268,7 +268,7 @@ export class RegisterComponent {
 
   onSubmit(): void {
     if (!this.form.fullName || !this.form.email || !this.form.password) {
-      this.errorMessage.set('Veuillez renseigner votre nom, e-mail et mot de passe.');
+      this.errorMessage.set('Please enter your name, email and password.');
       return;
     }
 
@@ -282,7 +282,7 @@ export class RegisterComponent {
       },
       error: (err) => {
         this.loading.set(false);
-        this.errorMessage.set(err.error?.message || 'Inscription impossible. Cet e-mail est peut-être déjà utilisé.');
+        this.errorMessage.set(err.error?.message || 'Registration failed. This email may already be in use.');
       }
     });
   }

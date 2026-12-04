@@ -17,7 +17,7 @@ import { AnalyticsResponse, WorkoutSession } from '../../models/gym.models';
         <div class="hero-content">
           <span class="hero-tag"><i class="fa-solid fa-bolt"></i> GYM GROWTH DASHBOARD</span>
           <h1 class="hero-title">Welcome Back, <span class="highlight">{{ authService.currentUser()?.fullName || 'Athlete' }}</span></h1>
-          <p class="hero-desc">Consultez vos statistiques d'entraînement, vos records personnels et enregistrez votre prochaine séance.</p>
+          <p class="hero-desc">View your workout stats, personal records and log your next session.</p>
           <div class="hero-actions">
             <a routerLink="/workouts" class="btn btn-primary">
               <i class="fa-solid fa-plus"></i>
@@ -147,7 +147,7 @@ import { AnalyticsResponse, WorkoutSession } from '../../models/gym.models';
             <i class="fa-solid fa-crown text-amber"></i>
             <h3>Top Personal Bests (PRs)</h3>
           </div>
-          <a routerLink="/analytics" class="btn btn-secondary btn-sm">See Progression Graphs &rarr;</a>
+          <a routerLink="/analytics" class="btn btn-secondary btn-sm">See Progress Graphs &rarr;</a>
         </div>
 
         <div class="prs-mini-grid">
@@ -316,6 +316,7 @@ import { AnalyticsResponse, WorkoutSession } from '../../models/gym.models';
     }
     .rw-details {
       flex: 1;
+      min-width: 0;
     }
     .rw-title {
       font-size: 0.95rem;
@@ -327,10 +328,16 @@ import { AnalyticsResponse, WorkoutSession } from '../../models/gym.models';
       flex-wrap: wrap;
       gap: 0.35rem;
     }
+    .rw-exercises .badge {
+      white-space: normal;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
     .rw-stats {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
+      flex-shrink: 0;
     }
     .rw-vol {
       font-family: var(--font-heading);
@@ -430,8 +437,8 @@ import { AnalyticsResponse, WorkoutSession } from '../../models/gym.models';
       font-size: 0.9rem;
     }
     @media (max-width: 1024px) {
-      .grid-cols-4 { grid-template-columns: repeat(2, 1fr) !important; }
-      .main-grid { grid-template-columns: 1fr !important; }
+      .grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .main-grid { grid-template-columns: minmax(0, 1fr) !important; }
       .col-span-2 { grid-column: auto !important; }
     }
   `]

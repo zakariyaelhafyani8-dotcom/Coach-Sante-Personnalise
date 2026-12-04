@@ -17,7 +17,7 @@ const COLORS: Record<string, string> = {
   selector: 'app-nutrition-history-chart',
   standalone: true,
   imports: [CommonModule],
-  template: `<div class="chart-container"><canvas #canvas role="img" [attr.aria-label]="'Graphique ' + label()"></canvas></div><p class="sr-only" *ngFor="let item of data">{{ item.date }}: {{ value(item) }}</p>`,
+  template: `<div class="chart-container"><canvas #canvas role="img" [attr.aria-label]="'Chart ' + label()"></canvas></div><p class="sr-only" *ngFor="let item of data">{{ item.date }}: {{ value(item) }}</p>`,
   styles: [`.chart-container { position:relative; height:250px; } .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }`]
 })
 export class NutritionHistoryChartComponent implements AfterViewInit, OnChanges, OnDestroy {
@@ -33,7 +33,7 @@ export class NutritionHistoryChartComponent implements AfterViewInit, OnChanges,
   ngOnDestroy(): void { this.chart?.destroy(); }
 
   label(): string {
-    return ({ calories: 'Calories', proteinG: 'Protéines', carbohydratesG: 'Glucides', fatG: 'Lipides', fiberG: 'Fibres' })[this.type];
+    return ({ calories: 'Calories', proteinG: 'Protein', carbohydratesG: 'Carbs', fatG: 'Fat', fiberG: 'Fiber' })[this.type];
   }
 
   private rebuild(): void {

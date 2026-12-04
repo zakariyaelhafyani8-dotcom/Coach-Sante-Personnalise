@@ -12,23 +12,23 @@ import { MealListComponent } from './meal-list.component';
   standalone: true,
   imports: [CommonModule, FormsModule, MealFormComponent, MealListComponent],
   template: `
-    <section class="food-journal" aria-label="Journal alimentaire">
+    <section class="food-journal" aria-label="Food Journal">
       <div class="journal-head">
-        <h2>Journal des repas</h2>
-        <label>Type <select [(ngModel)]="mealType" (ngModelChange)="mealType = $event; page = 0; load()" aria-label="Filtrer par type">
-          <option value="">Tous</option><option [ngValue]="MealType.BREAKFAST">Petit-déjeuner</option><option [ngValue]="MealType.LUNCH">Déjeuner</option>
-          <option [ngValue]="MealType.DINNER">Dîner</option><option [ngValue]="MealType.SNACK">Collation</option>
+        <h2>Meal journal</h2>
+        <label>Type <select [(ngModel)]="mealType" (ngModelChange)="mealType = $event; page = 0; load()" aria-label="Filter by type">
+          <option value="">All</option><option [ngValue]="MealType.BREAKFAST">Breakfast</option><option [ngValue]="MealType.LUNCH">Lunch</option>
+          <option [ngValue]="MealType.DINNER">Dinner</option><option [ngValue]="MealType.SNACK">Snack</option>
         </select></label>
       </div>
       <app-meal-form *ngIf="showForm()" [initialMealType]="mealType || MealType.BREAKFAST" [initialMealDate]="mealDate" (saved)="onSaved()" (cancelled)="showForm.set(false)"></app-meal-form>
-      <button *ngIf="!showForm()" type="button" class="btn btn-primary" (click)="showForm.set(true)">+ Nouveau repas</button>
-      <p *ngIf="loading()" class="state" aria-live="polite">Chargement…</p>
+      <button *ngIf="!showForm()" type="button" class="btn btn-primary" (click)="showForm.set(true)">+ New meal</button>
+      <p *ngIf="loading()" class="state" aria-live="polite">Loading…</p>
       <p *ngIf="error()" class="error" role="alert">{{ error() }}</p>
       <app-meal-list [meals]="meals()" (opened)="open($event)" (edit)="open($event)" (remove)="remove($event)"></app-meal-list>
       <div class="pagination">
-        <button type="button" class="btn btn-secondary btn-sm" [disabled]="page === 0" (click)="previousPage()">Précédent</button>
+        <button type="button" class="btn btn-secondary btn-sm" [disabled]="page === 0" (click)="previousPage()">Previous</button>
         <span>Page {{ page + 1 }} / {{ totalPages() }}</span>
-        <button type="button" class="btn btn-secondary btn-sm" [disabled]="page + 1 >= totalPages()" (click)="nextPage()">Suivant</button>
+        <button type="button" class="btn btn-secondary btn-sm" [disabled]="page + 1 >= totalPages()" (click)="nextPage()">Next</button>
       </div>
     </section>
   `,
@@ -58,7 +58,7 @@ export class FoodJournalComponent implements OnInit, OnChanges {
     this.loading.set(true); this.error.set(null);
     this.mealLogService.getMeals({ date: this.mealDate, mealType: this.mealType, page: this.page, size: this.pageSize }).subscribe({
       next: result => { this.meals.set(result.content); this.totalPages.set(Math.max(1, result.totalPages)); this.loading.set(false); },
-      error: () => { this.loading.set(false); this.error.set('Impossible de charger le journal.'); }
+      error: () => { this.loading.set(false); this.error.set('Unable to load the journal.'); }
     });
   }
 
@@ -68,10 +68,10 @@ export class FoodJournalComponent implements OnInit, OnChanges {
   nextPage(): void { if (this.page + 1 < this.totalPages()) { this.page++; this.load(); } }
 
   remove(meal: MealLogDto): void {
-    if (!confirm('Supprimer ce repas et ses aliments ?')) return;
+    if (!confirm('Delete this meal and its foods?')) return;
     this.mealLogService.deleteMeal(meal.id).subscribe({
       next: () => { this.page = 0; this.load(); this.changed.emit(); },
-      error: () => this.error.set('Suppression du repas impossible. Réessayez.')
+      error: () => this.error.set('Unable to delete the meal. Try again.')
     });
   }
 }

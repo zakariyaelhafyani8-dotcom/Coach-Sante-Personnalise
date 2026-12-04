@@ -13,34 +13,34 @@ import { inject, signal } from '@angular/core';
     <form class="goal-form" (ngSubmit)="save()" novalidate>
       <div class="form-grid">
         <label class="form-group">
-          <span class="form-label">Calories quotidiennes (kcal)</span>
+          <span class="form-label">Daily calories (kcal)</span>
           <input class="form-control" name="dailyCalories" type="number" min="0" [(ngModel)]="model.dailyCalories" placeholder="—" />
         </label>
         <label class="form-group">
-          <span class="form-label">Protéines (g)</span>
+          <span class="form-label">Protein (g)</span>
           <input class="form-control" name="proteinGoal" type="number" min="0" [(ngModel)]="model.proteinGoal" placeholder="—" />
         </label>
         <label class="form-group">
-          <span class="form-label">Glucides (g)</span>
+          <span class="form-label">Carbs (g)</span>
           <input class="form-control" name="carbohydrateGoal" type="number" min="0" [(ngModel)]="model.carbohydrateGoal" placeholder="—" />
         </label>
         <label class="form-group">
-          <span class="form-label">Lipides (g)</span>
+          <span class="form-label">Fat (g)</span>
           <input class="form-control" name="fatGoal" type="number" min="0" [(ngModel)]="model.fatGoal" placeholder="—" />
         </label>
         <label class="form-group">
-          <span class="form-label">Fibres (g)</span>
+          <span class="form-label">Fiber (g)</span>
           <input class="form-control" name="fiberGoal" type="number" min="0" [(ngModel)]="model.fiberGoal" placeholder="—" />
         </label>
         <label class="form-group">
-          <span class="form-label">Date d'effet</span>
+          <span class="form-label">Effective date</span>
           <input class="form-control" name="effectiveFrom" type="date" [(ngModel)]="model.effectiveFrom" />
         </label>
       </div>
       <p *ngIf="error()" class="error-banner" role="alert">{{ error() }}</p>
       <div class="actions">
-        <button type="button" class="btn btn-secondary" (click)="cancelled.emit()">Annuler</button>
-        <button class="btn btn-primary" type="submit" [disabled]="saving()">{{ saving() ? 'Sauvegarde…' : 'Enregistrer les objectifs' }}</button>
+        <button type="button" class="btn btn-secondary" (click)="cancelled.emit()">Cancel</button>
+        <button class="btn btn-primary" type="submit" [disabled]="saving()">{{ saving() ? 'Saving…' : 'Save goals' }}</button>
       </div>
     </form>
   `,
@@ -81,7 +81,7 @@ export class NutritionGoalFormComponent implements OnChanges {
     const request = sanitizeNumbers(this.model);
     this.nutritionGoalService.updateGoals(request).subscribe({
       next: result => { this.saving.set(false); this.saved.emit(result); },
-      error: err => { this.saving.set(false); this.error.set((err as { error?: { message?: string } })?.error?.message || 'Sauvegarde des objectifs impossible.'); }
+      error: err => { this.saving.set(false); this.error.set((err as { error?: { message?: string } })?.error?.message || 'Unable to save goals.'); }
     });
   }
 }
@@ -95,16 +95,16 @@ export class NutritionGoalFormComponent implements OnChanges {
       <header class="header-section">
         <div>
           <span class="eyebrow">Nutrition</span>
-          <h1 class="page-title">Objectifs nutritionnels</h1>
-          <p class="page-subtitle">Les valeurs inconnues restent affichées comme inconnues, jamais comme zéro.</p>
+          <h1 class="page-title">Nutrition Goals</h1>
+          <p class="page-subtitle">Unknown values remain displayed as unknown, never as zero.</p>
         </div>
       </header>
 
       <section class="card goal-summary" *ngIf="goal() as current">
         <div class="summary-head">
           <div>
-            <span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> Objectif actif</span>
-            <p class="summary-date">Depuis le {{ current.effectiveFrom || 'date inconnue' }}</p>
+            <span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> Active goal</span>
+            <p class="summary-date">Since {{ current.effectiveFrom || 'unknown date' }}</p>
           </div>
         </div>
         <div class="goal-grid">
@@ -112,10 +112,10 @@ export class NutritionGoalFormComponent implements OnChanges {
             <span class="tile-label">Calories</span>
             <strong>{{ current.dailyCalories ?? '—' }}<small> kcal</small></strong>
           </div>
-          <div class="goal-tile"><span class="tile-label">Protéines</span><strong>{{ current.proteinGoal ?? '—' }}<small> g</small></strong></div>
-          <div class="goal-tile"><span class="tile-label">Glucides</span><strong>{{ current.carbohydrateGoal ?? '—' }}<small> g</small></strong></div>
-          <div class="goal-tile"><span class="tile-label">Lipides</span><strong>{{ current.fatGoal ?? '—' }}<small> g</small></strong></div>
-          <div class="goal-tile"><span class="tile-label">Fibres</span><strong>{{ current.fiberGoal ?? '—' }}<small> g</small></strong></div>
+          <div class="goal-tile"><span class="tile-label">Protein</span><strong>{{ current.proteinGoal ?? '—' }}<small> g</small></strong></div>
+          <div class="goal-tile"><span class="tile-label">Carbs</span><strong>{{ current.carbohydrateGoal ?? '—' }}<small> g</small></strong></div>
+          <div class="goal-tile"><span class="tile-label">Fat</span><strong>{{ current.fatGoal ?? '—' }}<small> g</small></strong></div>
+          <div class="goal-tile"><span class="tile-label">Fiber</span><strong>{{ current.fiberGoal ?? '—' }}<small> g</small></strong></div>
         </div>
       </section>
 
@@ -123,8 +123,8 @@ export class NutritionGoalFormComponent implements OnChanges {
         <div class="empty-inline">
           <i class="fa-solid fa-bullseye"></i>
           <div>
-            <strong>Aucun objectif configuré</strong>
-            <p>Renseignez les champs connus pour définir vos objectifs nutritionnels.</p>
+            <strong>No goals configured</strong>
+            <p>Fill in the known fields to set your nutrition goals.</p>
           </div>
         </div>
       </section>
@@ -133,7 +133,7 @@ export class NutritionGoalFormComponent implements OnChanges {
 
       <section class="card form-card">
         <div class="section-header">
-          <h2>{{ goal() ? 'Mettre à jour les objectifs' : 'Définir mes objectifs' }}</h2>
+          <h2>{{ goal() ? 'Update goals' : 'Set my goals' }}</h2>
         </div>
         <app-nutrition-goal-form [goal]="goal()" (saved)="onSaved($event)"></app-nutrition-goal-form>
       </section>
@@ -169,7 +169,7 @@ export class NutritionGoalsComponent implements OnChanges {
   ngOnChanges(): void { this.reload(); }
   ngOnInit(): void { this.reload(); }
 
-  reload(): void { this.nutritionGoalService.getGoals(this.timezone).subscribe({ next: goal => this.goal.set(goal), error: () => { this.goal.set(null); this.error.set('Impossible de charger les objectifs.'); } }); }
+  reload(): void { this.nutritionGoalService.getGoals(this.timezone).subscribe({ next: goal => this.goal.set(goal), error: () => { this.goal.set(null); this.error.set('Unable to load goals.'); } }); }
   onSaved(goal: NutritionGoalDto): void { this.goal.set(goal); this.error.set(null); }
 }
 

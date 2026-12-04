@@ -6,15 +6,15 @@ import { Component, Input } from '@angular/core';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <article class="metric-card" [class.partial]="partial" [attr.aria-label]="label + ': ' + (valueText || 'indisponible')">
+    <article class="metric-card" [class.partial]="partial" [attr.aria-label]="label + ': ' + (valueText || 'unavailable')">
       <div class="metric-top">
         <span class="metric-label">{{ label }}</span>
         <span class="metric-dot" [class.warn]="partial"></span>
       </div>
       <strong class="metric-value">{{ valueText || '—' }}<span *ngIf="unit && valueText">{{ unit }}</span></strong>
       <div class="metric-meta" *ngIf="meta">{{ meta }}</div>
-      <span class="metric-state" *ngIf="!valueText">Donnée indisponible</span>
-      <span class="metric-state partial-state" *ngIf="partial">Données partielles</span>
+      <span class="metric-state" *ngIf="!valueText">Data unavailable</span>
+      <span class="metric-state partial-state" *ngIf="partial">Partial data</span>
     </article>
   `,
   styles: [`

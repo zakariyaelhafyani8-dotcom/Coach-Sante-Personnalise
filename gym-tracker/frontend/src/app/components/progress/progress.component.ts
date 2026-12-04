@@ -101,7 +101,8 @@ Chart.register(...registerables);
           <h3><i class="fa-solid fa-clock-rotate-left text-primary"></i> Measurement History</h3>
           <span class="badge badge-BACK">{{ records().length }}</span>
         </div>
-        <table class="progress-table" *ngIf="records().length > 0">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Measurement history table" *ngIf="records().length > 0">
+        <table class="progress-table">
           <thead>
             <tr>
               <th>Date</th><th>Weight</th><th>Body fat</th><th>Waist</th><th>Chest</th><th>Arm</th><th>Notes</th><th></th>
@@ -120,6 +121,7 @@ Chart.register(...registerables);
             </tr>
           </tbody>
         </table>
+        </div>
         <p *ngIf="records().length === 0" class="hint">No measurements yet. Add your first weight entry to start tracking.</p>
       </div>
     </div>
@@ -140,7 +142,8 @@ Chart.register(...registerables);
     .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
     .col-span-2 { grid-column: span 2; }
     .chart-container { position: relative; height: 300px; margin-top: 1rem; }
-    .progress-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .progress-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.85rem; }
     .progress-table th { text-align: left; color: var(--text-dim); font-size: 0.75rem; text-transform: uppercase; border-bottom: 1px solid var(--border-color); padding: 0.6rem 0.5rem; }
     .progress-table td { border-bottom: 1px solid rgba(255,255,255,0.04); padding: 0.65rem 0.5rem; color: var(--text-muted); }
     .bold-weight { color: #38bdf8 !important; font-weight: 700; }
@@ -254,7 +257,7 @@ export class ProgressComponent implements OnInit {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { labels: { color: '#9ca3af' } },
+          legend: { labels: { color: '#94a3b8' } },
           tooltip: {
             callbacks: {
               afterLabel: context => {
@@ -265,8 +268,8 @@ export class ProgressComponent implements OnInit {
           }
         },
         scales: {
-          x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#6b7280' } },
-          y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#6b7280' } }
+          x: { grid: { color: 'rgba(148,163,184,0.12)' }, ticks: { color: '#8496ad' } },
+          y: { grid: { color: 'rgba(148,163,184,0.12)' }, ticks: { color: '#8496ad' } }
         }
       }
     });

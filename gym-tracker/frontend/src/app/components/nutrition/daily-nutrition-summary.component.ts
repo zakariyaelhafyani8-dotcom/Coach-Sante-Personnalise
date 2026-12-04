@@ -7,10 +7,10 @@ import { DailyNutritionSummaryDto } from '../../models/gym.models';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="progress-block" role="group" aria-label="Progression calorique">
+    <div class="progress-block" role="group" aria-label="Calorie progress">
       <div class="progress-label"><span>Calories</span><strong>{{ value(consumed) }} / {{ value(target) }} kcal</strong></div>
-      <div class="bar" role="progressbar" aria-label="Progression calorique" [attr.aria-valuenow]="percent" aria-valuemin="0" aria-valuemax="100"><span [style.width.%]="percent"></span></div>
-      <small>{{ remaining === null || remaining === undefined ? 'Restant inconnu' : value(remaining) + ' kcal restantes' }}</small>
+      <div class="bar" role="progressbar" aria-label="Calorie progress" [attr.aria-valuenow]="percent" aria-valuemin="0" aria-valuemax="100"><span [style.width.%]="percent"></span></div>
+      <small>{{ remaining === null || remaining === undefined ? 'Remaining unknown' : value(remaining) + ' kcal remaining' }}</small>
     </div>
   `,
   styles: [`.progress-block { display:flex; flex-direction:column; gap:.35rem; } .progress-label { display:flex; justify-content:space-between; } .bar { height:8px; border-radius:999px; background:rgba(255,255,255,.1); overflow:hidden; } .bar span { display:block; height:100%; background:var(--primary); }`]
@@ -29,7 +29,7 @@ export class CalorieProgressComponent {
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="macro" role="group" [attr.aria-label]="label + ' progression'">
+    <div class="macro" role="group" [attr.aria-label]="label + ' progress'">
       <span>{{ label }}</span><strong>{{ value(consumed) }} / {{ value(target) }}{{ unit }}</strong>
       <div class="bar"><span [style.width.%]="progress"></span></div>
     </div>
@@ -50,16 +50,16 @@ export class MacroProgressComponent {
   standalone: true,
   imports: [CommonModule, CalorieProgressComponent, MacroProgressComponent],
   template: `
-    <section class="card summary" aria-label="Résumé nutritionnel quotidien">
+    <section class="card summary" aria-label="Daily nutrition summary">
       <app-calorie-progress *ngIf="summary" [consumed]="summary.calories.consumed" [target]="summary.calories.target" [remaining]="summary.calories.remaining"></app-calorie-progress>
       <div class="macros" *ngIf="summary">
-        <app-macro-progress label="Protéines" [consumed]="summary.proteinG.consumed" [target]="summary.proteinG.target"></app-macro-progress>
-        <app-macro-progress label="Glucides" [consumed]="summary.carbohydratesG.consumed" [target]="summary.carbohydratesG.target"></app-macro-progress>
-        <app-macro-progress label="Lipides" [consumed]="summary.fatG.consumed" [target]="summary.fatG.target"></app-macro-progress>
-        <app-macro-progress label="Fibres" [consumed]="summary.fiberG.consumed" [target]="summary.fiberG.target"></app-macro-progress>
+        <app-macro-progress label="Protein" [consumed]="summary.proteinG.consumed" [target]="summary.proteinG.target"></app-macro-progress>
+        <app-macro-progress label="Carbs" [consumed]="summary.carbohydratesG.consumed" [target]="summary.carbohydratesG.target"></app-macro-progress>
+        <app-macro-progress label="Fat" [consumed]="summary.fatG.consumed" [target]="summary.fatG.target"></app-macro-progress>
+        <app-macro-progress label="Fiber" [consumed]="summary.fiberG.consumed" [target]="summary.fiberG.target"></app-macro-progress>
       </div>
-      <div class="meta" *ngIf="summary"><span>{{ summary.mealCount }} repas</span><span>{{ summary.entryCount }} aliment(s)</span><span *ngIf="summary.hasPartialNutritionData">données nutritionnelles partielles</span></div>
-      <p *ngIf="!summary" class="empty">Aucune donnée. Ajoutez un repas pour commencer.</p>
+      <div class="meta" *ngIf="summary"><span>{{ summary.mealCount }} meals</span><span>{{ summary.entryCount }} food item(s)</span><span *ngIf="summary.hasPartialNutritionData">partial nutrition data</span></div>
+      <p *ngIf="!summary" class="empty">No data. Add a meal to get started.</p>
     </section>
   `,
   styles: [`.summary { display:flex; flex-direction:column; gap:1rem; } .macros { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:.75rem; } .meta { display:flex; flex-wrap:wrap; gap:.75rem; color:var(--text-muted); font-size:.82rem; } .empty { color:var(--text-muted); }`]

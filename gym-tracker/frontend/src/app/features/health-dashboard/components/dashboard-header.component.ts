@@ -10,36 +10,36 @@ import { HealthPeriod, HealthPeriodType } from '../models/health-dashboard.model
   template: `
     <header class="dashboard-header">
       <div class="header-copy">
-        <span class="eyebrow">Vue d'ensemble</span>
+        <span class="eyebrow">Overview</span>
         <h1>Health Dashboard</h1>
         <p class="subtitle">
-          Bonjour <strong>{{ userName || 'Athlète' }}</strong>, voici votre activité sur la période sélectionnée.
+          Hello <strong>{{ userName || 'Athlete' }}</strong>, here is your activity for the selected period.
         </p>
         <span class="period-stamp"><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ today }} · {{ timezone }}</span>
       </div>
 
-      <div class="period-controls" aria-label="Sélection de la période">
+      <div class="period-controls" aria-label="Period selection">
         <label class="period-field">
-          <span>Période</span>
+          <span>Period</span>
           <select class="form-control" [ngModel]="period" (ngModelChange)="changePeriod($event)">
-            <option value="TODAY">Aujourd'hui</option>
-            <option value="LAST_7_DAYS">7 derniers jours</option>
-            <option value="LAST_30_DAYS">30 derniers jours</option>
-            <option value="LAST_90_DAYS">90 derniers jours</option>
-            <option value="CUSTOM">Période personnalisée</option>
+            <option value="TODAY">Today</option>
+            <option value="LAST_7_DAYS">Last 7 days</option>
+            <option value="LAST_30_DAYS">Last 30 days</option>
+            <option value="LAST_90_DAYS">Last 90 days</option>
+            <option value="CUSTOM">Custom period</option>
           </select>
         </label>
         <label class="period-field" *ngIf="period === 'CUSTOM'">
-          <span>Du</span>
+          <span>From</span>
           <input class="form-control" type="date" [ngModel]="from" (ngModelChange)="changeFrom($event)" />
         </label>
         <label class="period-field" *ngIf="period === 'CUSTOM'">
-          <span>Au</span>
+          <span>To</span>
           <input class="form-control" type="date" [ngModel]="to" (ngModelChange)="changeTo($event)" />
         </label>
         <button type="button" class="btn btn-secondary" (click)="refresh.emit()">
           <i class="fa-solid fa-rotate" aria-hidden="true"></i>
-          <span>Actualiser</span>
+          <span>Refresh</span>
         </button>
       </div>
     </header>

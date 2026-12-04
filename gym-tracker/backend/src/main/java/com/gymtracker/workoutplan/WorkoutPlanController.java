@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@Tag(name = "Workout Plans", description = "Programmes d'entraînement manuels et générés par l'IA")
+@Tag(name = "Workout Plans", description = "Manual and AI-generated workout programs")
 public class WorkoutPlanController {
 
     private final WorkoutPlanService workoutPlanService;
@@ -25,14 +25,14 @@ public class WorkoutPlanController {
     }
 
     @GetMapping("/api/workout-plans")
-    @Operation(summary = "Lister les programmes d'entraînement de l'utilisateur")
+    @Operation(summary = "List the user's workout programs")
     public ResponseEntity<List<WorkoutPlanService.WorkoutPlanDto>> getPlans(@AuthenticationPrincipal UserDetails userDetails) {
         User user = userService.getUserByEmail(userDetails.getUsername());
         return ResponseEntity.ok(workoutPlanService.getPlans(user));
     }
 
     @GetMapping("/api/workout-plans/{id}")
-    @Operation(summary = "Consulter un programme d'entraînement par ID")
+    @Operation(summary = "Get a workout program by ID")
     public ResponseEntity<WorkoutPlanService.WorkoutPlanDto> getPlanById(@AuthenticationPrincipal UserDetails userDetails,
                                                                          @PathVariable Long id) {
         User user = userService.getUserByEmail(userDetails.getUsername());
@@ -40,7 +40,7 @@ public class WorkoutPlanController {
     }
 
     @PostMapping("/api/workout-plans")
-    @Operation(summary = "Créer un programme d'entraînement")
+    @Operation(summary = "Create a workout program")
     public ResponseEntity<WorkoutPlanService.WorkoutPlanDto> createPlan(@AuthenticationPrincipal UserDetails userDetails,
                                                                         @Valid @RequestBody WorkoutPlanService.WorkoutPlanDto dto) {
         User user = userService.getUserByEmail(userDetails.getUsername());
@@ -48,7 +48,7 @@ public class WorkoutPlanController {
     }
 
     @DeleteMapping("/api/workout-plans/{id}")
-    @Operation(summary = "Supprimer un programme d'entraînement")
+    @Operation(summary = "Delete a workout program")
     public ResponseEntity<Void> deletePlan(@AuthenticationPrincipal UserDetails userDetails,
                                            @PathVariable Long id) {
         User user = userService.getUserByEmail(userDetails.getUsername());
@@ -57,7 +57,7 @@ public class WorkoutPlanController {
     }
 
     @PostMapping("/api/workouts/generate")
-    @Operation(summary = "Générer et sauvegarder un programme d'entraînement via l'IA (NLP + Recommandation)")
+    @Operation(summary = "Generate and save a workout program via AI (NLP + recommendation)")
     public ResponseEntity<WorkoutPlanService.WorkoutPlanDto> generateWorkout(@AuthenticationPrincipal UserDetails userDetails,
                                                                              @Valid @RequestBody WorkoutPlanService.GenerateWorkoutRequestDto dto) {
         User user = userService.getUserByEmail(userDetails.getUsername());

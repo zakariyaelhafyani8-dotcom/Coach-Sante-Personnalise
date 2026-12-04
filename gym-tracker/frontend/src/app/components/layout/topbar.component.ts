@@ -12,26 +12,26 @@ interface PageMeta {
 }
 
 const PAGES: { match: string; meta: PageMeta }[] = [
-  { match: '/dashboard', meta: { title: 'Health Dashboard', section: 'Pilotage' } },
-  { match: '/workout-dashboard', meta: { title: 'Workout Dashboard', section: 'Pilotage' } },
-  { match: '/coach', meta: { title: 'AI Coach', section: 'Pilotage' } },
-  { match: '/programs', meta: { title: 'Programmes', section: 'Entraînement' } },
-  { match: '/workouts', meta: { title: 'Entraînements', section: 'Entraînement' } },
-  { match: '/exercises', meta: { title: 'Exercices', section: 'Entraînement' } },
-  { match: '/workout-plans', meta: { title: 'Plans rapides', section: 'Entraînement' } },
-  { match: '/nutrition/tracking/journal', meta: { title: 'Journal alimentaire', section: 'Nutrition' } },
-  { match: '/nutrition/tracking/history', meta: { title: 'Historique nutrition', section: 'Nutrition' } },
-  { match: '/nutrition/tracking/goals', meta: { title: 'Objectifs nutritionnels', section: 'Nutrition' } },
-  { match: '/nutrition/tracking/meals', meta: { title: 'Détail du repas', section: 'Nutrition' } },
-  { match: '/nutrition/tracking', meta: { title: 'Suivi alimentaire', section: 'Nutrition' } },
-  { match: '/nutrition/foods', meta: { title: 'Catalogue alimentaire', section: 'Nutrition' } },
+  { match: '/dashboard', meta: { title: 'Health Dashboard', section: 'Overview' } },
+  { match: '/workout-dashboard', meta: { title: 'Workout Dashboard', section: 'Overview' } },
+  { match: '/coach', meta: { title: 'AI Coach', section: 'Overview' } },
+  { match: '/programs', meta: { title: 'Programs', section: 'Training' } },
+  { match: '/workouts', meta: { title: 'Workouts', section: 'Training' } },
+  { match: '/exercises', meta: { title: 'Exercises', section: 'Training' } },
+  { match: '/workout-plans', meta: { title: 'Quick Plans', section: 'Training' } },
+  { match: '/nutrition/tracking/journal', meta: { title: 'Food Journal', section: 'Nutrition' } },
+  { match: '/nutrition/tracking/history', meta: { title: 'Nutrition History', section: 'Nutrition' } },
+  { match: '/nutrition/tracking/goals', meta: { title: 'Nutrition Goals', section: 'Nutrition' } },
+  { match: '/nutrition/tracking/meals', meta: { title: 'Meal Details', section: 'Nutrition' } },
+  { match: '/nutrition/tracking', meta: { title: 'Food Tracking', section: 'Nutrition' } },
+  { match: '/nutrition/foods', meta: { title: 'Food Catalog', section: 'Nutrition' } },
   { match: '/nutrition', meta: { title: 'Nutrition', section: 'Nutrition' } },
-  { match: '/progress', meta: { title: 'Progression corporelle', section: 'Santé & suivi' } },
-  { match: '/lifestyle', meta: { title: 'Lifestyle & récupération', section: 'Santé & suivi' } },
-  { match: '/analytics', meta: { title: 'Analytics', section: 'Santé & suivi' } },
-  { match: '/history', meta: { title: 'Historique', section: 'Santé & suivi' } },
-  { match: '/profile', meta: { title: 'Profil', section: 'Compte' } },
-  { match: '/settings', meta: { title: 'Paramètres', section: 'Compte' } },
+  { match: '/progress', meta: { title: 'Body Progress', section: 'Health & Tracking' } },
+  { match: '/lifestyle', meta: { title: 'Lifestyle & Recovery', section: 'Health & Tracking' } },
+  { match: '/analytics', meta: { title: 'Analytics', section: 'Health & Tracking' } },
+  { match: '/history', meta: { title: 'History', section: 'Health & Tracking' } },
+  { match: '/profile', meta: { title: 'Profile', section: 'Account' } },
+  { match: '/settings', meta: { title: 'Settings', section: 'Account' } },
 ];
 
 @Component({
@@ -45,14 +45,14 @@ const PAGES: { match: string; meta: PageMeta }[] = [
         class="icon-btn menu-btn"
         (click)="layout.toggleMobile()"
         [attr.aria-expanded]="layout.mobileOpen()"
-        aria-label="Ouvrir la navigation"
+        aria-label="Open navigation"
       >
         <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
 
       <div class="page-identity">
-        <nav class="breadcrumb" aria-label="Fil d'Ariane">
-          <span>CoachSanté</span>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <span>Coach Health</span>
           <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
           <span>{{ page().section }}</span>
         </nav>
@@ -62,7 +62,7 @@ const PAGES: { match: string; meta: PageMeta }[] = [
       <div class="topbar-actions">
         <a routerLink="/workouts" class="btn btn-primary btn-sm quick-action">
           <i class="fa-solid fa-plus" aria-hidden="true"></i>
-          <span>Nouvelle séance</span>
+          <span>New workout</span>
         </a>
 
         <div class="popover-anchor">
@@ -71,7 +71,7 @@ const PAGES: { match: string; meta: PageMeta }[] = [
             class="icon-btn"
             (click)="toggleNotifications($event)"
             [attr.aria-expanded]="showNotifications()"
-            [attr.aria-label]="'Notifications, ' + notificationService.unreadCount() + ' non lues'"
+            [attr.aria-label]="'Notifications, ' + notificationService.unreadCount() + ' unread'"
             title="Notifications"
           >
             <i class="fa-regular fa-bell" aria-hidden="true"></i>
@@ -83,7 +83,7 @@ const PAGES: { match: string; meta: PageMeta }[] = [
           <div class="popover panel-notifications" *ngIf="showNotifications()">
             <div class="popover-head">
               <strong>Notifications</strong>
-              <span class="badge badge-primary">{{ notificationService.unreadCount() }} nouvelles</span>
+              <span class="badge badge-primary">{{ notificationService.unreadCount() }} new</span>
             </div>
             <div class="popover-scroll">
               <button
@@ -97,7 +97,7 @@ const PAGES: { match: string; meta: PageMeta }[] = [
                 <span>{{ item.message }}</span>
                 <small>{{ formatDate(item.createdAt) }}</small>
               </button>
-              <p *ngIf="notificationService.notifications().length === 0" class="popover-empty">Aucune notification.</p>
+              <p *ngIf="notificationService.notifications().length === 0" class="popover-empty">No notifications.</p>
             </div>
           </div>
         </div>
@@ -108,7 +108,7 @@ const PAGES: { match: string; meta: PageMeta }[] = [
             class="user-trigger"
             (click)="toggleUserMenu($event)"
             [attr.aria-expanded]="showUserMenu()"
-            aria-label="Menu du compte"
+            aria-label="Account menu"
           >
             <span class="user-avatar">{{ initials() }}</span>
             <span class="user-name">{{ userName() }}</span>
@@ -124,13 +124,13 @@ const PAGES: { match: string; meta: PageMeta }[] = [
               </div>
             </div>
             <a routerLink="/profile" class="menu-link" (click)="closeAll()">
-              <i class="fa-solid fa-user" aria-hidden="true"></i> Mon profil
+              <i class="fa-solid fa-user" aria-hidden="true"></i> My profile
             </a>
             <a routerLink="/settings" class="menu-link" (click)="closeAll()">
-              <i class="fa-solid fa-gear" aria-hidden="true"></i> Paramètres
+              <i class="fa-solid fa-gear" aria-hidden="true"></i> Settings
             </a>
             <button type="button" class="menu-link danger" (click)="logout()">
-              <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Se déconnecter
+              <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Sign out
             </button>
           </div>
         </div>
@@ -364,7 +364,7 @@ export class TopbarComponent implements OnInit {
 
   showNotifications = signal(false);
   showUserMenu = signal(false);
-  page = signal<PageMeta>({ title: 'CoachSanté', section: 'Application' });
+  page = signal<PageMeta>({ title: 'Coach Health', section: 'Application' });
 
   ngOnInit(): void {
     this.updatePage();
@@ -383,7 +383,7 @@ export class TopbarComponent implements OnInit {
 
   private updatePage(): void {
     const url = this.router.url.split('?')[0];
-    this.page.set(PAGES.find(entry => url.startsWith(entry.match))?.meta ?? { title: 'CoachSanté', section: 'Application' });
+    this.page.set(PAGES.find(entry => url.startsWith(entry.match))?.meta ?? { title: 'Coach Health', section: 'Application' });
   }
 
   @HostListener('document:click', ['$event'])
@@ -426,7 +426,7 @@ export class TopbarComponent implements OnInit {
   }
 
   userName(): string {
-    return this.authService.currentUser()?.fullName || 'Athlète';
+    return this.authService.currentUser()?.fullName || 'Athlete';
   }
 
   initials(): string {
@@ -442,6 +442,6 @@ export class TopbarComponent implements OnInit {
   formatDate(value?: string): string {
     if (!value) return '';
     const date = new Date(value);
-    return isNaN(date.getTime()) ? '' : date.toLocaleDateString('fr-FR', { month: 'short', day: 'numeric' });
+    return isNaN(date.getTime()) ? '' : date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   }
 }

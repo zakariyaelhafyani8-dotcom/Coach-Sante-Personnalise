@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@Tag(name = "Users, Profiles & Goals", description = "Gestion du compte utilisateur, profil santé et objectifs")
+@Tag(name = "Users, Profiles & Goals", description = "User account, health profile and goals management")
 public class ProfileController {
 
     private final ProfileService profileService;
@@ -26,21 +26,21 @@ public class ProfileController {
     }
 
     @GetMapping("/api/users/me")
-    @Operation(summary = "Récupérer les informations du compte connecté")
+    @Operation(summary = "Get the authenticated account information")
     public ResponseEntity<UserSummaryDto> getCurrentUser(@AuthenticationPrincipal UserDetails userDetails) {
         User user = userService.getUserByEmail(userDetails.getUsername());
         return ResponseEntity.ok(profileService.getUserSummary(user));
     }
 
     @GetMapping("/api/profiles/me")
-    @Operation(summary = "Récupérer le profil physique et santé complet")
+    @Operation(summary = "Get the full physical and health profile")
     public ResponseEntity<HealthProfileDto> getMyProfile(@AuthenticationPrincipal UserDetails userDetails) {
         User user = userService.getUserByEmail(userDetails.getUsername());
         return ResponseEntity.ok(profileService.getMyProfile(user));
     }
 
     @PutMapping("/api/profiles/me")
-    @Operation(summary = "Mettre à jour le profil physique et santé complet")
+    @Operation(summary = "Update the full physical and health profile")
     public ResponseEntity<HealthProfileDto> updateMyProfile(@AuthenticationPrincipal UserDetails userDetails,
                                                             @RequestBody HealthProfileDto dto) {
         User user = userService.getUserByEmail(userDetails.getUsername());
@@ -48,14 +48,14 @@ public class ProfileController {
     }
 
     @GetMapping("/api/goals")
-    @Operation(summary = "Lister les objectifs sportifs et nutritionnels")
+    @Operation(summary = "List fitness and nutrition goals")
     public ResponseEntity<List<UserGoalDto>> getGoals(@AuthenticationPrincipal UserDetails userDetails) {
         User user = userService.getUserByEmail(userDetails.getUsername());
         return ResponseEntity.ok(profileService.getGoals(user));
     }
 
     @PostMapping("/api/goals")
-    @Operation(summary = "Créer un objectif sportif ou nutritionnel")
+    @Operation(summary = "Create a fitness or nutrition goal")
     public ResponseEntity<UserGoalDto> createGoal(@AuthenticationPrincipal UserDetails userDetails,
                                                   @Valid @RequestBody UserGoalDto dto) {
         User user = userService.getUserByEmail(userDetails.getUsername());
@@ -63,7 +63,7 @@ public class ProfileController {
     }
 
     @PutMapping("/api/goals/{id}")
-    @Operation(summary = "Mettre à jour un objectif")
+    @Operation(summary = "Update a goal")
     public ResponseEntity<UserGoalDto> updateGoal(@AuthenticationPrincipal UserDetails userDetails,
                                                   @PathVariable Long id,
                                                   @Valid @RequestBody UserGoalDto dto) {
@@ -72,7 +72,7 @@ public class ProfileController {
     }
 
     @DeleteMapping("/api/goals/{id}")
-    @Operation(summary = "Supprimer un objectif")
+    @Operation(summary = "Delete a goal")
     public ResponseEntity<Void> deleteGoal(@AuthenticationPrincipal UserDetails userDetails,
                                            @PathVariable Long id) {
         User user = userService.getUserByEmail(userDetails.getUsername());
@@ -82,7 +82,7 @@ public class ProfileController {
 
     @GetMapping("/api/admin/users")
     @PreAuthorize("hasRole('ADMIN')")
-    @Operation(summary = "Lister tous les utilisateurs (ADMIN uniquement)")
+    @Operation(summary = "List all users (ADMIN only)")
     public ResponseEntity<List<UserSummaryDto>> listAllUsers() {
         return ResponseEntity.ok(profileService.getAllUsers());
     }

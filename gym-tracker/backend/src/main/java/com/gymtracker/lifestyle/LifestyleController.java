@@ -14,7 +14,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/lifestyle")
-@Tag(name = "Lifestyle", description = "Historique d'analyses lifestyle, sommeil et activité quotidienne")
+@Tag(name = "Lifestyle", description = "Lifestyle analysis, sleep and daily activity history")
 public class LifestyleController {
 
     private final LifestyleService lifestyleService;
@@ -26,21 +26,21 @@ public class LifestyleController {
     }
 
     @GetMapping("/records")
-    @Operation(summary = "Lister les analyses de mode de vie enregistrées")
+    @Operation(summary = "List saved lifestyle analyses")
     public ResponseEntity<List<LifestyleService.LifestyleRecordDto>> getRecords(@AuthenticationPrincipal UserDetails userDetails) {
         User user = userService.getUserByEmail(userDetails.getUsername());
         return ResponseEntity.ok(lifestyleService.getLifestyleRecords(user));
     }
 
     @GetMapping("/sleep")
-    @Operation(summary = "Lister les enregistrements de sommeil")
+    @Operation(summary = "List sleep records")
     public ResponseEntity<List<LifestyleService.SleepRecordDto>> getSleep(@AuthenticationPrincipal UserDetails userDetails) {
         User user = userService.getUserByEmail(userDetails.getUsername());
         return ResponseEntity.ok(lifestyleService.getSleepRecords(user));
     }
 
     @PostMapping("/sleep")
-    @Operation(summary = "Enregistrer une nuit de sommeil")
+    @Operation(summary = "Save a night of sleep")
     public ResponseEntity<LifestyleService.SleepRecordDto> addSleep(@AuthenticationPrincipal UserDetails userDetails,
                                                                     @Valid @RequestBody LifestyleService.SleepRecordDto dto) {
         User user = userService.getUserByEmail(userDetails.getUsername());
@@ -48,14 +48,14 @@ public class LifestyleController {
     }
 
     @GetMapping("/activity")
-    @Operation(summary = "Lister l'activité quotidienne")
+    @Operation(summary = "List daily activity")
     public ResponseEntity<List<LifestyleService.DailyActivityDto>> getActivity(@AuthenticationPrincipal UserDetails userDetails) {
         User user = userService.getUserByEmail(userDetails.getUsername());
         return ResponseEntity.ok(lifestyleService.getDailyActivities(user));
     }
 
     @PostMapping("/activity")
-    @Operation(summary = "Enregistrer une activité quotidienne")
+    @Operation(summary = "Save daily activity")
     public ResponseEntity<LifestyleService.DailyActivityDto> addActivity(@AuthenticationPrincipal UserDetails userDetails,
                                                                          @Valid @RequestBody LifestyleService.DailyActivityDto dto) {
         User user = userService.getUserByEmail(userDetails.getUsername());

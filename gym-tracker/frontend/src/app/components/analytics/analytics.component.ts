@@ -143,11 +143,11 @@ Chart.register(...registerables);
 
       <!-- Graphs Section -->
       <div class="grid grid-cols-2 gap-6 charts-grid">
-        <!-- Graph 1: Weight & 1RM Progression -->
+        <!-- Graph 1: Weight & 1RM Progress -->
         <div class="card chart-card">
           <div class="chart-header">
             <div>
-              <h3>Weight & 1RM Progression</h3>
+              <h3>Weight & 1RM Progress</h3>
               <p class="chart-desc">Max training weight (kg) and calculated 1-Rep Max over {{ getPeriodLabel() }}</p>
             </div>
             <span class="chart-badge weight-badge">
@@ -163,7 +163,7 @@ Chart.register(...registerables);
         <div class="card chart-card">
           <div class="chart-header">
             <div>
-              <h3>Reps & Volume Progression</h3>
+              <h3>Reps & Volume Progress</h3>
               <p class="chart-desc">Total repetitions & cumulative volume per session</p>
             </div>
             <span class="chart-badge volume-badge">
@@ -752,7 +752,7 @@ export class AnalyticsComponent implements OnInit {
         plugins: {
           legend: {
             position: 'top',
-            labels: { color: '#9ca3af', font: { family: 'Plus Jakarta Sans', size: 12 } }
+            labels: { color: '#94a3b8', font: { family: 'Inter', size: 12 } }
           },
           tooltip: {
             callbacks: {
@@ -766,12 +766,12 @@ export class AnalyticsComponent implements OnInit {
         scales: {
           x: {
             grid: { color: 'rgba(255, 255, 255, 0.05)' },
-            ticks: { color: '#6b7280', maxRotation: 45 }
+            ticks: { color: '#8496ad', maxRotation: 45 }
           },
           y: {
             grid: { color: 'rgba(255, 255, 255, 0.05)' },
-            ticks: { color: '#6b7280' },
-            title: { display: true, text: 'Weight (kg)', color: '#9ca3af' }
+            ticks: { color: '#8496ad' },
+            title: { display: true, text: 'Weight (kg)', color: '#94a3b8' }
           }
         }
       }
@@ -821,24 +821,24 @@ export class AnalyticsComponent implements OnInit {
         plugins: {
           legend: {
             position: 'top',
-            labels: { color: '#9ca3af', font: { family: 'Plus Jakarta Sans', size: 12 } }
+            labels: { color: '#94a3b8', font: { family: 'Inter', size: 12 } }
           }
         },
         scales: {
           x: {
             grid: { color: 'rgba(255, 255, 255, 0.05)' },
-            ticks: { color: '#6b7280', maxRotation: 45 }
+            ticks: { color: '#8496ad', maxRotation: 45 }
           },
           y: {
             position: 'left',
             grid: { color: 'rgba(255, 255, 255, 0.05)' },
-            ticks: { color: '#6b7280' },
+            ticks: { color: '#8496ad' },
             title: { display: true, text: 'Reps', color: '#06b6d4' }
           },
           y1: {
             position: 'right',
             grid: { drawOnChartArea: false },
-            ticks: { color: '#6b7280' },
+            ticks: { color: '#8496ad' },
             title: { display: true, text: 'Volume (kg)', color: '#f59e0b' }
           }
         }
@@ -870,7 +870,7 @@ export class AnalyticsComponent implements OnInit {
           data: data,
           backgroundColor: colors.slice(0, labels.length),
           borderWidth: 2,
-          borderColor: '#111827'
+          borderColor: '#111c2e'
         }]
       },
       options: {
@@ -879,7 +879,7 @@ export class AnalyticsComponent implements OnInit {
         plugins: {
           legend: {
             position: 'right',
-            labels: { color: '#9ca3af', font: { family: 'Plus Jakarta Sans', size: 11 } }
+            labels: { color: '#94a3b8', font: { family: 'Inter', size: 11 } }
           }
         },
         cutout: '65%'

@@ -110,7 +110,7 @@ import { DailyActivity, LifestyleAnalyzeRequest, LifestyleAnalyzeResponse, Lifes
               <input class="form-control" type="number" name="qualityScore" [(ngModel)]="sleepForm.qualityScore" aria-label="Sleep quality from 0 to 10" min="0" max="10" placeholder="Quality 0-10" required />
               <button class="btn btn-primary btn-sm" type="submit">Add</button>
             </form>
-            <div class="tracker-list">
+            <div class="tracker-list" tabindex="0" role="region" aria-label="Sleep records">
               <div *ngFor="let s of sleep()" class="tracker-row">
                 <span>{{ s.recordDate }}</span>
                 <strong>{{ s.durationHours }}h</strong>
@@ -129,7 +129,7 @@ import { DailyActivity, LifestyleAnalyzeRequest, LifestyleAnalyzeResponse, Lifes
               <input class="form-control" type="number" name="activeMinutes" [(ngModel)]="activityForm.activeMinutes" aria-label="Active minutes" placeholder="Active minutes" />
               <button class="btn btn-primary btn-sm" type="submit">Add</button>
             </form>
-            <div class="tracker-list">
+            <div class="tracker-list" tabindex="0" role="region" aria-label="Activity records">
               <div *ngFor="let a of activity()" class="tracker-row">
                 <span>{{ a.activityDate }}</span>
                 <strong>{{ a.steps ?? '—' }} steps</strong>

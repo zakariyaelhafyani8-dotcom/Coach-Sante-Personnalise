@@ -11,20 +11,20 @@ import { inject, signal } from '@angular/core';
   imports: [CommonModule, FormsModule],
   template: `
     <form class="meal-form" (ngSubmit)="save()" novalidate>
-      <h3>{{ editing ? 'Modifier le repas' : 'Nouveau repas' }}</h3>
+      <h3>{{ editing ? 'Edit meal' : 'New meal' }}</h3>
       <label>Type
-        <select name="mealType" [(ngModel)]="mealType" required aria-label="Type de repas">
-          <option [ngValue]="MealType.BREAKFAST">Petit-déjeuner</option><option [ngValue]="MealType.LUNCH">Déjeuner</option>
-          <option [ngValue]="MealType.DINNER">Dîner</option><option [ngValue]="MealType.SNACK">Collation</option>
+        <select name="mealType" [(ngModel)]="mealType" required aria-label="Meal type">
+          <option [ngValue]="MealType.BREAKFAST">Breakfast</option><option [ngValue]="MealType.LUNCH">Lunch</option>
+          <option [ngValue]="MealType.DINNER">Dinner</option><option [ngValue]="MealType.SNACK">Snack</option>
         </select>
       </label>
-      <label>Date<input name="mealDate" type="date" [(ngModel)]="mealDate" required aria-label="Date du repas" /></label>
-      <label>Heure<input name="mealTime" type="time" [(ngModel)]="mealTime" aria-label="Heure du repas" /></label>
-      <label>Notes<textarea name="notes" [(ngModel)]="notes" maxlength="10000" aria-label="Notes du repas"></textarea></label>
+      <label>Date<input name="mealDate" type="date" [(ngModel)]="mealDate" required aria-label="Meal date" /></label>
+      <label>Time<input name="mealTime" type="time" [(ngModel)]="mealTime" aria-label="Meal time" /></label>
+      <label>Notes<textarea name="notes" [(ngModel)]="notes" maxlength="10000" aria-label="Meal notes"></textarea></label>
       <p *ngIf="error()" class="error" role="alert">{{ error() }}</p>
       <div class="actions">
-        <button type="button" class="btn btn-secondary" (click)="cancelled.emit()">Annuler</button>
-        <button type="submit" class="btn btn-primary" [disabled]="saving() || !mealType || !mealDate">{{ saving() ? 'Sauvegarde…' : (editing ? 'Enregistrer' : 'Créer le repas') }}</button>
+        <button type="button" class="btn btn-secondary" (click)="cancelled.emit()">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="saving() || !mealType || !mealDate">{{ saving() ? 'Saving…' : (editing ? 'Save' : 'Create meal') }}</button>
       </div>
     </form>
   `,
@@ -72,13 +72,13 @@ export class MealFormComponent implements OnChanges {
       const request: UpdateMealRequest = { mealType: this.mealType, mealDate: this.mealDate, mealTime, notes: this.notes || null };
       this.mealLogService.updateMeal(this.mealId ?? this.meal!.id, request).subscribe({
         next: result => { this.saving.set(false); this.saved.emit(result); },
-        error: err => this.fail(err, 'Modification du repas impossible.')
+        error: err => this.fail(err, 'Unable to update the meal.')
       });
     } else {
       const request: CreateMealRequest = { mealType: this.mealType, mealDate: this.mealDate, mealTime, notes: this.notes || null, entries: [] };
       this.mealLogService.createMeal(request).subscribe({
         next: result => { this.saving.set(false); this.saved.emit(result); },
-        error: err => this.fail(err, 'Création du repas impossible.')
+        error: err => this.fail(err, 'Unable to create the meal.')
       });
     }
   }

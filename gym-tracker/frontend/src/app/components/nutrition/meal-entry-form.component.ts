@@ -10,14 +10,14 @@ import { FoodQuantityFormComponent } from './food-quantity-form.component';
   standalone: true,
   imports: [CommonModule, FoodSelectorComponent, FoodQuantityFormComponent],
   template: `
-    <section class="entry-form" aria-label="Aliment consommé">
-      <h3>{{ entry ? 'Modifier la quantité' : 'Ajouter un aliment' }}</h3>
+    <section class="entry-form" aria-label="Consumed food">
+      <h3>{{ entry ? 'Edit quantity' : 'Add a food' }}</h3>
       <ng-container *ngIf="!entry">
         <app-food-selector *ngIf="showSelector()" [autoSelectOnCreate]="true" (selected)="chooseFood($event)" (cancelled)="showSelector.set(false)"></app-food-selector>
-        <button *ngIf="!showSelector()" type="button" class="btn btn-secondary" (click)="showSelector.set(true)">Rechercher un aliment</button>
+        <button *ngIf="!showSelector()" type="button" class="btn btn-secondary" (click)="showSelector.set(true)">Search for a food</button>
         <div *ngIf="selectedFood" class="selected">
           <strong>{{ selectedFood.name }}</strong>
-          <button type="button" class="btn btn-secondary btn-sm" (click)="selectedFood = null">Changer</button>
+          <button type="button" class="btn btn-secondary btn-sm" (click)="selectedFood = null">Change</button>
         </div>
       </ng-container>
 
@@ -26,7 +26,7 @@ import { FoodQuantityFormComponent } from './food-quantity-form.component';
         [food]="selectedFood"
         [entry]="entry"
         [saving]="saving()"
-        [submitLabel]="entry ? 'Enregistrer' : 'Ajouter'"
+        [submitLabel]="entry ? 'Save' : 'Add'"
         (submitted)="save($event)"
         (cancelled)="cancelled.emit()">
       </app-food-quantity-form>
@@ -67,7 +67,7 @@ export class MealEntryFormComponent {
 
     request$.subscribe({
       next: result => { this.saving.set(false); this.saved.emit(result); },
-      error: err => { this.saving.set(false); if ((err as { status?: number })?.status === 409) this.conflict.emit(); this.error.set(errorMessage(err, this.entry ? 'Modification impossible.' : 'Ajout impossible.')); }
+      error: err => { this.saving.set(false); if ((err as { status?: number })?.status === 409) this.conflict.emit(); this.error.set(errorMessage(err, this.entry ? 'Unable to update.' : 'Unable to add.')); }
     });
   }
 }

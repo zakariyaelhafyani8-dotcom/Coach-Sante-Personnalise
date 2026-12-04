@@ -10,27 +10,27 @@ import { FoodSourceType } from '../../models/gym.models';
   template: `
     <div class="search-box">
       <div class="search-row">
-        <input class="form-control" type="search" aria-label="Rechercher un aliment" placeholder="Rechercher un aliment…"
+        <input class="form-control" type="search" aria-label="Search for a food" placeholder="Search for a food…"
                [(ngModel)]="search" name="search" (ngModelChange)="searchChange.emit($event)" />
         <button type="button" class="btn btn-primary" (click)="searchChange.emit(search)">
-          <i class="fa-solid fa-magnifying-glass"></i> Chercher
+          <i class="fa-solid fa-magnifying-glass"></i> Search
         </button>
         <button type="button" class="btn btn-secondary" (click)="externalSearchRequested.emit(search)">
-          <i class="fa-solid fa-globe"></i> Externe
+          <i class="fa-solid fa-globe"></i> External
         </button>
       </div>
       <div class="filters">
-        <input class="form-control" aria-label="Catégorie" placeholder="Catégorie" [(ngModel)]="category" name="category"
+        <input class="form-control" aria-label="Category" placeholder="Category" [(ngModel)]="category" name="category"
                (ngModelChange)="categoryChange.emit($event)" />
-        <input class="form-control" aria-label="Marque" placeholder="Marque" [(ngModel)]="brand" name="brand"
+        <input class="form-control" aria-label="Brand" placeholder="Brand" [(ngModel)]="brand" name="brand"
                (ngModelChange)="brandChange.emit($event)" />
-        <input class="form-control" aria-label="Code-barres" placeholder="Code-barres" [(ngModel)]="barcode" name="barcode"
+        <input class="form-control" aria-label="Barcode" placeholder="Barcode" [(ngModel)]="barcode" name="barcode"
                (ngModelChange)="barcodeChange.emit($event)" />
-        <select class="form-control" [(ngModel)]="source" name="source" aria-label="Source des aliments" (ngModelChange)="sourceChange.emit($event)">
-          <option value="">Toutes sources</option>
-          <option value="INTERNAL">Interne</option>
-          <option value="EXTERNAL_IMPORTED">Importé</option>
-          <option value="CUSTOM">Personnalisé</option>
+        <select class="form-control" [(ngModel)]="source" name="source" aria-label="Food source" (ngModelChange)="sourceChange.emit($event)">
+          <option value="">All sources</option>
+          <option value="INTERNAL">Internal</option>
+          <option value="EXTERNAL_IMPORTED">Imported</option>
+          <option value="CUSTOM">Custom</option>
         </select>
       </div>
     </div>

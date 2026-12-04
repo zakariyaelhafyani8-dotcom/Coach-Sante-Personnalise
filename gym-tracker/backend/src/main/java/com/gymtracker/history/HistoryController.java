@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/history")
-@Tag(name = "History", description = "Historique unifié des séances, recommandations IA et analyses")
+@Tag(name = "History", description = "Unified history of workouts, AI recommendations and analyses")
 public class HistoryController {
 
     private final HistoryService historyService;
@@ -25,7 +25,7 @@ public class HistoryController {
     }
 
     @GetMapping
-    @Operation(summary = "Récupérer l'historique unifié de l'utilisateur")
+    @Operation(summary = "Get the user's unified history")
     public ResponseEntity<HistoryService.HistoryResponseDto> getHistory(@AuthenticationPrincipal UserDetails userDetails) {
         User user = userService.getUserByEmail(userDetails.getUsername());
         return ResponseEntity.ok(historyService.getUnifiedHistory(user));

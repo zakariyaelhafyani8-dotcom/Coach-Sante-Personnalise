@@ -14,23 +14,23 @@ import { AuthService } from '../../services/auth.service';
         <a routerLink="/login" class="brand">
           <span class="brand-mark"><i class="fa-solid fa-heart-pulse"></i></span>
           <span class="brand-copy">
-            <span class="brand-title">Coach<span>Santé</span></span>
+            <span class="brand-title">Coach <span>Health</span></span>
             <span class="brand-sub">HEALTH PLATFORM</span>
           </span>
         </a>
 
         <div class="visual-content">
           <p class="eyebrow">Modern Tech Fitness</p>
-          <h1>Votre santé,<br />pilotée par la donnée.</h1>
+          <h1>Your health,<br />driven by data.</h1>
           <p class="visual-text">
-            Suivez vos entraînements, votre nutrition et votre progression corporelle dans une
-            plateforme unique, claire et intelligente.
+            Track your workouts, nutrition and body progress in a
+            single, clear and intelligent platform.
           </p>
           <ul class="feature-list">
-            <li><i class="fa-solid fa-chart-line"></i> Tableau de bord santé unifié</li>
-            <li><i class="fa-solid fa-dumbbell"></i> Suivi des séances et de la surcharge progressive</li>
-            <li><i class="fa-solid fa-utensils"></i> Journal alimentaire et objectifs nutritionnels</li>
-            <li><i class="fa-solid fa-robot"></i> Recommandations assistées par IA</li>
+            <li><i class="fa-solid fa-chart-line"></i> Unified health dashboard</li>
+            <li><i class="fa-solid fa-dumbbell"></i> Session tracking and progressive overload</li>
+            <li><i class="fa-solid fa-utensils"></i> Food journal and nutrition goals</li>
+            <li><i class="fa-solid fa-robot"></i> AI-assisted recommendations</li>
           </ul>
         </div>
 
@@ -45,9 +45,9 @@ import { AuthService } from '../../services/auth.service';
         <div class="auth-card">
           <div class="auth-header">
             <span class="auth-icon"><i class="fa-solid fa-dumbbell"></i></span>
-            <p class="eyebrow">Connexion</p>
-            <h2>Bon retour</h2>
-            <p class="auth-subtitle">Connectez-vous pour suivre votre progression.</p>
+            <p class="eyebrow">Sign in</p>
+            <h2>Welcome back</h2>
+            <p class="auth-subtitle">Sign in to track your progress.</p>
           </div>
 
           <div *ngIf="errorMessage()" class="alert-error" role="alert">
@@ -57,7 +57,7 @@ import { AuthService } from '../../services/auth.service';
 
           <form (ngSubmit)="onSubmit()" class="auth-form">
             <div class="form-group">
-              <label class="form-label" for="login-email">Adresse e-mail</label>
+              <label class="form-label" for="login-email">Email address</label>
               <div class="input-with-icon">
                 <i class="fa-solid fa-envelope input-icon" aria-hidden="true"></i>
                 <input
@@ -67,14 +67,14 @@ import { AuthService } from '../../services/auth.service';
                   [(ngModel)]="email"
                   name="email"
                   autocomplete="email"
-                  placeholder="nom@exemple.com"
+                  placeholder="name@example.com"
                   required
                 />
               </div>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="login-password">Mot de passe</label>
+              <label class="form-label" for="login-password">Password</label>
               <div class="input-with-icon">
                 <i class="fa-solid fa-lock input-icon" aria-hidden="true"></i>
                 <input
@@ -91,21 +91,21 @@ import { AuthService } from '../../services/auth.service';
             </div>
 
             <button type="submit" class="btn btn-primary btn-block" [disabled]="loading()">
-              <span *ngIf="!loading()">Se connecter</span>
-              <span *ngIf="loading()"><i class="fa-solid fa-spinner fa-spin"></i> Authentification…</span>
+              <span *ngIf="!loading()">Sign in</span>
+              <span *ngIf="loading()"><i class="fa-solid fa-spinner fa-spin"></i> Signing in…</span>
             </button>
           </form>
 
           <div class="demo-box">
-            <div class="demo-divider"><span>OU DÉMARRAGE RAPIDE</span></div>
+            <div class="demo-divider"><span>OR QUICK START</span></div>
             <button type="button" class="btn btn-secondary btn-block demo-btn" (click)="loginAsDemo()" [disabled]="loading()">
               <i class="fa-solid fa-bolt highlight-icon"></i>
-              <span>Démo instantanée (Alex, 4 semaines)</span>
+              <span>Instant demo (Alex, 4 weeks)</span>
             </button>
           </div>
 
           <div class="auth-footer">
-            <p>Pas encore de compte ? <a routerLink="/register">Créer un compte</a></p>
+            <p>No account yet? <a routerLink="/register">Create an account</a></p>
           </div>
         </div>
       </section>
@@ -235,7 +235,7 @@ export class LoginComponent {
 
   onSubmit(): void {
     if (!this.email || !this.password) {
-      this.errorMessage.set('Veuillez renseigner votre e-mail et votre mot de passe.');
+      this.errorMessage.set('Please enter your email and password.');
       return;
     }
 
@@ -249,7 +249,7 @@ export class LoginComponent {
       },
       error: (err) => {
         this.loading.set(false);
-        this.errorMessage.set(err.error?.message || 'E-mail ou mot de passe invalide.');
+        this.errorMessage.set(err.error?.message || 'Invalid email or password.');
       }
     });
   }

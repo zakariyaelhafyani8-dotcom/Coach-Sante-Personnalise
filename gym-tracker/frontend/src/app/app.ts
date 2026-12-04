@@ -15,5 +15,5 @@ import { LayoutService } from './components/layout/layout.service';
 export class App {
   authService = inject(AuthService);
   layout = inject(LayoutService);
-  title = 'CoachSanté';
+  title = 'Coach Health';
 }

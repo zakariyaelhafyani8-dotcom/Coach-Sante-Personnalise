@@ -14,19 +14,19 @@ import { MealEntryFormComponent } from './meal-entry-form.component';
   imports: [CommonModule, RouterLink, MealFormComponent, MealEntryListComponent, MealEntryFormComponent],
   template: `
     <div class="container">
-      <a routerLink="/nutrition/tracking" class="btn btn-secondary">← Suivi alimentaire</a>
-      <p *ngIf="loading()" class="state" aria-live="polite">Chargement…</p>
+      <a routerLink="/nutrition/tracking" class="btn btn-secondary">← Food Tracking</a>
+      <p *ngIf="loading()" class="state" aria-live="polite">Loading…</p>
       <p *ngIf="error()" class="error" role="alert">{{ error() }}</p>
-      <div *ngIf="conflict()" class="conflict" role="alert">Conflit : rechargez les données avant de réessayer. <button class="btn btn-secondary btn-sm" (click)="reload()">Recharger</button></div>
+      <div *ngIf="conflict()" class="conflict" role="alert">Conflict: reload the data before trying again. <button class="btn btn-secondary btn-sm" (click)="reload()">Reload</button></div>
 
       <section *ngIf="meal() as current" class="card">
         <h1>{{ typeLabel(current.mealType) }}</h1>
         <p>{{ current.mealDate }} <span *ngIf="current.mealTime"> · {{ current.mealTime }}</span></p>
         <app-meal-form [meal]="current" [mealId]="current.id" (saved)="onMealSaved($event)" (cancelled)="reload()" (conflict)="conflict.set(true)"></app-meal-form>
-        <h2>Aliments</h2>
+        <h2>Foods</h2>
         <app-meal-entry-list [mealId]="current.id" [entries]="current.entries" (changed)="reload()"></app-meal-entry-list>
         <app-meal-entry-form *ngIf="showEntryForm()" [mealId]="current.id" (saved)="showEntryForm.set(false); reload()" (cancelled)="showEntryForm.set(false)"></app-meal-entry-form>
-        <button type="button" class="btn btn-primary" (click)="showEntryForm.set(!showEntryForm())">{{ showEntryForm() ? 'Annuler' : 'Ajouter un aliment' }}</button>
+        <button type="button" class="btn btn-primary" (click)="showEntryForm.set(!showEntryForm())">{{ showEntryForm() ? 'Cancel' : 'Add a food' }}</button>
       </section>
     </div>
   `,
@@ -53,17 +53,17 @@ export class MealDetailsComponent implements OnInit {
 
   reload(): void {
     const id = this.mealId();
-    if (id == null) { this.error.set('Identifiant du repas invalide.'); return; }
+    if (id == null) { this.error.set('Invalid meal ID.'); return; }
     this.loading.set(true); this.error.set(null); this.conflict.set(false);
     this.mealLogService.getMeal(id).subscribe({
       next: meal => { this.meal.set(meal); this.loading.set(false); },
-      error: err => { this.loading.set(false); this.meal.set(null); this.error.set(errorMessage(err, 'Repas introuvable.')); }
+      error: err => { this.loading.set(false); this.meal.set(null); this.error.set(errorMessage(err, 'Meal not found.')); }
     });
   }
 
   onMealSaved(meal: MealLogDto): void { this.meal.set(meal); this.reload(); }
 
-  typeLabel(type: string): string { return ({ BREAKFAST: 'Petit-déjeuner', LUNCH: 'Déjeuner', DINNER: 'Dîner', SNACK: 'Collation' })[type] ?? type; }
+  typeLabel(type: string): string { return ({ BREAKFAST: 'Breakfast', LUNCH: 'Lunch', DINNER: 'Dinner', SNACK: 'Snack' })[type] ?? type; }
 }
 
 function errorMessage(err: unknown, fallback: string): string {

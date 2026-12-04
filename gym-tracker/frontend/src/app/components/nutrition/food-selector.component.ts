@@ -15,7 +15,7 @@ import { CustomFoodFormComponent } from './custom-food-form.component';
   standalone: true,
   imports: [CommonModule, FoodSearchComponent, FoodDetailsComponent, CustomFoodFormComponent],
   template: `
-    <section class="food-selector" aria-label="Choisir un aliment">
+    <section class="food-selector" aria-label="Choose a food">
       <app-food-search
         [search]="search()"
         [category]="category()"
@@ -31,12 +31,12 @@ import { CustomFoodFormComponent } from './custom-food-form.component';
       </app-food-search>
 
       <p *ngIf="error()" class="error" role="alert">{{ error() }}</p>
-      <div *ngIf="loading()" class="state" aria-live="polite">Chargement des aliments…</div>
-      <div *ngIf="!loading() && foods().length === 0" class="state">Aucun aliment. Créez un aliment perso ou recherchez en externe.</div>
+      <div *ngIf="loading()" class="state" aria-live="polite">Loading foods…</div>
+      <div *ngIf="!loading() && foods().length === 0" class="state">No foods. Create a custom food or search externally.</div>
 
       <div class="food-list" *ngIf="!loading() && foods().length">
         <button type="button" class="food-choice" *ngFor="let food of foods(); trackBy: trackFood"
-                (click)="choose(food)" [attr.aria-label]="'Choisir ' + food.name">
+                (click)="choose(food)" [attr.aria-label]="'Choose ' + food.name">
           <strong>{{ food.name }}</strong>
           <span>{{ food.brand || food.category || '—' }}</span>
           <small>{{ basisLabel(food.nutritionBasis) }} · {{ sourceLabel(food.sourceType) }}</small>
@@ -44,21 +44,21 @@ import { CustomFoodFormComponent } from './custom-food-form.component';
       </div>
 
       <div class="pagination">
-        <button type="button" class="btn btn-secondary btn-sm" [disabled]="page() === 0" (click)="previousPage()">Précédent</button>
+        <button type="button" class="btn btn-secondary btn-sm" [disabled]="page() === 0" (click)="previousPage()">Previous</button>
         <span>Page {{ page() + 1 }} / {{ totalPages() }}</span>
-        <button type="button" class="btn btn-secondary btn-sm" [disabled]="page() + 1 >= totalPages()" (click)="nextPage()">Suivant</button>
+        <button type="button" class="btn btn-secondary btn-sm" [disabled]="page() + 1 >= totalPages()" (click)="nextPage()">Next</button>
       </div>
 
-      <button type="button" class="btn btn-secondary" (click)="showCustom.set(!showCustom())">+ Aliment perso</button>
+      <button type="button" class="btn btn-secondary" (click)="showCustom.set(!showCustom())">+ Custom food</button>
       <section *ngIf="showCustom()" class="custom-panel">
         <app-custom-food-form [saving]="savingCustom()" (saved)="saveCustom($event)" (cancelled)="showCustom.set(false)"></app-custom-food-form>
       </section>
 
-      <section *ngIf="externalResults().length || externalError()" class="external-panel" aria-label="Résultats externes">
+      <section *ngIf="externalResults().length || externalError()" class="external-panel" aria-label="External results">
         <p *ngIf="externalError()" class="error" role="alert">{{ externalError() }}</p>
         <div *ngFor="let external of externalResults(); trackBy: trackExternal" class="food-choice external-choice">
-          <strong>{{ external.name }}</strong><span>{{ external.brand || 'Marque inconnue' }}</span>
-          <small>{{ external.barcode || 'Code-barres inconnu' }}</small>
+          <strong>{{ external.name }}</strong><span>{{ external.brand || 'Unknown brand' }}</span>
+          <small>{{ external.barcode || 'Unknown barcode' }}</small>
           <app-food-details [food]="external" [isExternal]="true" (importRequested)="importExternal($event)"></app-food-details>
         </div>
       </section>
@@ -106,7 +106,7 @@ export class FoodSelectorComponent implements OnInit {
     this.foodCatalog.list({ page: this.page(), size: 20, search: this.search(), category: this.category(), brand: this.brand(), barcode: this.barcode(), source: this.source(), includeCustom: true })
       .subscribe({
         next: result => { this.foods.set(result.content); this.totalPages.set(Math.max(1, result.totalPages)); this.loading.set(false); },
-        error: () => { this.loading.set(false); this.error.set('Impossible de charger le catalogue.'); }
+        error: () => { this.loading.set(false); this.error.set('Unable to load the catalog.'); }
       });
   }
 
@@ -126,15 +126,15 @@ export class FoodSelectorComponent implements OnInit {
     this.externalError.set(null);
     this.externalFood.search(query.trim()).subscribe({
       next: results => this.externalResults.set(results),
-      error: () => { this.externalResults.set([]); this.externalError.set('Fournisseur externe indisponible. Le catalogue interne reste disponible.'); }
+      error: () => { this.externalResults.set([]); this.externalError.set('External provider unavailable. The internal catalog is still available.'); }
     });
   }
 
   importExternal(food: ExternalFoodDto): void {
-    if (food.alreadyImported || !(food.externalId || food.barcode)) { this.externalError.set('Import impossible : identifiant externe manquant.'); return; }
+    if (food.alreadyImported || !(food.externalId || food.barcode)) { this.externalError.set('Unable to import: missing external identifier.'); return; }
     this.foodImport.importFood({ externalProvider: food.externalProvider, externalId: food.externalId || food.barcode || '', barcode: food.barcode }).subscribe({
       next: result => { this.externalResults.set([]); this.page.set(0); this.load(); if (this.autoSelectOnCreate) this.selected.emit(result.food); },
-      error: () => this.externalError.set('Import externe impossible.')
+      error: () => this.externalError.set('External import failed.')
     });
   }
 
@@ -142,10 +142,10 @@ export class FoodSelectorComponent implements OnInit {
     this.savingCustom.set(true);
     this.customFood.create(request).subscribe({
       next: created => { this.savingCustom.set(false); this.showCustom.set(false); this.page.set(0); this.load(); if (this.autoSelectOnCreate) this.selected.emit(created); },
-      error: () => { this.savingCustom.set(false); this.error.set('Création de l’aliment perso impossible.'); }
+      error: () => { this.savingCustom.set(false); this.error.set('Unable to create the custom food.'); }
     });
   }
 
-  sourceLabel(source: FoodSourceType | undefined): string { return source === 'CUSTOM' ? 'Personnalisé' : source === 'EXTERNAL_IMPORTED' ? 'Importé' : 'Interne'; }
-  basisLabel(basis: string | undefined): string { return basis === 'PER_100_G' ? '100 g' : basis === 'PER_100_ML' ? '100 ml' : basis === 'PER_SERVING' ? 'portion' : 'base inconnue'; }
+  sourceLabel(source: FoodSourceType | undefined): string { return source === 'CUSTOM' ? 'Custom' : source === 'EXTERNAL_IMPORTED' ? 'Imported' : 'Internal'; }
+  basisLabel(basis: string | undefined): string { return basis === 'PER_100_G' ? '100 g' : basis === 'PER_100_ML' ? '100 ml' : basis === 'PER_SERVING' ? 'serving' : 'unknown basis'; }
 }
